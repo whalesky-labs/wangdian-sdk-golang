@@ -20,6 +20,10 @@
     <img src="https://github.com/whalesky-labs/wangdian-sdk-golang/actions/workflows/ci.yml/badge.svg?branch=main"
          alt="main 分支 CI">
   </a>
+  <a href="https://github.com/whalesky-labs/wangdian-sdk-golang/releases/latest">
+    <img src="https://img.shields.io/github/v/release/whalesky-labs/wangdian-sdk-golang"
+         alt="最新版本">
+  </a>
   <a href="https://pkg.go.dev/github.com/whalesky-labs/wangdian-sdk-golang">
     <img src="https://pkg.go.dev/badge/github.com/whalesky-labs/wangdian-sdk-golang.svg"
          alt="Go Reference">
@@ -31,6 +35,9 @@
   <a href="docs/api.md">
     <img src="https://img.shields.io/badge/OpenAPI-v1.0-111827"
          alt="旺店通旗舰版 OpenAPI v1.0">
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-0F766E" alt="MIT 许可证">
   </a>
 </p>
 
@@ -79,10 +86,10 @@ go run ./examples/order
 
 ## 安装
 
-在使用 Go Modules 的应用项目中运行以下命令。
+在使用 Go Modules 的应用项目中运行以下命令。要固定版本，可将 `@latest` 换成 `@v0.1.0`。
 
 ```sh
-go get github.com/whalesky-labs/wangdian-sdk-golang@main
+go get github.com/whalesky-labs/wangdian-sdk-golang@latest
 ```
 
 ### 查询店铺
@@ -236,7 +243,7 @@ SDK 将分页参数写入 URL 并参与签名，业务参数按位置编码为 J
 并与官方 PHP、Python、C#、Java SDK 及原有 PHP 封装交叉核对。接口权限以应用授权为准。
 
 [接口核对记录](docs/verification.md)列出各 SDK 覆盖范围、字段来源和参数表与示例之间的差异。
-来源声明见 [NOTICE](NOTICE)。
+项目原创代码采用 [MIT 许可证](LICENSE)，第三方材料的来源及许可说明见 [NOTICE](NOTICE)。
 
 ## 参与贡献
 
