@@ -5,6 +5,14 @@
 
 ## [Unreleased]
 
+## 已发布版本索引
+
+| 版本 | 发布日期（UTC） | 源码 SHA |
+| --- | --- | --- |
+| [v0.1.0](https://github.com/whalesky-labs/wangdian-sdk-golang/releases/tag/v0.1.0) | 2026-12-27 | [3741f5532060](https://github.com/whalesky-labs/wangdian-sdk-golang/commit/3741f5532060d0bb46a4d76d5d4b1289f1764998) |
+
+## [v0.1.0] - 2026-12-27
+
 ### 新增
 
 - 支持旺店通 ERP 旗舰版 OpenAPI 签名、多商户接入、分页查询和脚本扩展。
@@ -19,8 +27,3 @@
 ### 修复
 
 - 统一发布预览和正式发布的标签校验，允许不同版本的变更记录使用相同分类标题。
-
-## 已发布版本索引
-
-| 版本 | 发布日期（UTC） | 源码 SHA |
-| --- | --- | --- |
