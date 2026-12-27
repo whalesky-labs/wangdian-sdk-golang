@@ -10,31 +10,50 @@ import (
 )
 
 type StockoutSalesSalesWeighingRequest struct {
-	Force             *bool         `json:"force,omitzero"`
-	Height            types.Decimal `json:"height,omitzero"`
-	Length            types.Decimal `json:"length,omitzero"`
-	OperatorTableName string        `json:"operator_table_name,omitzero"`
-	OrderNo           string        `json:"order_no"`
-	PackageBarcode    string        `json:"package_barcode,omitzero"`
-	PackagerID        *int64        `json:"packager_id,omitzero"`
-	PackagerNo        string        `json:"packager_no,omitzero"`
-	Weight            types.Decimal `json:"weight"`
-	Width             types.Decimal `json:"width,omitzero"`
+	// 是否强制称重，默认传false，常用于超重或与预估重量差距较大时强制称重
+	Force *bool `json:"force,omitzero"`
+	// 高，单位CM，回传至物流单管理界面展示
+	Height types.Decimal `json:"height,omitzero"`
+	// 长，单位CM，回传至物流单管理界面展示
+	Length types.Decimal `json:"length,omitzero"`
+	// 打包台名称
+	OperatorTableName string `json:"operator_table_name,omitzero"`
+	// 单据编号，物流单号或者出库单号
+	OrderNo string `json:"order_no"`
+	// 包装条码
+	PackageBarcode string `json:"package_barcode,omitzero"`
+	// 打包员 ID,如果传入打包员编号会覆盖 ID
+	PackagerID *int64 `json:"packager_id,omitzero"`
+	// 打包员编号，优先级高于打包员 ID
+	PackagerNo string `json:"packager_no,omitzero"`
+	// 重量
+	Weight types.Decimal `json:"weight"`
+	// 宽，单位CM，回传至物流单管理界面展示
+	Width types.Decimal `json:"width,omitzero"`
 }
 
 type StockoutSalesSalesWeighingData struct {
-	CalcWeight       types.Decimal `json:"calc_weight,omitzero"`
-	City             types.Text    `json:"city"`
-	District         types.Text    `json:"district"`
-	LogisticsName    types.Text    `json:"logistics_name"`
-	LogisticsNo      types.Text    `json:"logistics_no"`
-	Province         types.Text    `json:"province"`
-	SysLogisticsName types.Text    `json:"sys_logistics_name"`
+	// 预估重量
+	CalcWeight types.Decimal `json:"calc_weight,omitzero"`
+	// 市编码
+	City types.Text `json:"city"`
+	// 区编码
+	District types.Text `json:"district"`
+	// 物流公司名称
+	LogisticsName types.Text `json:"logistics_name"`
+	// 物流单号
+	LogisticsNo types.Text `json:"logistics_no"`
+	// 省编码
+	Province types.Text `json:"province"`
+	// 物流名称(系统中物流名称)
+	SysLogisticsName types.Text `json:"sys_logistics_name"`
 }
 
 type StockoutSalesSalesWeighingResponse = types.Response[StockoutSalesSalesWeighingData]
 
 // StockoutSalesSalesWeighing 重量回传4 (wms.stockout.Sales.salesWeighing)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockout.Sales.salesWeighing
 func (s *Service) StockoutSalesSalesWeighing(ctx context.Context, request StockoutSalesSalesWeighingRequest) (*StockoutSalesSalesWeighingResponse, error) {
 	return api.Call[StockoutSalesSalesWeighingData](ctx, s.client, "wms.stockout.Sales.salesWeighing", nil, request)
 }

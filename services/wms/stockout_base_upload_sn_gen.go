@@ -10,28 +10,38 @@ import (
 )
 
 type StockoutBaseUploadSNRequestParams struct {
-	OrderType  int64  `json:"order_type"`
+	// 单据类型，2：调拨出库5：生产原料出库14：采购退货出库21：其他出库
+	OrderType int64 `json:"order_type"`
+	// 出库单号
 	StockoutNo string `json:"stockout_no"`
 }
 
 type StockoutBaseUploadSNRequestDetailListItem struct {
-	Defect *bool    `json:"defect,omitzero"`
+	// 是否残次品，默认false
+	Defect *bool `json:"defect,omitzero"`
+	// sn列表
 	SNList []string `json:"sn_list,omitzero"`
-	SpecNo string   `json:"spec_no"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
 }
 
 type StockoutBaseUploadSNRequest struct {
-	Params     StockoutBaseUploadSNRequestParams
+	// 单据信息
+	Params StockoutBaseUploadSNRequestParams
+	// 明细信息
 	DetailList []StockoutBaseUploadSNRequestDetailListItem
 }
 
 type StockoutBaseUploadSNData struct {
+	// 返回信息，此字段为方便后续响应内容调整所添加，不可以作为接口响应成功的标志
 	Message types.Text `json:"message"`
 }
 
 type StockoutBaseUploadSNResponse = types.Response[StockoutBaseUploadSNData]
 
 // StockoutBaseUploadSN 出库SN明细推送 (wms.stockout.Base.uploadSN)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockout.Base.uploadSN
 func (s *Service) StockoutBaseUploadSN(ctx context.Context, request StockoutBaseUploadSNRequest) (*StockoutBaseUploadSNResponse, error) {
 	return api.Call[StockoutBaseUploadSNData](ctx, s.client, "wms.stockout.Base.uploadSN", nil, request.Params, request.DetailList)
 }

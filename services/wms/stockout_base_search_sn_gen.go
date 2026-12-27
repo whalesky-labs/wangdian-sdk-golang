@@ -10,32 +10,49 @@ import (
 )
 
 type StockoutBaseSearchSNRequest struct {
-	EndTime    string `json:"end_time"`
-	StartTime  string `json:"start_time"`
+	// 结束时间，出库SN记录创建的时间yyyy-MM-dd HH:mm:ss格式
+	EndTime string `json:"end_time"`
+	// 开始时间，出库SN记录创建的时间yyyy-MM-dd HH:mm:ss格式
+	StartTime string `json:"start_time"`
+	// 出库单号
 	StockoutNo string `json:"stockout_no,omitzero"`
 }
 
 type StockoutBaseSearchSNDataDetailListItem struct {
-	Created          types.Text  `json:"created"`
-	Defect           types.Bool  `json:"defect"`
-	RecID            types.Int64 `json:"rec_id"`
-	SecondSN         types.Text  `json:"second_sn"`
-	SN               types.Text  `json:"sn"`
-	SpecID           types.Int64 `json:"spec_id"`
-	SpecNo           types.Text  `json:"spec_no"`
+	// 创建时间，出库SN记录创建的时间，yyyy-MM-dd HH:mm:ss格式
+	Created types.Text `json:"created"`
+	// 是否残次品，出库单明细记录的正残品属性
+	Defect types.Bool `json:"defect"`
+	// 出库sn记录 ID，不是sn的 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 辅助序列号
+	SecondSN types.Text `json:"second_sn"`
+	// 序列号
+	SN types.Text `json:"sn"`
+	// 单品 ID
+	SpecID types.Int64 `json:"spec_id"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 出库单明细 ID
 	StockoutDetailID types.Int64 `json:"stockout_detail_id"`
-	StockoutID       types.Int64 `json:"stockout_id"`
-	StockoutNo       types.Text  `json:"stockout_no"`
+	// 出库单 ID
+	StockoutID types.Int64 `json:"stockout_id"`
+	// 出库单号
+	StockoutNo types.Text `json:"stockout_no"`
 }
 
 type StockoutBaseSearchSNData struct {
+	// 数据节点
 	DetailList []StockoutBaseSearchSNDataDetailListItem `json:"detail_list"`
-	TotalCount types.Int64                              `json:"total_count"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockoutBaseSearchSNResponse = types.Response[StockoutBaseSearchSNData]
 
 // StockoutBaseSearchSN 出库SN查询 (wms.stockout.Base.searchSN)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockout.Base.searchSN
 func (s *Service) StockoutBaseSearchSN(ctx context.Context, request StockoutBaseSearchSNRequest, pager types.Pager) (*StockoutBaseSearchSNResponse, error) {
 	return api.Call[StockoutBaseSearchSNData](ctx, s.client, "wms.stockout.Base.searchSN", &pager, request)
 }

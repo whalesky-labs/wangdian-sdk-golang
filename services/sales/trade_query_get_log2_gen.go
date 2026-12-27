@@ -10,34 +10,47 @@ import (
 )
 
 type TradeQueryGetLog2Request struct {
+	// 订单编号，多个订单编号之间用英文逗号隔开
 	TradeNo string `json:"trade_no"`
 }
 
 type TradeQueryGetLog2DataResultItemDetailListItem struct {
-	Created   types.Text  `json:"created"`
-	Shortname types.Text  `json:"shortname"`
-	Type      types.Int64 `json:"type"`
+	// 创建时间，yyyy-MM-dd HH:mm:ss格式
+	Created types.Text `json:"created"`
+	// 员工昵称
+	Shortname types.Text `json:"shortname"`
+	// 操作类型
+	Type types.Int64 `json:"type"`
 }
 
 type TradeQueryGetLog2DataResultItemLogListItem struct {
-	Created   types.Text  `json:"created"`
-	Shortname types.Text  `json:"shortname"`
-	Type      types.Int64 `json:"type"`
+	// 创建时间，yyyy-MM-dd HH:mm:ss格式
+	Created types.Text `json:"created"`
+	// 员工昵称
+	Shortname types.Text `json:"shortname"`
+	// 操作类型
+	Type types.Int64 `json:"type"`
 }
 
 type TradeQueryGetLog2DataResultItem struct {
+	// 日志信息
 	DetailList []TradeQueryGetLog2DataResultItemDetailListItem `json:"detail_list"`
-	LogList    []TradeQueryGetLog2DataResultItemLogListItem    `json:"log_list"`
-	TradeNo    types.Text                                      `json:"trade_no"`
+	// 日志列表
+	LogList []TradeQueryGetLog2DataResultItemLogListItem `json:"log_list"`
+	// 订单编号
+	TradeNo types.Text `json:"trade_no"`
 }
 
 type TradeQueryGetLog2Data struct {
+	// 返回结果
 	Result []TradeQueryGetLog2DataResultItem `json:"result"`
 }
 
 type TradeQueryGetLog2Response = types.Response[TradeQueryGetLog2Data]
 
 // TradeQueryGetLog2 订单日志批量查询 (sales.TradeQuery.getLog2)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=sales.TradeQuery.getLog2
 func (s *Service) TradeQueryGetLog2(ctx context.Context, request TradeQueryGetLog2Request) (*TradeQueryGetLog2Response, error) {
 	return api.Call[TradeQueryGetLog2Data](ctx, s.client, "sales.TradeQuery.getLog2", nil, request)
 }

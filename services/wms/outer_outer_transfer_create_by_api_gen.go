@@ -10,35 +10,52 @@ import (
 )
 
 type OuterOuterTransferCreateByApiRequestParams struct {
-	CreateMode      *int64 `json:"create_mode,omitzero"`
+	// 创建模式，0：保存1：提交2：快速审核默认0
+	CreateMode *int64 `json:"create_mode,omitzero"`
+	// 调出仓库
 	FromWarehouseNo string `json:"from_warehouse_no"`
-	Mode            int64  `json:"mode"`
-	Remark          string `json:"remark,omitzero"`
-	ToWarehouseNo   string `json:"to_warehouse_no"`
-	WMSEdit         *int64 `json:"wms_edit,omitzero"`
+	// 调拨方案，1：外仓单品调拨（出+入）2：外仓明细调拨（出+入）3：外仓单品调拨（出+入+接口）4：外仓明细调拨（出+入+接口）
+	Mode int64 `json:"mode"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 调入仓库
+	ToWarehouseNo string `json:"to_warehouse_no"`
+	// 执行wms借调单编辑中状态，0：否1：是默认0
+	WMSEdit *int64 `json:"wms_edit,omitzero"`
 }
 
 type OuterOuterTransferCreateByApiRequestDetailListItem struct {
-	BatchNo    string        `json:"batch_no,omitzero"`
-	Defect     *int64        `json:"defect,omitzero"`
-	ExpireDate string        `json:"expire_date,omitzero"`
-	Num        types.Decimal `json:"num"`
-	Remark     string        `json:"remark,omitzero"`
-	SpecNo     string        `json:"spec_no"`
+	// 批次号 mode=2/4有效
+	BatchNo string `json:"batch_no,omitzero"`
+	// 是否残次品0：否1：是
+	Defect *int64 `json:"defect,omitzero"`
+	// 有效期 mode=2/4有效
+	ExpireDate string `json:"expire_date,omitzero"`
+	// 调拨数量
+	Num types.Decimal `json:"num"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
 }
 
 type OuterOuterTransferCreateByApiRequest struct {
-	Params     OuterOuterTransferCreateByApiRequestParams
+	// 业务请求参数
+	Params OuterOuterTransferCreateByApiRequestParams
+	// 明细信息
 	DetailList []OuterOuterTransferCreateByApiRequestDetailListItem
 }
 
 type OuterOuterTransferCreateByApiData struct {
+	// 调拨单号，创建成功后返回调拨单号
 	TransferNo types.Text `json:"transfer_no"`
 }
 
 type OuterOuterTransferCreateByApiResponse = types.Response[OuterOuterTransferCreateByApiData]
 
 // OuterOuterTransferCreateByApi 外仓快速调拨 (wms.outer.OuterTransfer.createByApi)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.outer.OuterTransfer.createByApi
 func (s *Service) OuterOuterTransferCreateByApi(ctx context.Context, request OuterOuterTransferCreateByApiRequest) (*OuterOuterTransferCreateByApiResponse, error) {
 	return api.Call[OuterOuterTransferCreateByApiData](ctx, s.client, "wms.outer.OuterTransfer.createByApi", nil, request.Params, request.DetailList)
 }

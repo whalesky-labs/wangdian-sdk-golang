@@ -10,56 +10,97 @@ import (
 )
 
 type PaymentQueryWithDetailRequest struct {
-	EndTime      string `json:"end_time"`
-	IsRefund     *int64 `json:"is_refund,omitzero"`
-	PaymentNo    string `json:"payment_no,omitzero"`
+	// 结束时间，上同开始时间
+	EndTime string `json:"end_time"`
+	// 方向，0：收款1：退款
+	IsRefund *int64 `json:"is_refund,omitzero"`
+	// 收付单号
+	PaymentNo string `json:"payment_no,omitzero"`
+	// 业务单号
 	SalesOrderNo string `json:"sales_order_no,omitzero"`
-	ShopNos      string `json:"shop_nos,omitzero"`
-	StartTime    string `json:"start_time"`
-	Status       *int64 `json:"status,omitzero"`
-	TimeType     *int64 `json:"time_type,omitzero"`
+	// 店铺编号，多个使用英文逗号分隔
+	ShopNos string `json:"shop_nos,omitzero"`
+	// 开始时间，yyyy-MM-dd HH:mm:ss格式
+	StartTime string `json:"start_time"`
+	// 状态，10：已取消20：待审核30：待结算40：已完成
+	Status *int64 `json:"status,omitzero"`
+	// 时间类型，0：创建时间1：收付时间默认0
+	TimeType *int64 `json:"time_type,omitzero"`
 }
 
 type PaymentQueryWithDetailDataPaymentListItem struct {
-	AccountBank   types.Text    `json:"account_bank"`
-	AccountID     types.Int64   `json:"account_id"`
-	AccountName   types.Text    `json:"account_name"`
-	BuyerNick     types.Text    `json:"buyer_nick"`
-	CheckerID     types.Int64   `json:"checker_id"`
-	CheckerName   types.Text    `json:"checker_name"`
-	Created       types.Text    `json:"created"`
-	ErrorType     types.Int64   `json:"error_type"`
-	IsRefund      types.Bool    `json:"is_refund"`
-	OperatorID    types.Int64   `json:"operator_id"`
-	OperatorName  types.Text    `json:"operator_name"`
-	OrderType     types.Int64   `json:"order_type"`
-	PayAccount    types.Text    `json:"pay_account"`
-	PayTime       types.Text    `json:"pay_time"`
-	PaymentID     types.Int64   `json:"payment_id"`
-	PaymentNo     types.Text    `json:"payment_no"`
-	RawNos        types.Text    `json:"raw_nos"`
-	RealAmount    types.Decimal `json:"real_amount,omitzero"`
+	// 买家开户银行
+	AccountBank types.Text `json:"account_bank"`
+	// 收款账户 ID
+	AccountID types.Int64 `json:"account_id"`
+	// 收款账户
+	AccountName types.Text `json:"account_name"`
+	// 网名（仅自有平台及线下平台返回，其他平台均不返回）
+	BuyerNick types.Text `json:"buyer_nick"`
+	// 收付人 ID
+	CheckerID types.Int64 `json:"checker_id"`
+	// 收付人
+	CheckerName types.Text `json:"checker_name"`
+	// 建单时间
+	Created types.Text `json:"created"`
+	// 异常退款标记，退款异常标记1：取消2：已退款3：待撤销
+	ErrorType types.Int64 `json:"error_type"`
+	// 方向，true：退款false：收款
+	IsRefund types.Bool `json:"is_refund"`
+	// 建单人 ID
+	OperatorID types.Int64 `json:"operator_id"`
+	// 建单人
+	OperatorName types.Text `json:"operator_name"`
+	// 业务类型，1：订单2：原始单3：退换单4：线下退款
+	OrderType types.Int64 `json:"order_type"`
+	// 付款账户
+	PayAccount types.Text `json:"pay_account"`
+	// 收付时间
+	PayTime types.Text `json:"pay_time"`
+	// 主键 ID
+	PaymentID types.Int64 `json:"payment_id"`
+	// 收付单号
+	PaymentNo types.Text `json:"payment_no"`
+	// 原始单号
+	RawNos types.Text `json:"raw_nos"`
+	// 实际收退款金额
+	RealAmount types.Decimal `json:"real_amount,omitzero"`
+	// 收款金额
 	ReceiveAmount types.Decimal `json:"receive_amount,omitzero"`
-	RefundAmount  types.Decimal `json:"refund_amount,omitzero"`
-	RefundType    types.Text    `json:"refund_type"`
-	Remark        types.Text    `json:"remark"`
-	SalesOrderID  types.Int64   `json:"sales_order_id"`
-	SalesOrderNo  types.Text    `json:"sales_order_no"`
-	ShopID        types.Int64   `json:"shop_id"`
-	ShopNo        types.Text    `json:"shop_no"`
-	Status        types.Int64   `json:"status"`
-	VerifyAmount  types.Decimal `json:"verify_amount,omitzero"`
-	VersionID     types.Text    `json:"version_id"`
+	// 退款金额
+	RefundAmount types.Decimal `json:"refund_amount,omitzero"`
+	// 款项类型
+	RefundType types.Text `json:"refund_type"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 业务单 ID（若是销售订单对应的是订单主键，若是退款单对应的是退换单主键）
+	SalesOrderID types.Int64 `json:"sales_order_id"`
+	// 业务单号
+	SalesOrderNo types.Text `json:"sales_order_no"`
+	// 店铺 ID
+	ShopID types.Int64 `json:"shop_id"`
+	// 店铺编号
+	ShopNo types.Text `json:"shop_no"`
+	// 状态，10: 编辑中 20: 待审核 30: 待结算 40: 已完成
+	Status types.Int64 `json:"status"`
+	// 核销金额
+	VerifyAmount types.Decimal `json:"verify_amount,omitzero"`
+	// 版本号
+	VersionID types.Text `json:"version_id"`
 }
 
 type PaymentQueryWithDetailData struct {
+	// 单据信息
 	PaymentList []PaymentQueryWithDetailDataPaymentListItem `json:"payment_list"`
-	TotalCount  types.Int64                                 `json:"total_count"`
+	// 总数，查询单据总条数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type PaymentQueryWithDetailResponse = types.Response[PaymentQueryWithDetailData]
 
 // PaymentQueryWithDetail 销售收付单查询 (sales.Payment.queryWithDetail)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=sales.Payment.queryWithDetail
 func (s *Service) PaymentQueryWithDetail(ctx context.Context, request PaymentQueryWithDetailRequest, pager types.Pager) (*PaymentQueryWithDetailResponse, error) {
 	return api.Call[PaymentQueryWithDetailData](ctx, s.client, "sales.Payment.queryWithDetail", &pager, request)
 }

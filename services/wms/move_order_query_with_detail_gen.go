@@ -10,54 +10,90 @@ import (
 )
 
 type MoveOrderQueryWithDetailRequest struct {
-	EndTime     string `json:"end_time,omitzero"`
-	OrderNo     string `json:"order_no,omitzero"`
-	SpecNo      string `json:"spec_no,omitzero"`
-	StartTime   string `json:"start_time,omitzero"`
-	Status      *int64 `json:"status,omitzero"`
-	Type        *int64 `json:"type,omitzero"`
+	// 结束时间(最后更新时间)
+	EndTime string `json:"end_time,omitzero"`
+	// 移位单号，不填则需要填写时间条件
+	OrderNo string `json:"order_no,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no,omitzero"`
+	// 开始时间(最后更新时间)
+	StartTime string `json:"start_time,omitzero"`
+	// 移位单状态，5:已取消,10:待审核,20:已审核
+	Status *int64 `json:"status,omitzero"`
+	// 业务类型，0：移位1：采购入库上架2：补货上架3：销退上架4：拣货放回5：货位清点6：拣货下架7：货位调优8：清点处理9：货品归集10：其它入库上架11：补货下架12：补货放回15：其它下架16：其它上架17：销退质检上架18：补货暂存上架19：补货移位20：出库单驳回
+	Type *int64 `json:"type,omitzero"`
+	// 仓库编号
 	WarehouseNo string `json:"warehouse_no"`
 }
 
 type MoveOrderQueryWithDetailDataOrderItemDetailListItem struct {
-	Barcode        types.Text    `json:"barcode"`
-	BatchNo        types.Text    `json:"batch_no"`
-	Defect         types.Bool    `json:"defect"`
-	ExpireDate     types.Text    `json:"expire_date"`
-	FromPositionNo types.Text    `json:"from_position_no"`
-	GoodsName      types.Text    `json:"goods_name"`
-	GoodsNo        types.Text    `json:"goods_no"`
-	Num            types.Decimal `json:"num,omitzero"`
-	OrderID        types.Int64   `json:"order_id"`
-	ShortName      types.Text    `json:"short_name"`
-	SpecCode       types.Text    `json:"spec_code"`
-	SpecID         types.Int64   `json:"spec_id"`
-	SpecName       types.Text    `json:"spec_name"`
-	SpecNo         types.Text    `json:"spec_no"`
-	ToPositionNo   types.Text    `json:"to_position_no"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 批次号
+	BatchNo types.Text `json:"batch_no"`
+	// 是否残品
+	Defect types.Bool `json:"defect"`
+	// 有效期（毫秒级时间戳）
+	ExpireDate types.Text `json:"expire_date"`
+	// 源货位
+	FromPositionNo types.Text `json:"from_position_no"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 移位数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 移位单 ID
+	OrderID types.Int64 `json:"order_id"`
+	// 货品简称
+	ShortName types.Text `json:"short_name"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 单品 ID(货品档案单品的主键)
+	SpecID types.Int64 `json:"spec_id"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 目标货位
+	ToPositionNo types.Text `json:"to_position_no"`
 }
 
 type MoveOrderQueryWithDetailDataOrderItem struct {
-	Created     types.Text                                            `json:"created"`
-	CreatorName types.Text                                            `json:"creator_name"`
-	DetailList  []MoveOrderQueryWithDetailDataOrderItemDetailListItem `json:"detail_list"`
-	Modified    types.Text                                            `json:"modified"`
-	OrderNo     types.Text                                            `json:"order_no"`
-	RecID       types.Int64                                           `json:"rec_id"`
-	Remark      types.Text                                            `json:"remark"`
-	Status      types.Int64                                           `json:"status"`
-	Type        types.Int64                                           `json:"type"`
-	WarehouseNo types.Text                                            `json:"warehouse_no"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 制单人
+	CreatorName types.Text `json:"creator_name"`
+	// 移位单明细
+	DetailList []MoveOrderQueryWithDetailDataOrderItemDetailListItem `json:"detail_list"`
+	// 修改时间
+	Modified types.Text `json:"modified"`
+	// 移位单号
+	OrderNo types.Text `json:"order_no"`
+	// 移位单ID
+	RecID types.Int64 `json:"rec_id"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 状态，5:已取消,10:待审核,20:已审核
+	Status types.Int64 `json:"status"`
+	// 业务类型，0：移位1：采购入库上架2：补货上架3：销退上架4：拣货放回5：货位清点6：拣货下架7：货位调优8：清点处理9：货品归集10：其它入库上架11：补货下架12：补货放回15：其它下架16：其它上架17：销退质检上架18：补货暂存上架19：补货移位20：出库单驳回
+	Type types.Int64 `json:"type"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type MoveOrderQueryWithDetailData struct {
-	Order      []MoveOrderQueryWithDetailDataOrderItem `json:"order"`
-	TotalCount types.Int64                             `json:"total_count"`
+	// 单据数据，库存信息列表
+	Order []MoveOrderQueryWithDetailDataOrderItem `json:"order"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type MoveOrderQueryWithDetailResponse = types.Response[MoveOrderQueryWithDetailData]
 
 // MoveOrderQueryWithDetail 移位单查询 (wms.MoveOrder.queryWithDetail)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.MoveOrder.queryWithDetail
 func (s *Service) MoveOrderQueryWithDetail(ctx context.Context, request MoveOrderQueryWithDetailRequest, pager types.Pager) (*MoveOrderQueryWithDetailResponse, error) {
 	return api.Call[MoveOrderQueryWithDetailData](ctx, s.client, "wms.MoveOrder.queryWithDetail", &pager, request)
 }

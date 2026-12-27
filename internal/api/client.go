@@ -6,7 +6,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"io"
 	"net/http"
 	"net/url"
@@ -46,7 +45,7 @@ func WithBaseURL(address string) Option {
 func WithHTTPClient(client *http.Client) Option {
 	return func(c *config) error {
 		if client == nil {
-			return errors.New("wangdian: nil HTTP client")
+			return &ValidationError{Field: "httpClient", Message: "nil HTTP client"}
 		}
 		c.http = client
 		return nil
@@ -56,7 +55,7 @@ func WithHTTPClient(client *http.Client) Option {
 func WithTimeout(timeout time.Duration) Option {
 	return func(c *config) error {
 		if timeout <= 0 {
-			return errors.New("wangdian: timeout must be positive")
+			return &ValidationError{Field: "timeout", Message: "timeout must be positive"}
 		}
 		c.timeout = timeout
 		return nil
@@ -73,7 +72,7 @@ func WithMultiTenant(enabled bool) Option {
 func WithRateLimitRetries(n int) Option {
 	return func(c *config) error {
 		if n < 0 {
-			return errors.New("wangdian: negative retry count")
+			return &ValidationError{Field: "retries", Message: "negative retry count"}
 		}
 		c.retries = n
 		return nil
@@ -90,8 +89,13 @@ type Client struct {
 
 func New(sid, key, appSecret string, opts ...Option) (*Client, error) {
 	secret, salt, _ := strings.Cut(appSecret, ":")
-	if strings.TrimSpace(sid) == "" || strings.TrimSpace(key) == "" || strings.TrimSpace(secret) == "" || strings.TrimSpace(salt) == "" {
-		return nil, errors.New("wangdian: sid, appkey and secret:salt required")
+	switch {
+	case strings.TrimSpace(sid) == "":
+		return nil, &ValidationError{Field: "sid", Message: "empty sid"}
+	case strings.TrimSpace(key) == "":
+		return nil, &ValidationError{Field: "appKey", Message: "empty appkey"}
+	case strings.TrimSpace(secret) == "" || strings.TrimSpace(salt) == "":
+		return nil, &ValidationError{Field: "appSecret", Message: "secret:salt required"}
 	}
 	cfg := config{baseURL: ProductionURL, http: &http.Client{}}
 	for _, opt := range opts {
@@ -103,7 +107,7 @@ func New(sid, key, appSecret string, opts ...Option) (*Client, error) {
 	}
 	u, err := url.Parse(cfg.baseURL)
 	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Hostname() == "" || u.User != nil || u.RawQuery != "" || u.ForceQuery || u.Fragment != "" {
-		return nil, errors.New("wangdian: invalid base URL")
+		return nil, &ValidationError{Field: "baseURL", Message: "invalid base URL"}
 	}
 	endpoint := strings.TrimRight(u.String(), "/")
 	if !strings.HasSuffix(endpoint, "/openapi") {
@@ -153,7 +157,7 @@ func multiTenantClient(client *http.Client) *http.Client {
 // ForSeller binds a separate immutable account.
 func (c *Client) ForSeller(sid string) (*Client, error) {
 	if strings.TrimSpace(sid) == "" {
-		return nil, errors.New("wangdian: empty sid")
+		return nil, &ValidationError{Field: "sid", Message: "empty sid"}
 	}
 	next := *c
 	next.sid = sid
@@ -169,7 +173,7 @@ func (c *Client) send(ctx context.Context, params url.Values, body []byte) ([]by
 	params.Set("sign", signature.Sign(params, body, c.secret))
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, c.endpoint+"?"+params.Encode(), bytes.NewReader(body))
 	if err != nil {
-		return nil, errors.New("wangdian: invalid request")
+		return nil, &ValidationError{Field: "request", Message: "invalid request"}
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Close = c.multi
@@ -196,13 +200,21 @@ func (c *Client) send(ctx context.Context, params url.Values, body []byte) ([]by
 }
 
 func Call[T any](ctx context.Context, c *Client, method string, pager *types.Pager, args ...any) (*types.Response[T], error) {
-	if ctx == nil || c == nil || strings.TrimSpace(method) == "" {
-		return nil, errors.New("wangdian: context, client and method required")
+	switch {
+	case ctx == nil:
+		return nil, &ValidationError{Field: "context", Message: "context required"}
+	case c == nil:
+		return nil, &ValidationError{Field: "client", Message: "client required"}
+	case strings.TrimSpace(method) == "":
+		return nil, &ValidationError{Field: "method", Message: "method required"}
 	}
 	params := url.Values{"sid": {c.sid}, "key": {c.key}, "salt": {c.salt}, "method": {method}, "v": {"1.0"}}
 	if pager != nil {
-		if pager.PageSize <= 0 || pager.PageNo < 0 {
-			return nil, errors.New("wangdian: page size must be positive and page number nonnegative")
+		if pager.PageSize <= 0 {
+			return nil, &ValidationError{Field: "page_size", Message: "page size must be positive"}
+		}
+		if pager.PageNo < 0 {
+			return nil, &ValidationError{Field: "page_no", Message: "page number must be nonnegative"}
 		}
 		params.Set("page_no", strconv.Itoa(pager.PageNo))
 		params.Set("page_size", strconv.Itoa(pager.PageSize))
@@ -216,7 +228,7 @@ func Call[T any](ctx context.Context, c *Client, method string, pager *types.Pag
 	}
 	body, err := json.Marshal(args)
 	if err != nil {
-		return nil, fmt.Errorf("wangdian: encode arguments: %w", err)
+		return nil, &ValidationError{Field: "args", Message: "encode arguments", Cause: err}
 	}
 	for attempt := 0; ; attempt++ {
 		if err := ctx.Err(); err != nil {

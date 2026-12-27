@@ -10,34 +10,53 @@ import (
 )
 
 type EmployeeSearchRequest struct {
+	// 员工编号
 	EmployeeNo string `json:"employee_no,omitzero"`
-	EndTime    string `json:"end_time"`
-	StartTime  string `json:"start_time"`
+	// 结束时间，结束修改时间
+	EndTime string `json:"end_time"`
+	// 开始时间，开始修改时间
+	StartTime string `json:"start_time"`
 }
 
 type EmployeeSearchDataOrderListItem struct {
-	Deleted        types.Int64 `json:"deleted"`
-	DepartmentName types.Text  `json:"department_name"`
-	EmployeeID     types.Int64 `json:"employee_id"`
-	EmployeeNo     types.Text  `json:"employee_no"`
-	Gender         types.Int64 `json:"gender"`
-	IsDisabled     types.Bool  `json:"is_disabled"`
-	IsSystemUser   types.Bool  `json:"is_system_user"`
-	Name           types.Text  `json:"name"`
-	PositionName   types.Text  `json:"position_name"`
-	Remark         types.Text  `json:"remark"`
-	RolesMask      types.Int64 `json:"roles_mask"`
-	Shortname      types.Text  `json:"shortname"`
+	// 删除状态，不为0则表示已经删除
+	Deleted types.Int64 `json:"deleted"`
+	// 部门
+	DepartmentName types.Text `json:"department_name"`
+	// 员工 ID
+	EmployeeID types.Int64 `json:"employee_id"`
+	// 员工编号
+	EmployeeNo types.Text `json:"employee_no"`
+	// 性别：1：男 2：女
+	Gender types.Int64 `json:"gender"`
+	// 是否停用，true: 停用
+	IsDisabled types.Bool `json:"is_disabled"`
+	// 内置员工，是否是系统内置员工
+	IsSystemUser types.Bool `json:"is_system_user"`
+	// 姓名
+	Name types.Text `json:"name"`
+	// 职位
+	PositionName types.Text `json:"position_name"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 工种
+	RolesMask types.Int64 `json:"roles_mask"`
+	// 昵称
+	Shortname types.Text `json:"shortname"`
 }
 
 type EmployeeSearchData struct {
-	OrderList  []EmployeeSearchDataOrderListItem `json:"order_list"`
-	TotalCount types.Int64                       `json:"total_count"`
+	// 单据数据，员工数据
+	OrderList []EmployeeSearchDataOrderListItem `json:"order_list"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type EmployeeSearchResponse = types.Response[EmployeeSearchData]
 
 // EmployeeSearch 员工查询 (setting.Employee.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.Employee.search
 func (s *Service) EmployeeSearch(ctx context.Context, request EmployeeSearchRequest, pager types.Pager) (*EmployeeSearchResponse, error) {
 	return api.Call[EmployeeSearchData](ctx, s.client, "setting.Employee.search", &pager, request)
 }

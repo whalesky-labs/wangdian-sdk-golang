@@ -10,18 +10,27 @@ import (
 )
 
 type GoodsPackUploadRequest struct {
-	BatchNo     string        `json:"batch_no,omitzero"`
-	ExpireDate  string        `json:"expire_date,omitzero"`
-	Num         types.Decimal `json:"num"`
-	PackBarcode string        `json:"pack_barcode,omitzero"`
-	SrcSpecNo   string        `json:"src_spec_no"`
-	Status      int64         `json:"status"`
-	WarehouseNo string        `json:"warehouse_no"`
+	// 批次号
+	BatchNo string `json:"batch_no,omitzero"`
+	// 有效期
+	ExpireDate string `json:"expire_date,omitzero"`
+	// 数量
+	Num types.Decimal `json:"num"`
+	// 箱码（不传值则自动生成）
+	PackBarcode string `json:"pack_barcode,omitzero"`
+	// 商家编码
+	SrcSpecNo string `json:"src_spec_no"`
+	// 状态0：未入库2：已入库
+	Status int64 `json:"status"`
+	// 仓库编号
+	WarehouseNo string `json:"warehouse_no"`
 }
 
 type GoodsPackUploadResponse = types.Response[types.Text]
 
 // GoodsPackUpload 箱码新建 (wms.GoodsPack.upload)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.GoodsPack.upload
 func (s *Service) GoodsPackUpload(ctx context.Context, request GoodsPackUploadRequest) (*GoodsPackUploadResponse, error) {
 	return api.Call[types.Text](ctx, s.client, "wms.GoodsPack.upload", nil, request)
 }

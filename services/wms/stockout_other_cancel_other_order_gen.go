@@ -10,13 +10,17 @@ import (
 )
 
 type StockoutOtherCancelOtherOrderRequest struct {
+	// 出库单号
 	OrderNo string
+	// 是否强制取消，false:仅可以取未确认状态true:待审核的单据会先返回编辑然后再取消
 	IsForce bool
 }
 
 type StockoutOtherCancelOtherOrderResponse = types.Response[types.Raw]
 
 // StockoutOtherCancelOtherOrder 其它出库单取消 (wms.stockout.Other.cancelOtherOrder)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockout.Other.cancelOtherOrder
 func (s *Service) StockoutOtherCancelOtherOrder(ctx context.Context, request StockoutOtherCancelOtherOrderRequest) (*StockoutOtherCancelOtherOrderResponse, error) {
 	return api.Call[types.Raw](ctx, s.client, "wms.stockout.Other.cancelOtherOrder", nil, request.OrderNo, request.IsForce)
 }

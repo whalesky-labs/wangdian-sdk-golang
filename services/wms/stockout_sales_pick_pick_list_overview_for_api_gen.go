@@ -10,106 +10,179 @@ import (
 )
 
 type StockoutSalesPickPickListOverviewForApiRequest struct {
+	// 波次单编号
 	PickNo string
 }
 
 type StockoutSalesPickPickListOverviewForApiDataDataPickGoodsDataListItemPositionDataStockDetailListItem struct {
-	BatchID    types.Int64 `json:"batch_id"`
-	BatchNo    types.Text  `json:"batch_no"`
-	ExpireDate types.Text  `json:"expire_date"`
-	StockNum   types.Int64 `json:"stock_num"`
+	// 批次 ID
+	BatchID types.Int64 `json:"batch_id"`
+	// 批次号
+	BatchNo types.Text `json:"batch_no"`
+	// 有效期
+	ExpireDate types.Text `json:"expire_date"`
+	// 库存数量
+	StockNum types.Int64 `json:"stock_num"`
 }
 
 type StockoutSalesPickPickListOverviewForApiDataDataPickGoodsDataListItemPositionData struct {
-	PositionID      types.Int64                                                                                           `json:"position_id"`
-	PositionNo      types.Text                                                                                            `json:"position_no"`
-	SortNo          types.Text                                                                                            `json:"sort_no"`
+	// 货位 ID
+	PositionID types.Int64 `json:"position_id"`
+	// 货位编号
+	PositionNo types.Text `json:"position_no"`
+	// 排序号
+	SortNo types.Text `json:"sort_no"`
+	// 库存明细列表
 	StockDetailList []StockoutSalesPickPickListOverviewForApiDataDataPickGoodsDataListItemPositionDataStockDetailListItem `json:"stock_detail_list"`
-	ZoneID          types.Int64                                                                                           `json:"zone_id"`
-	ZoneNo          types.Text                                                                                            `json:"zone_no"`
+	// 货区 ID
+	ZoneID types.Int64 `json:"zone_id"`
+	// 货区编号
+	ZoneNo types.Text `json:"zone_no"`
 }
 
 type StockoutSalesPickPickListOverviewForApiDataDataPickGoodsDataListItemPositionListItemStockDetailListItem struct {
-	BatchID    types.Int64 `json:"batch_id"`
-	BatchNo    types.Text  `json:"batch_no"`
-	ExpireDate types.Text  `json:"expire_date"`
-	StockNum   types.Int64 `json:"stock_num"`
+	// 批次 ID
+	BatchID types.Int64 `json:"batch_id"`
+	// 批次号
+	BatchNo types.Text `json:"batch_no"`
+	// 有效期
+	ExpireDate types.Text `json:"expire_date"`
+	// 库存数量
+	StockNum types.Int64 `json:"stock_num"`
 }
 
 type StockoutSalesPickPickListOverviewForApiDataDataPickGoodsDataListItemPositionListItem struct {
-	PositionID      types.Int64                                                                                               `json:"position_id"`
-	PositionNo      types.Text                                                                                                `json:"position_no"`
-	SortNo          types.Text                                                                                                `json:"sort_no"`
+	// 货位 ID
+	PositionID types.Int64 `json:"position_id"`
+	// 货位编号
+	PositionNo types.Text `json:"position_no"`
+	// 排序号
+	SortNo types.Text `json:"sort_no"`
+	// 库存明细列表
 	StockDetailList []StockoutSalesPickPickListOverviewForApiDataDataPickGoodsDataListItemPositionListItemStockDetailListItem `json:"stock_detail_list"`
-	ZoneID          types.Int64                                                                                               `json:"zone_id"`
-	ZoneNo          types.Text                                                                                                `json:"zone_no"`
+	// 货区 ID
+	ZoneID types.Int64 `json:"zone_id"`
+	// 货区编号
+	ZoneNo types.Text `json:"zone_no"`
 }
 
 type StockoutSalesPickPickListOverviewForApiDataDataPickGoodsDataListItemStockoutListItem struct {
-	Index       types.Int64 `json:"index"`
-	LogisticsNo types.Text  `json:"logistics_no"`
-	Num         types.Int64 `json:"num"`
-	SortNum     types.Int64 `json:"sort_num"`
-	StockoutID  types.Int64 `json:"stockout_id"`
-	StockoutNo  types.Text  `json:"stockout_no"`
+	// 索引
+	Index types.Int64 `json:"index"`
+	// 物流单号
+	LogisticsNo types.Text `json:"logistics_no"`
+	// 数量
+	Num types.Int64 `json:"num"`
+	// 分拣数量
+	SortNum types.Int64 `json:"sort_num"`
+	// 出库单 ID
+	StockoutID types.Int64 `json:"stockout_id"`
+	// 出库单号
+	StockoutNo types.Text `json:"stockout_no"`
 }
 
 type StockoutSalesPickPickListOverviewForApiDataDataPickGoodsDataListItem struct {
-	AuxName          types.Text                                                                             `json:"aux_name"`
-	Barcode          types.Text                                                                             `json:"barcode"`
-	BatchID          types.Int64                                                                            `json:"batch_id"`
-	BatchNo          types.Text                                                                             `json:"batch_no"`
-	ContainNum       types.Text                                                                             `json:"contain_num"`
-	Defect           types.Bool                                                                             `json:"defect"`
-	ExpireDate       types.Text                                                                             `json:"expire_date"`
-	GoodsName        types.Text                                                                             `json:"goods_name"`
-	GoodsNo          types.Text                                                                             `json:"goods_no"`
-	ImgURL           types.Text                                                                             `json:"img_url"`
-	Num              types.Int64                                                                            `json:"num"`
-	PickGroupID      types.Int64                                                                            `json:"pick_group_id"`
-	PositionData     StockoutSalesPickPickListOverviewForApiDataDataPickGoodsDataListItemPositionData       `json:"position_data"`
-	PositionList     []StockoutSalesPickPickListOverviewForApiDataDataPickGoodsDataListItemPositionListItem `json:"position_list"`
-	PossiblePosition types.Text                                                                             `json:"possible_position"`
-	ShortName        types.Text                                                                             `json:"short_name"`
-	SNType           types.Int64                                                                            `json:"sn_type"`
-	SpecCode         types.Text                                                                             `json:"spec_code"`
-	SpecID           types.Int64                                                                            `json:"spec_id"`
-	SpecName         types.Text                                                                             `json:"spec_name"`
-	SpecNo           types.Text                                                                             `json:"spec_no"`
-	StockoutList     []StockoutSalesPickPickListOverviewForApiDataDataPickGoodsDataListItemStockoutListItem `json:"stockout_list"`
-	UnitName         types.Text                                                                             `json:"unit_name"`
-	UnitRatio        types.Decimal                                                                          `json:"unit_ratio,omitzero"`
-	ValidityDays     types.Int64                                                                            `json:"validity_days"`
-	ValidityType     types.Int64                                                                            `json:"validity_type"`
+	// 辅助单位
+	AuxName types.Text `json:"aux_name"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 批次 ID
+	BatchID types.Int64 `json:"batch_id"`
+	// 批次号
+	BatchNo types.Text `json:"batch_no"`
+	// 容纳数量
+	ContainNum types.Text `json:"contain_num"`
+	// 是否残次品
+	Defect types.Bool `json:"defect"`
+	// 有效期
+	ExpireDate types.Text `json:"expire_date"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 图片路径
+	ImgURL types.Text `json:"img_url"`
+	// 数量
+	Num types.Int64 `json:"num"`
+	// 拣货分组 ID
+	PickGroupID types.Int64 `json:"pick_group_id"`
+	// 货位信息
+	PositionData StockoutSalesPickPickListOverviewForApiDataDataPickGoodsDataListItemPositionData `json:"position_data"`
+	// 货位列表
+	PositionList []StockoutSalesPickPickListOverviewForApiDataDataPickGoodsDataListItemPositionListItem `json:"position_list"`
+	// 可选货位
+	PossiblePosition types.Text `json:"possible_position"`
+	// 货品简称
+	ShortName types.Text `json:"short_name"`
+	// 启用序列号
+	SNType types.Int64 `json:"sn_type"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 单品 ID
+	SpecID types.Int64 `json:"spec_id"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 出库单列表
+	StockoutList []StockoutSalesPickPickListOverviewForApiDataDataPickGoodsDataListItemStockoutListItem `json:"stockout_list"`
+	// 基本单位名称
+	UnitName types.Text `json:"unit_name"`
+	// 换算系数
+	UnitRatio types.Decimal `json:"unit_ratio,omitzero"`
+	// 有效期天数
+	ValidityDays types.Int64 `json:"validity_days"`
+	// 保质期计算方式
+	ValidityType types.Int64 `json:"validity_type"`
 }
 
 type StockoutSalesPickPickListOverviewForApiDataData struct {
-	AisleNoLen        types.Int64                                                            `json:"aisle_no_len"`
-	CanHangUp         types.Text                                                             `json:"can_hang_up"`
-	IsOneTypeInOrder  types.Text                                                             `json:"is_one_type_in_order"`
-	LogisticsID       types.Int64                                                            `json:"logistics_id"`
-	OrderCount        types.Int64                                                            `json:"order_count"`
+	// 通道编号长度
+	AisleNoLen types.Int64 `json:"aisle_no_len"`
+	// 是否可挂起
+	CanHangUp types.Text `json:"can_hang_up"`
+	// 是否单一货品类型
+	IsOneTypeInOrder types.Text `json:"is_one_type_in_order"`
+	// 物流 ID
+	LogisticsID types.Int64 `json:"logistics_id"`
+	// 子单数量
+	OrderCount types.Int64 `json:"order_count"`
+	// 拣货货品列表
 	PickGoodsDataList []StockoutSalesPickPickListOverviewForApiDataDataPickGoodsDataListItem `json:"pick_goods_data_list"`
-	PickGroupID       types.Int64                                                            `json:"pick_group_id"`
-	PickID            types.Int64                                                            `json:"pick_id"`
-	PickNo            types.Text                                                             `json:"pick_no"`
-	PickType          types.Int64                                                            `json:"pick_type"`
-	PrintType         types.Int64                                                            `json:"print_type"`
-	ScanType          types.Int64                                                            `json:"scan_type"`
-	Sort              types.Bool                                                             `json:"sort"`
-	SortMode          types.Int64                                                            `json:"sort_mode"`
-	SortType          types.Int64                                                            `json:"sort_type"`
-	ZoneID            types.Int64                                                            `json:"zone_id"`
+	// 拣货分组 ID
+	PickGroupID types.Int64 `json:"pick_group_id"`
+	// 拣货 ID
+	PickID types.Int64 `json:"pick_id"`
+	// 波次单编号
+	PickNo types.Text `json:"pick_no"`
+	// 拣货类型
+	PickType types.Int64 `json:"pick_type"`
+	// 打印类型
+	PrintType types.Int64 `json:"print_type"`
+	// 扫描方式
+	ScanType types.Int64 `json:"scan_type"`
+	// 排序
+	Sort types.Bool `json:"sort"`
+	// 排序模式
+	SortMode types.Int64 `json:"sort_mode"`
+	// 排序类型
+	SortType types.Int64 `json:"sort_type"`
+	// 货区 ID
+	ZoneID types.Int64 `json:"zone_id"`
 }
 
 type StockoutSalesPickPickListOverviewForApiData struct {
-	Data   StockoutSalesPickPickListOverviewForApiDataData `json:"data"`
-	Status types.Int64                                     `json:"status"`
+	// 业务数据
+	Data StockoutSalesPickPickListOverviewForApiDataData `json:"data"`
+	// 状态
+	Status types.Int64 `json:"status"`
 }
 
 type StockoutSalesPickPickListOverviewForApiResponse = types.Response[StockoutSalesPickPickListOverviewForApiData]
 
 // StockoutSalesPickPickListOverviewForApi 分拣单全览 (wms.stockout.SalesPick.pickListOverviewForApi)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockout.SalesPick.pickListOverviewForApi
 func (s *Service) StockoutSalesPickPickListOverviewForApi(ctx context.Context, request StockoutSalesPickPickListOverviewForApiRequest) (*StockoutSalesPickPickListOverviewForApiResponse, error) {
 	return api.Call[StockoutSalesPickPickListOverviewForApiData](ctx, s.client, "wms.stockout.SalesPick.pickListOverviewForApi", nil, request.PickNo)
 }

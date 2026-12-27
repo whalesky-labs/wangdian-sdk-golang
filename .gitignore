@@ -1,0 +1,9 @@
+.upstream/
+__pycache__/
+.DS_Store
+.idea/
+.env
+.env.*
+!.env.example
+/coverage.out
+*.test

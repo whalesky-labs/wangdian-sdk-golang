@@ -10,74 +10,133 @@ import (
 )
 
 type ApiGoodsSearchRequest struct {
-	EndTime   string `json:"end_time"`
-	GoodsID   string `json:"goods_id,omitzero"`
-	ShopNo    string `json:"shop_no,omitzero"`
-	SpecID    string `json:"spec_id,omitzero"`
+	// 结束时间，结束修改时间, 时间格式 YYYY-MM-DD HH:MM:SS
+	EndTime string `json:"end_time"`
+	// 平台货品ID 当与 shop_no 组合查询时 可不传时间
+	GoodsID string `json:"goods_id,omitzero"`
+	// 店铺编号 当与 goods_id 组合查询时可不传时间
+	ShopNo string `json:"shop_no,omitzero"`
+	// 平台规格ID 当与 shop_no+goods_id 组合查询时 可不传时间
+	SpecID string `json:"spec_id,omitzero"`
+	// 开始时间，起始修改时间, 时间格式 YYYY-MM-DD HH:MM:SS
 	StartTime string `json:"start_time"`
 }
 
 type ApiGoodsSearchDataGoodsListItem struct {
-	Barcode           types.Text    `json:"barcode"`
-	BrandID           types.Int64   `json:"brand_id"`
-	Cid               types.Text    `json:"cid"`
-	Created           types.Text    `json:"created"`
-	DelistTime        types.Text    `json:"delist_time"`
-	DisableSynUntil   types.Int64   `json:"disable_syn_until"`
-	DisabledReason    types.Text    `json:"disabled_reason"`
-	FlagID            types.Int64   `json:"flag_id"`
-	FlagName          types.Text    `json:"flag_name"`
-	GoodsID           types.Text    `json:"goods_id"`
-	GoodsName         types.Text    `json:"goods_name"`
-	GoodsNo           types.Text    `json:"goods_no"`
-	HoldStock         types.Decimal `json:"hold_stock,omitzero"`
-	HoldStockType     types.Int64   `json:"hold_stock_type"`
-	IsAutoDelisting   types.Bool    `json:"is_auto_delisting"`
-	IsAutoListing     types.Bool    `json:"is_auto_listing"`
-	IsAutoMatch       types.Int64   `json:"is_auto_match"`
-	IsDeleted         types.Int64   `json:"is_deleted"`
-	IsDisableSyn      types.Bool    `json:"is_disable_syn"`
-	LastSynNum        types.Decimal `json:"last_syn_num,omitzero"`
-	LastSynTime       types.Text    `json:"last_syn_time"`
-	ListTime          types.Text    `json:"list_time"`
-	MatchCode         types.Text    `json:"match_code"`
-	MatchTargetID     types.Int64   `json:"match_target_id"`
-	MatchTargetType   types.Int64   `json:"match_target_type"`
-	MerchantCode      types.Text    `json:"merchant_code"`
-	MerchantName      types.Text    `json:"merchant_name"`
-	MerchantNo        types.Text    `json:"merchant_no"`
-	Modified          types.Text    `json:"modified"`
-	OuterID           types.Text    `json:"outer_id"`
-	PicURL            types.Text    `json:"pic_url"`
-	PlatformID        types.Int64   `json:"platform_id"`
-	Price             types.Decimal `json:"price,omitzero"`
-	RecID             types.Int64   `json:"rec_id"`
-	ShopID            types.Int64   `json:"shop_id"`
-	ShopName          types.Text    `json:"shop_name"`
-	ShopNo            types.Text    `json:"shop_no"`
-	SpecCode          types.Text    `json:"spec_code"`
-	SpecID            types.Text    `json:"spec_id"`
-	SpecName          types.Text    `json:"spec_name"`
-	SpecOuterID       types.Text    `json:"spec_outer_id"`
-	SpecSKUProperties types.Text    `json:"spec_sku_properties"`
-	Status            types.Int64   `json:"status"`
-	StockChangeCount  types.Int64   `json:"stock_change_count"`
-	StockNum          types.Decimal `json:"stock_num,omitzero"`
-	StockSynMask      types.Int64   `json:"stock_syn_mask"`
-	StockSynMin       types.Decimal `json:"stock_syn_min,omitzero"`
-	StockSynPercent   types.Int64   `json:"stock_syn_percent"`
-	StockSynPlus      types.Decimal `json:"stock_syn_plus,omitzero"`
-	StockSynRuleNo    types.Text    `json:"stock_syn_rule_no"`
+	// 平台条码信息，平台上的条码，可能存在多个 用 , 号分隔
+	Barcode types.Text `json:"barcode"`
+	// 品牌 ID
+	BrandID types.Int64 `json:"brand_id"`
+	// 平台类目 ID
+	Cid types.Text `json:"cid"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 定时下架时间
+	DelistTime types.Text `json:"delist_time"`
+	// 后台信息同步库存
+	DisableSynUntil types.Int64 `json:"disable_syn_until"`
+	// 停止同步原因
+	DisabledReason types.Text `json:"disabled_reason"`
+	// 标记 ID
+	FlagID types.Int64 `json:"flag_id"`
+	// 标记名称
+	FlagName types.Text `json:"flag_name"`
+	// 货品ID，平台货品ID
+	GoodsID types.Text `json:"goods_id"`
+	// 货品名称，平台货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号，系统货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 占用库存
+	HoldStock types.Decimal `json:"hold_stock,omitzero"`
+	// 占用方式，1拍下减库存 2付款减库存
+	HoldStockType types.Int64 `json:"hold_stock_type"`
+	// 自动下架，是否自动下架true：是false：否
+	IsAutoDelisting types.Bool `json:"is_auto_delisting"`
+	// 自动上架，是否自动上架true：是false：否
+	IsAutoListing types.Bool `json:"is_auto_listing"`
+	// 自动匹配，1自动匹配，0 手动匹配
+	IsAutoMatch types.Int64 `json:"is_auto_match"`
+	// 活动状态，0正常货品，1平台删除，2手工删除
+	IsDeleted types.Int64 `json:"is_deleted"`
+	// 是否停止库存同步
+	IsDisableSyn types.Bool `json:"is_disable_syn"`
+	// 最后同步库存量
+	LastSynNum types.Decimal `json:"last_syn_num,omitzero"`
+	// 最后同步时间
+	LastSynTime types.Text `json:"last_syn_time"`
+	// 定时上架时间
+	ListTime types.Text `json:"list_time"`
+	// 自动匹配的商家编码，如果是根据商家编码自动匹配的，那么这个字段记录了商家编码，可以是货品的编码+规格的编码
+	MatchCode types.Text `json:"match_code"`
+	// 系统货品 ID，match_target_type=1，这值是单品的主键，如果match_target_type=2，这值是组合装的主键
+	MatchTargetID types.Int64 `json:"match_target_id"`
+	// 系统货品，0未指定，1单品，2组合装
+	MatchTargetType types.Int64 `json:"match_target_type"`
+	// 系统规格码，match_target_type=1时返回的为单品规格码、match_target_type=2时返回为空字符串
+	MerchantCode types.Text `json:"merchant_code"`
+	// 系统货品名称，match_target_type=1时返回的为单品的规格名称、match_target_type=2时返回的为组合装货品名称
+	MerchantName types.Text `json:"merchant_name"`
+	// 系统商家编码，match_target_type=1时返回的为单品商家编码、match_target_type=2时返回的为组合装商家编码
+	MerchantNo types.Text `json:"merchant_no"`
+	// 最后修改时间，系统中平台货品最后修改时间, 时间格式 YYYY-MM-DD HH:MM:SS
+	Modified types.Text `json:"modified"`
+	// 平台货品编号
+	OuterID types.Text `json:"outer_id"`
+	// 图片url
+	PicURL types.Text `json:"pic_url"`
+	// 平台 ID
+	PlatformID types.Int64 `json:"platform_id"`
+	// 价格，平台价格
+	Price types.Decimal `json:"price,omitzero"`
+	// 平台货品唯一键
+	RecID types.Int64 `json:"rec_id"`
+	// 店铺 ID
+	ShopID types.Int64 `json:"shop_id"`
+	// 店铺名称
+	ShopName types.Text `json:"shop_name"`
+	// 店铺编号
+	ShopNo types.Text `json:"shop_no"`
+	// 平台规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 规格ID，平台规格ID
+	SpecID types.Text `json:"spec_id"`
+	// 规格名称，平台规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 平台规格编码
+	SpecOuterID types.Text `json:"spec_outer_id"`
+	// 平台sku属性串
+	SpecSKUProperties types.Text `json:"spec_sku_properties"`
+	// 状态，0删除，1在架，2下架
+	Status types.Int64 `json:"status"`
+	// 库存变化时自增量
+	StockChangeCount types.Int64 `json:"stock_change_count"`
+	// 平台库存
+	StockNum types.Decimal `json:"stock_num,omitzero"`
+	// 库存计算方法的掩码
+	StockSynMask types.Int64 `json:"stock_syn_mask"`
+	// 最小同步库存量
+	StockSynMin types.Decimal `json:"stock_syn_min,omitzero"`
+	// 同步百分比
+	StockSynPercent types.Int64 `json:"stock_syn_percent"`
+	// 百分比增加值
+	StockSynPlus types.Decimal `json:"stock_syn_plus,omitzero"`
+	// 同步规则策略编号
+	StockSynRuleNo types.Text `json:"stock_syn_rule_no"`
 }
 
 type ApiGoodsSearchData struct {
-	GoodsList  []ApiGoodsSearchDataGoodsListItem `json:"goods_list"`
-	TotalCount types.Int64                       `json:"total_count"`
+	// 货品数据
+	GoodsList []ApiGoodsSearchDataGoodsListItem `json:"goods_list"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type ApiGoodsSearchResponse = types.Response[ApiGoodsSearchData]
 
 // ApiGoodsSearch 平台货品查询 (goods.ApiGoods.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=goods.ApiGoods.search
 func (s *Service) ApiGoodsSearch(ctx context.Context, request ApiGoodsSearchRequest, pager types.Pager) (*ApiGoodsSearchResponse, error) {
 	return api.Call[ApiGoodsSearchData](ctx, s.client, "goods.ApiGoods.search", &pager, request)
 }

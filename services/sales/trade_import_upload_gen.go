@@ -10,57 +10,99 @@ import (
 )
 
 type TradeImportUploadRequestTradeListItem struct {
-	BuyerMessage    string        `json:"buyer_message,omitzero"`
-	BuyerNick       string        `json:"buyer_nick,omitzero"`
-	CheckTime       string        `json:"check_time,omitzero"`
-	Checker         string        `json:"checker,omitzero"`
-	City            string        `json:"city,omitzero"`
-	ConsignTime     string        `json:"consign_time,omitzero"`
-	CsRemark        string        `json:"cs_remark,omitzero"`
-	District        string        `json:"district,omitzero"`
-	GiftType        *int64        `json:"gift_type,omitzero"`
-	GoodsDiscount   types.Decimal `json:"goods_discount,omitzero"`
-	InvoiceContect  string        `json:"invoice_contect,omitzero"`
-	InvoiceTitle    string        `json:"invoice_title,omitzero"`
-	InvoiceType     *int64        `json:"invoice_type,omitzero"`
-	LogisticsName   string        `json:"logistics_name"`
-	LogisticsNo     string        `json:"logistics_no"`
-	MerchantNo      string        `json:"merchant_no"`
-	Num             types.Decimal `json:"num"`
-	OrderPrice      types.Decimal `json:"order_price"`
-	PayTime         string        `json:"pay_time,omitzero"`
-	PostAmount      types.Decimal `json:"post_amount,omitzero"`
-	PrintTime       string        `json:"print_time,omitzero"`
-	Province        string        `json:"province,omitzero"`
-	Receivable      types.Decimal `json:"receivable"`
-	ReceiverAddress string        `json:"receiver_address"`
-	ReceiverDtb     string        `json:"receiver_dtb,omitzero"`
-	ReceiverMobile  string        `json:"receiver_mobile"`
-	ReceiverName    string        `json:"receiver_name"`
-	ReceiverZip     string        `json:"receiver_zip,omitzero"`
-	Salesman        string        `json:"salesman,omitzero"`
-	ScanTime        string        `json:"scan_time,omitzero"`
-	ShopName        string        `json:"shop_name"`
-	SrcOid          string        `json:"src_oid,omitzero"`
-	SrcTids         string        `json:"src_tids,omitzero"`
-	TradeFrom       *int64        `json:"trade_from,omitzero"`
-	TradeNo         string        `json:"trade_no"`
-	TradeTime       string        `json:"trade_time,omitzero"`
-	TradeType       *int64        `json:"trade_type,omitzero"`
-	WarehouseName   string        `json:"warehouse_name"`
+	// 买家留言
+	BuyerMessage string `json:"buyer_message,omitzero"`
+	// 客户网名
+	BuyerNick string `json:"buyer_nick,omitzero"`
+	// 审单时间yyyy-MM-dd HH:mm:ss格式
+	CheckTime string `json:"check_time,omitzero"`
+	// 审单员
+	Checker string `json:"checker,omitzero"`
+	// 城市
+	City string `json:"city,omitzero"`
+	// 发货时间yyyy-MM-dd HH:mm:ss格式
+	ConsignTime string `json:"consign_time,omitzero"`
+	// 客服备注
+	CsRemark string `json:"cs_remark,omitzero"`
+	// 区县
+	District string `json:"district,omitzero"`
+	// 赠品方式0：非赠品1：自动赠送2：手动赠送3：回购自动赠送
+	GiftType *int64 `json:"gift_type,omitzero"`
+	// 货品优惠
+	GoodsDiscount types.Decimal `json:"goods_discount,omitzero"`
+	// 发票内容
+	InvoiceContect string `json:"invoice_contect,omitzero"`
+	// 发票抬头
+	InvoiceTitle string `json:"invoice_title,omitzero"`
+	// 发票类型0：不需要发票1：普通发票2：增值税发票
+	InvoiceType *int64 `json:"invoice_type,omitzero"`
+	// 物流公司名称，系统内自定义的物流公司名称
+	LogisticsName string `json:"logistics_name"`
+	// 物流单号
+	LogisticsNo string `json:"logistics_no"`
+	// 商家编码
+	MerchantNo string `json:"merchant_no"`
+	// 货品数量
+	Num types.Decimal `json:"num"`
+	// 货品价格
+	OrderPrice types.Decimal `json:"order_price"`
+	// 付款时间yyyy-MM-dd HH:mm:ss格式
+	PayTime string `json:"pay_time,omitzero"`
+	// 邮费
+	PostAmount types.Decimal `json:"post_amount,omitzero"`
+	// 打单时间yyyy-MM-dd HH:mm:ss格式
+	PrintTime string `json:"print_time,omitzero"`
+	// 省份
+	Province string `json:"province,omitzero"`
+	// 应收金额
+	Receivable types.Decimal `json:"receivable"`
+	// 地址
+	ReceiverAddress string `json:"receiver_address"`
+	// 大头笔
+	ReceiverDtb string `json:"receiver_dtb,omitzero"`
+	// 电话
+	ReceiverMobile string `json:"receiver_mobile"`
+	// 收件人
+	ReceiverName string `json:"receiver_name"`
+	// 邮编
+	ReceiverZip string `json:"receiver_zip,omitzero"`
+	// 业务员
+	Salesman string `json:"salesman,omitzero"`
+	// 扫描时间yyyy-MM-dd HH:mm:ss格式
+	ScanTime string `json:"scan_time,omitzero"`
+	// 店铺名称
+	ShopName string `json:"shop_name"`
+	// 原始子单号
+	SrcOid string `json:"src_oid,omitzero"`
+	// 原始单号
+	SrcTids string `json:"src_tids,omitzero"`
+	// 订单来源1：API抓单2：手工建单3：导入5：接口推送6：补发订单7：PDA选货开单
+	TradeFrom *int64 `json:"trade_from,omitzero"`
+	// 订单编号
+	TradeNo string `json:"trade_no"`
+	// 下单时间yyyy-MM-dd HH:mm:ss格式
+	TradeTime string `json:"trade_time,omitzero"`
+	// 订单类别1：网店销售2：线下订单3：售后换货4：批发业务7：现款销售
+	TradeType *int64 `json:"trade_type,omitzero"`
+	// 仓库名称
+	WarehouseName string `json:"warehouse_name"`
 }
 
 type TradeImportUploadRequest struct {
+	// 订单列表
 	TradeList []TradeImportUploadRequestTradeListItem
 }
 
 type TradeImportUploadData struct {
+	// 返回信息，固定返回ok,该值不可以作为请求是否成功的标志
 	Message types.Text `json:"message"`
 }
 
 type TradeImportUploadResponse = types.Response[TradeImportUploadData]
 
 // TradeImportUpload 已完成订单推送 (sales.TradeImport.upload)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=sales.TradeImport.upload
 func (s *Service) TradeImportUpload(ctx context.Context, request TradeImportUploadRequest) (*TradeImportUploadResponse, error) {
 	return api.Call[TradeImportUploadData](ctx, s.client, "sales.TradeImport.upload", nil, request.TradeList)
 }

@@ -10,39 +10,60 @@ import (
 )
 
 type StrategyVirtualWarehouseStrategyAllocationCreateRequestParams struct {
-	CheckOrderStatus *bool    `json:"check_order_status,omitzero"`
-	ExecuteStrategy  *bool    `json:"execute_strategy,omitzero"`
-	Mode             int64    `json:"mode"`
-	OldRuleNo        string   `json:"old_rule_no,omitzero"`
-	OrderNoList      []string `json:"order_no_list,omitzero"`
-	Range            int64    `json:"range"`
-	RuleName         string   `json:"rule_name"`
-	RuleNo           string   `json:"rule_no"`
-	SrcOrderType     string   `json:"src_order_type,omitzero"`
+	// 校验单据状态，默认 false 不校验 ，true 则校验单据状态是否为已审核，只有已审核才能创建成功
+	CheckOrderStatus *bool `json:"check_order_status,omitzero"`
+	// 立刻执行对应策略，默认是
+	ExecuteStrategy *bool `json:"execute_strategy,omitzero"`
+	// 分配模式0：货品1：全局2：品牌
+	Mode int64 `json:"mode"`
+	// 旧规则编码，修改时 该字段必传不传或者传入为空的情况下为新建（仅支持修改mode=0的单据）
+	OldRuleNo string `json:"old_rule_no,omitzero"`
+	// 关联单号
+	OrderNoList []string `json:"order_no_list,omitzero"`
+	// 分配范围0：指定单据1：所有单据
+	Range int64 `json:"range"`
+	// 规则名称
+	RuleName string `json:"rule_name"`
+	// 规则编码
+	RuleNo string `json:"rule_no"`
+	// 关联单类型0：采购单1：其他入库业务单2：调拨单3：生产成品单
+	SrcOrderType string `json:"src_order_type,omitzero"`
 }
 
 type StrategyVirtualWarehouseStrategyAllocationCreateRequestDetailItem struct {
-	BrandNoList    []string      `json:"brand_no_list,omitzero"`
-	Num            types.Decimal `json:"num,omitzero"`
-	Priority       *int64        `json:"priority,omitzero"`
-	Ratio          types.Decimal `json:"ratio,omitzero"`
-	RecID          *int64        `json:"rec_id,omitzero"`
-	SpecNo         string        `json:"spec_no"`
-	VirWarehouseNo string        `json:"vir_warehouse_no"`
+	// 品牌编码
+	BrandNoList []string `json:"brand_no_list,omitzero"`
+	// 锁定库存量
+	Num types.Decimal `json:"num,omitzero"`
+	// 优先级
+	Priority *int64 `json:"priority,omitzero"`
+	// 锁定比例
+	Ratio types.Decimal `json:"ratio,omitzero"`
+	// 明细主键 ID，主键id修改时必须传入只修改"优先级、锁定库存量、锁定比例"这三个字段
+	RecID *int64 `json:"rec_id,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
+	// 虚拟仓编码
+	VirWarehouseNo string `json:"vir_warehouse_no"`
 }
 
 type StrategyVirtualWarehouseStrategyAllocationCreateRequest struct {
+	// 策略信息，业务请求参数
 	Params StrategyVirtualWarehouseStrategyAllocationCreateRequestParams
+	// 策略明细信息
 	Detail []StrategyVirtualWarehouseStrategyAllocationCreateRequestDetailItem
 }
 
 type StrategyVirtualWarehouseStrategyAllocationCreateData struct {
+	// 业务数据
 	Data types.Text `json:"data"`
 }
 
 type StrategyVirtualWarehouseStrategyAllocationCreateResponse = types.Response[StrategyVirtualWarehouseStrategyAllocationCreateData]
 
 // StrategyVirtualWarehouseStrategyAllocationCreate 虚拟仓库存分配策略创建 (setting.strategy.VirtualWarehouse.strategyAllocationCreate)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.strategy.VirtualWarehouse.strategyAllocationCreate
 func (s *Service) StrategyVirtualWarehouseStrategyAllocationCreate(ctx context.Context, request StrategyVirtualWarehouseStrategyAllocationCreateRequest) (*StrategyVirtualWarehouseStrategyAllocationCreateResponse, error) {
 	return api.Call[StrategyVirtualWarehouseStrategyAllocationCreateData](ctx, s.client, "setting.strategy.VirtualWarehouse.strategyAllocationCreate", nil, request.Params, request.Detail)
 }

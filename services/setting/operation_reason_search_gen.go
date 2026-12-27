@@ -10,29 +10,43 @@ import (
 )
 
 type OperationReasonSearchRequest struct {
-	EndTime   string `json:"end_time,omitzero"`
+	// 结束时间，最后修改时间, yyyy-MM-dd HH:mm:ss格式
+	EndTime string `json:"end_time,omitzero"`
+	// 开始时间，最后修改时间, yyyy-MM-dd HH:mm:ss格式
 	StartTime string `json:"start_time,omitzero"`
 }
 
 type OperationReasonSearchDataDetailListItem struct {
-	ClassID    types.Int64 `json:"class_id"`
-	Created    types.Text  `json:"created"`
-	IsBuiltin  types.Text  `json:"is_builtin"`
-	IsDisabled types.Text  `json:"is_disabled"`
-	Modified   types.Text  `json:"modified"`
-	Priority   types.Int64 `json:"priority"`
-	ReasonID   types.Int64 `json:"reason_id"`
-	Title      types.Text  `json:"title"`
+	// 分类 ID
+	ClassID types.Int64 `json:"class_id"`
+	// 创建时间，yyyy-MM-dd HH:mm:ss格式
+	Created types.Text `json:"created"`
+	// 是否内置
+	IsBuiltin types.Text `json:"is_builtin"`
+	// 是否已停用
+	IsDisabled types.Text `json:"is_disabled"`
+	// 最后修改时间，yyyy-MM-dd HH:mm:ss格式
+	Modified types.Text `json:"modified"`
+	// 优先级
+	Priority types.Int64 `json:"priority"`
+	// 退换原因 ID
+	ReasonID types.Int64 `json:"reason_id"`
+	// 名称
+	Title types.Text `json:"title"`
 }
 
 type OperationReasonSearchData struct {
+	// 数据节点
 	DetailList []OperationReasonSearchDataDetailListItem `json:"detail_list"`
-	TotalCount types.Int64                               `json:"total_count"`
+	// 总条数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type OperationReasonSearchResponse = types.Response[OperationReasonSearchData]
 
 // OperationReasonSearch 退换原因查询 (setting.OperationReason.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.OperationReason.search
 func (s *Service) OperationReasonSearch(ctx context.Context, request OperationReasonSearchRequest, pager types.Pager) (*OperationReasonSearchResponse, error) {
 	return api.Call[OperationReasonSearchData](ctx, s.client, "setting.OperationReason.search", &pager, request)
 }

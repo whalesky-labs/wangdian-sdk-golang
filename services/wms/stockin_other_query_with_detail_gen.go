@@ -10,78 +10,138 @@ import (
 )
 
 type StockinOtherQueryWithDetailRequest struct {
-	EndTime          string `json:"end_time"`
-	OtherStockinNo   string `json:"other_stockin_no,omitzero"`
-	ReasonName       string `json:"reason_name,omitzero"`
-	StartTime        string `json:"start_time"`
-	Status           string `json:"status,omitzero"`
-	StockinNo        string `json:"stockin_no,omitzero"`
-	WarehouseNo      string `json:"warehouse_no,omitzero"`
+	// 结束时间，结束修改时间，上同开始时间
+	EndTime string `json:"end_time"`
+	// 其它入库业务单号
+	OtherStockinNo string `json:"other_stockin_no,omitzero"`
+	// 入库原因
+	ReasonName string `json:"reason_name,omitzero"`
+	// 开始时间，起始修改时间，若无入库单号或源单号，则为必填
+	StartTime string `json:"start_time"`
+	// 入库单状态，英文逗号拼接的状态值:10=已取消，20=编辑中，30=待审核/待处理，37=待质检 ，40=质检待确认，80=已完成
+	Status string `json:"status,omitzero"`
+	// 入库单号
+	StockinNo string `json:"stockin_no,omitzero"`
+	// 仓库编号
+	WarehouseNo string `json:"warehouse_no,omitzero"`
+	// wms借调单号
 	WMSStockChangeNo string `json:"wms_stock_change_no,omitzero"`
 }
 
 type StockinOtherQueryWithDetailDataOrderItemDetailListItem struct {
-	BatchNo          types.Text    `json:"batch_no"`
-	BrandName        types.Text    `json:"brand_name"`
-	BrandNo          types.Text    `json:"brand_no"`
+	// 批次号
+	BatchNo types.Text `json:"batch_no"`
+	// 品牌名称
+	BrandName types.Text `json:"brand_name"`
+	// 品牌编号
+	BrandNo types.Text `json:"brand_no"`
+	// 入库价
 	CheckedCostPrice types.Decimal `json:"checked_cost_price,omitzero"`
-	Defect           types.Bool    `json:"defect"`
-	ExpireDate       types.Text    `json:"expire_date"`
-	GoodsCount       types.Decimal `json:"goods_count,omitzero"`
-	GoodsName        types.Text    `json:"goods_name"`
-	GoodsNo          types.Text    `json:"goods_no"`
-	GoodsUnit        types.Text    `json:"goods_unit"`
-	PositionNo       types.Text    `json:"position_no"`
-	ProductionDate   types.Text    `json:"production_date"`
-	Prop2            types.Text    `json:"prop2"`
-	RecID            types.Int64   `json:"rec_id"`
-	Remark           types.Text    `json:"remark"`
-	RightNum         types.Decimal `json:"right_num,omitzero"`
-	SpecCode         types.Text    `json:"spec_code"`
-	SpecName         types.Text    `json:"spec_name"`
-	SpecNo           types.Text    `json:"spec_no"`
-	StockinID        types.Int64   `json:"stockin_id"`
-	TotalCost        types.Decimal `json:"total_cost,omitzero"`
+	// 是否残品，true：残次品false：正品
+	Defect types.Bool `json:"defect"`
+	// 有效期
+	ExpireDate types.Text `json:"expire_date"`
+	// 数量
+	GoodsCount types.Decimal `json:"goods_count,omitzero"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 单位
+	GoodsUnit types.Text `json:"goods_unit"`
+	// 货位编号
+	PositionNo types.Text `json:"position_no"`
+	// 生产日期
+	ProductionDate types.Text `json:"production_date"`
+	// 自定义属性2（货品档案单品自定义属性2）
+	Prop2 types.Text `json:"prop2"`
+	// 明细 ID(主键)
+	RecID types.Int64 `json:"rec_id"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 调整后数量
+	RightNum types.Decimal `json:"right_num,omitzero"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 入库单ID
+	StockinID types.Int64 `json:"stockin_id"`
+	// 总成本（存货成本*数量）
+	TotalCost types.Decimal `json:"total_cost,omitzero"`
 }
 
 type StockinOtherQueryWithDetailDataOrderItem struct {
-	CheckTime          types.Text                                               `json:"check_time"`
-	CreatedTime        types.Text                                               `json:"created_time"`
-	DetailList         []StockinOtherQueryWithDetailDataOrderItemDetailListItem `json:"detail_list"`
-	FlagName           types.Text                                               `json:"flag_name"`
-	GoodsCount         types.Decimal                                            `json:"goods_count,omitzero"`
-	LogisticsCompanyNo types.Text                                               `json:"logistics_company_no"`
-	LogisticsNo        types.Text                                               `json:"logistics_no"`
-	LogisticsType      types.Int64                                              `json:"logistics_type"`
-	OperatorName       types.Text                                               `json:"operator_name"`
-	OrderNo            types.Text                                               `json:"order_no"`
-	Reason             types.Text                                               `json:"reason"`
-	Remark             types.Text                                               `json:"remark"`
-	SoiProp1           types.Text                                               `json:"soi_prop1"`
-	SoiProp2           types.Text                                               `json:"soi_prop2"`
-	SoiProp3           types.Text                                               `json:"soi_prop3"`
-	SoiProp4           types.Text                                               `json:"soi_prop4"`
-	SoiProp5           types.Text                                               `json:"soi_prop5"`
-	SoiProp6           types.Text                                               `json:"soi_prop6"`
-	SrcOrderNo         types.Text                                               `json:"src_order_no"`
-	Status             types.Int64                                              `json:"status"`
-	StockinID          types.Int64                                              `json:"stockin_id"`
-	StockinTime        types.Text                                               `json:"stockin_time"`
-	TotalCost          types.Decimal                                            `json:"total_cost,omitzero"`
-	TotalPrice         types.Decimal                                            `json:"total_price,omitzero"`
-	WarehouseName      types.Text                                               `json:"warehouse_name"`
-	WarehouseNo        types.Text                                               `json:"warehouse_no"`
-	WMSStockChangeNo   types.Text                                               `json:"wms_stock_change_no"`
+	// 审核时间
+	CheckTime types.Text `json:"check_time"`
+	// 建单时间
+	CreatedTime types.Text `json:"created_time"`
+	// 入库单明细
+	DetailList []StockinOtherQueryWithDetailDataOrderItemDetailListItem `json:"detail_list"`
+	// 标记名称
+	FlagName types.Text `json:"flag_name"`
+	// 货品总数
+	GoodsCount types.Decimal `json:"goods_count,omitzero"`
+	// 物流公司编号，系统物流公司编号（设置--基本设置--物流页面查看）（奇门自定义接口不返回）
+	LogisticsCompanyNo types.Text `json:"logistics_company_no"`
+	// 物流单号
+	LogisticsNo types.Text `json:"logistics_no"`
+	// 物流类型
+	LogisticsType types.Int64 `json:"logistics_type"`
+	// 操作员（操作员为系统时不返回）
+	OperatorName types.Text `json:"operator_name"`
+	// 入库单号
+	OrderNo types.Text `json:"order_no"`
+	// 其他入库原因
+	Reason types.Text `json:"reason"`
+	// 备注，入库单备注
+	Remark types.Text `json:"remark"`
+	// 业务单自定义属性1
+	SoiProp1 types.Text `json:"soi_prop1"`
+	// 业务单自定义属性2
+	SoiProp2 types.Text `json:"soi_prop2"`
+	// 业务单自定义属性3
+	SoiProp3 types.Text `json:"soi_prop3"`
+	// 业务单自定义属性4
+	SoiProp4 types.Text `json:"soi_prop4"`
+	// 业务单自定义属性5
+	SoiProp5 types.Text `json:"soi_prop5"`
+	// 业务单自定义属性6
+	SoiProp6 types.Text `json:"soi_prop6"`
+	// 业务单号，其它入库业务单号
+	SrcOrderNo types.Text `json:"src_order_no"`
+	// 状态，入库单状态10=已取消，20=编辑中，30=待审核/待处理，37=待质检 ，40=质检待确认，80=已完成
+	Status types.Int64 `json:"status"`
+	// 入库单ID
+	StockinID types.Int64 `json:"stockin_id"`
+	// 修改时间
+	StockinTime types.Text `json:"stockin_time"`
+	// 入库总金额
+	TotalCost types.Decimal `json:"total_cost,omitzero"`
+	// 总成本价
+	TotalPrice types.Decimal `json:"total_price,omitzero"`
+	// 仓库名称
+	WarehouseName types.Text `json:"warehouse_name"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
+	// wms借调单号
+	WMSStockChangeNo types.Text `json:"wms_stock_change_no"`
 }
 
 type StockinOtherQueryWithDetailData struct {
-	Order      []StockinOtherQueryWithDetailDataOrderItem `json:"order"`
-	TotalCount types.Int64                                `json:"total_count"`
+	// 单据数据，入库单相关数据
+	Order []StockinOtherQueryWithDetailDataOrderItem `json:"order"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockinOtherQueryWithDetailResponse = types.Response[StockinOtherQueryWithDetailData]
 
 // StockinOtherQueryWithDetail 其它入库单查询 (wms.stockin.Other.queryWithDetail)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockin.Other.queryWithDetail
 func (s *Service) StockinOtherQueryWithDetail(ctx context.Context, request StockinOtherQueryWithDetailRequest, pager types.Pager) (*StockinOtherQueryWithDetailResponse, error) {
 	return api.Call[StockinOtherQueryWithDetailData](ctx, s.client, "wms.stockin.Other.queryWithDetail", &pager, request)
 }

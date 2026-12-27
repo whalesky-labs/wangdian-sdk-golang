@@ -10,48 +10,81 @@ import (
 )
 
 type RefundRawRefundUploadRequestOrderListItem struct {
-	ActualRefundAmount  types.Decimal `json:"actual_refund_amount"`
-	BuyerNick           string        `json:"buyer_nick"`
-	CurrentPhaseTimeout string        `json:"current_phase_timeout,omitzero"`
-	GoodsID             string        `json:"goods_id,omitzero"`
-	GoodsNo             string        `json:"goods_no,omitzero"`
-	IsAftersale         int64         `json:"is_aftersale"`
-	IsRejectReturn      *bool         `json:"is_reject_return,omitzero"`
-	LogisticsName       string        `json:"logistics_name,omitzero"`
-	LogisticsNo         string        `json:"logistics_no,omitzero"`
-	Num                 types.Decimal `json:"num"`
-	Oid                 string        `json:"oid"`
-	PayAccount          string        `json:"pay_account,omitzero"`
-	PayNo               string        `json:"pay_no,omitzero"`
-	Price               types.Decimal `json:"price,omitzero"`
-	Reason              string        `json:"reason"`
-	RefundAmount        types.Decimal `json:"refund_amount"`
-	RefundNo            string        `json:"refund_no"`
-	RefundTime          string        `json:"refund_time,omitzero"`
-	RefundVersion       string        `json:"refund_version"`
-	Remark              string        `json:"remark,omitzero"`
-	SpecID              string        `json:"spec_id,omitzero"`
-	SpecNo              string        `json:"spec_no,omitzero"`
-	Status              int64         `json:"status"`
-	Tid                 string        `json:"tid"`
-	Title               string        `json:"title"`
-	TotalAmount         types.Decimal `json:"total_amount,omitzero"`
-	Type                int64         `json:"type"`
+	// 实际退款金额
+	ActualRefundAmount types.Decimal `json:"actual_refund_amount"`
+	// 客户网名
+	BuyerNick string `json:"buyer_nick"`
+	// 退款成功时间
+	CurrentPhaseTimeout string `json:"current_phase_timeout,omitzero"`
+	// 平台货品 ID
+	GoodsID string `json:"goods_id,omitzero"`
+	// 平台货品编号
+	GoodsNo string `json:"goods_no,omitzero"`
+	// 是否售后退款单
+	IsAftersale int64 `json:"is_aftersale"`
+	// 是否拒收 1 : 是 0 : 否
+	IsRejectReturn *bool `json:"is_reject_return,omitzero"`
+	// 物流公司名称（支持自定义推送），若无传空字符串
+	LogisticsName string `json:"logistics_name,omitzero"`
+	// 物流单号
+	LogisticsNo string `json:"logistics_no,omitzero"`
+	// 货品数量
+	Num types.Decimal `json:"num"`
+	// 原始子单号
+	Oid string `json:"oid"`
+	// 买家支付帐号
+	PayAccount string `json:"pay_account,omitzero"`
+	// 支付订单号
+	PayNo string `json:"pay_no,omitzero"`
+	// 单价
+	Price types.Decimal `json:"price,omitzero"`
+	// 退款原因
+	Reason string `json:"reason"`
+	// 申请退款金额
+	RefundAmount types.Decimal `json:"refund_amount"`
+	// 原始退款单号
+	RefundNo string `json:"refund_no"`
+	// 退款创建时间
+	RefundTime string `json:"refund_time,omitzero"`
+	// 退款版本，默认传1即可
+	RefundVersion string `json:"refund_version"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 平台规格 ID
+	SpecID string `json:"spec_id,omitzero"`
+	// 平台规格编号
+	SpecNo string `json:"spec_no,omitzero"`
+	// 平台状态，1取消退款,2已申请退款,3等待退货,4等待收货,5退款成功
+	Status int64 `json:"status"`
+	// 原始单号
+	Tid string `json:"tid"`
+	// 标题，对应原始退款单页面主单货品字段,若无传空字符串
+	Title string `json:"title"`
+	// 退款货品总价
+	TotalAmount types.Decimal `json:"total_amount,omitzero"`
+	// 退款单类型，0取消订单1退款(未发货，退款申请)2退货退款 4退款不退货当type=3时原始退款单递交不会生成系统退货单
+	Type int64 `json:"type"`
 }
 
 type RefundRawRefundUploadRequest struct {
-	ShopNo    string
+	// 店铺编号
+	ShopNo string
+	// 原始退款单列表
 	OrderList []RefundRawRefundUploadRequestOrderListItem
 }
 
 type RefundRawRefundUploadData struct {
+	// 更新订单数，执行成功，返回更新订单的数量
 	ChgCount types.Int64 `json:"chg_count"`
+	// 新增订单数，执行成功，返回新增订单的数量
 	NewCount types.Int64 `json:"new_count"`
 }
 
 type RefundRawRefundUploadResponse = types.Response[RefundRawRefundUploadData]
 
 // RefundRawRefundUpload 原始退款单推送 (aftersales.refund.RawRefund.upload)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=aftersales.refund.RawRefund.upload
 func (s *Service) RefundRawRefundUpload(ctx context.Context, request RefundRawRefundUploadRequest) (*RefundRawRefundUploadResponse, error) {
 	return api.Call[RefundRawRefundUploadData](ctx, s.client, "aftersales.refund.RawRefund.upload", nil, request.ShopNo, request.OrderList)
 }

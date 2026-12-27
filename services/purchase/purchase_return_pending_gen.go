@@ -10,22 +10,29 @@ import (
 )
 
 type PurchaseReturnPendingRequest struct {
+	// 采购退货单号
 	PurchaseReturnNos []string
 }
 
 type PurchaseReturnPendingDataErrorInfoItem struct {
+	// 错误信息
 	Message types.Text `json:"message"`
+	// 采购退货单号
 	OrderNo types.Text `json:"order_no"`
 }
 
 type PurchaseReturnPendingData struct {
+	// 错误信息，如果没有错误信息返回空List
 	ErrorInfo []PurchaseReturnPendingDataErrorInfoItem `json:"error_info"`
-	Status    types.Int64                              `json:"status"`
+	// 状态，0表示正常
+	Status types.Int64 `json:"status"`
 }
 
 type PurchaseReturnPendingResponse = types.Response[PurchaseReturnPendingData]
 
 // PurchaseReturnPending 采购退货单停止等待 (purchase.PurchaseReturn.pending)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=purchase.PurchaseReturn.pending
 func (s *Service) PurchaseReturnPending(ctx context.Context, request PurchaseReturnPendingRequest) (*PurchaseReturnPendingResponse, error) {
 	return api.Call[PurchaseReturnPendingData](ctx, s.client, "purchase.PurchaseReturn.pending", nil, request.PurchaseReturnNos)
 }

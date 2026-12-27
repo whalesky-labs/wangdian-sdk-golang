@@ -10,52 +10,86 @@ import (
 )
 
 type StrategyVirtualWarehouseStrategyAllocationQueryRequest struct {
-	GoodsNo            string `json:"goods_no,omitzero"`
-	RuleName           string `json:"rule_name,omitzero"`
-	RuleNo             string `json:"rule_no,omitzero"`
-	SpecNo             string `json:"spec_no,omitzero"`
+	// 货品编号（前缀）
+	GoodsNo string `json:"goods_no,omitzero"`
+	// 规则名称（前缀）
+	RuleName string `json:"rule_name,omitzero"`
+	// 规则编号（前缀）
+	RuleNo string `json:"rule_no,omitzero"`
+	// 商家编码（前缀）
+	SpecNo string `json:"spec_no,omitzero"`
+	// 仓库编号，虚拟仓仓库编号(暂不支持批量)(如果一个规则有多个使用其中一个搜索会将这个策略搜索出来也会显示这个策略全部的虚拟仓)
 	VirtualWarehouseNo string `json:"virtual_warehouse_no,omitzero"`
 }
 
 type StrategyVirtualWarehouseStrategyAllocationQueryDataOrderListItemDetailListItem struct {
-	BrandID       types.Text    `json:"brand_id"`
-	BrandName     types.Text    `json:"brand_name"`
-	Created       types.Text    `json:"created"`
-	GoodsName     types.Text    `json:"goods_name"`
-	GoodsNo       types.Text    `json:"goods_no"`
-	Num           types.Decimal `json:"num,omitzero"`
-	OrderID       types.Text    `json:"order_id"`
-	Priority      types.Decimal `json:"priority,omitzero"`
-	PurchaseNum   types.Decimal `json:"purchase_num,omitzero"`
-	Ratio         types.Decimal `json:"ratio,omitzero"`
-	RecID         types.Int64   `json:"rec_id"`
-	SpecCode      types.Text    `json:"spec_code"`
-	SpecID        types.Text    `json:"spec_id"`
-	SpecName      types.Text    `json:"spec_name"`
-	SpecNo        types.Text    `json:"spec_no"`
-	SumFinalNum   types.Decimal `json:"sum_final_num,omitzero"`
-	WarehouseID   types.Text    `json:"warehouse_id"`
-	WarehouseName types.Text    `json:"warehouse_name"`
-	WarehouseNo   types.Text    `json:"warehouse_no"`
+	// 品牌 ID
+	BrandID types.Text `json:"brand_id"`
+	// 品牌名称
+	BrandName types.Text `json:"brand_name"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 锁定库存
+	Num types.Decimal `json:"num,omitzero"`
+	// 单据 ID
+	OrderID types.Text `json:"order_id"`
+	// 分配优先级
+	Priority types.Decimal `json:"priority,omitzero"`
+	// 总数量
+	PurchaseNum types.Decimal `json:"purchase_num,omitzero"`
+	// 锁定比例
+	Ratio types.Decimal `json:"ratio,omitzero"`
+	// 主键 ID，明细主键 ID(修改接口需要传入该字段)
+	RecID types.Int64 `json:"rec_id"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 单品 ID
+	SpecID types.Text `json:"spec_id"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 实际分配数量
+	SumFinalNum types.Decimal `json:"sum_final_num,omitzero"`
+	// 仓库 ID
+	WarehouseID types.Text `json:"warehouse_id"`
+	// 虚拟仓名称
+	WarehouseName types.Text `json:"warehouse_name"`
+	// 虚拟仓编号
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type StrategyVirtualWarehouseStrategyAllocationQueryDataOrderListItem struct {
+	// 明细信息
 	DetailList []StrategyVirtualWarehouseStrategyAllocationQueryDataOrderListItemDetailListItem `json:"detail_list"`
-	Mode       types.Int64                                                                      `json:"mode"`
-	Name       types.Text                                                                       `json:"name"`
-	OrderID    types.Text                                                                       `json:"order_id"`
-	RuleName   types.Text                                                                       `json:"rule_name"`
-	RuleNo     types.Text                                                                       `json:"rule_no"`
+	// 分配模式，此接口限制mode=0货品模式，其他模式不支持拉取
+	Mode types.Int64 `json:"mode"`
+	// 虚拟仓，货品明细的虚拟仓
+	Name types.Text `json:"name"`
+	// 单据 ID
+	OrderID types.Text `json:"order_id"`
+	// 规则名称
+	RuleName types.Text `json:"rule_name"`
+	// 规则编号
+	RuleNo types.Text `json:"rule_no"`
 }
 
 type StrategyVirtualWarehouseStrategyAllocationQueryData struct {
-	OrderList  []StrategyVirtualWarehouseStrategyAllocationQueryDataOrderListItem `json:"order_list"`
-	TotalCount types.Int64                                                        `json:"total_count"`
+	// 数据，明细数据
+	OrderList []StrategyVirtualWarehouseStrategyAllocationQueryDataOrderListItem `json:"order_list"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StrategyVirtualWarehouseStrategyAllocationQueryResponse = types.Response[StrategyVirtualWarehouseStrategyAllocationQueryData]
 
 // StrategyVirtualWarehouseStrategyAllocationQuery 虚拟仓库存分配策略查询 (setting.strategy.VirtualWarehouse.strategyAllocationQuery)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.strategy.VirtualWarehouse.strategyAllocationQuery
 func (s *Service) StrategyVirtualWarehouseStrategyAllocationQuery(ctx context.Context, request StrategyVirtualWarehouseStrategyAllocationQueryRequest, pager types.Pager) (*StrategyVirtualWarehouseStrategyAllocationQueryResponse, error) {
 	return api.Call[StrategyVirtualWarehouseStrategyAllocationQueryData](ctx, s.client, "setting.strategy.VirtualWarehouse.strategyAllocationQuery", &pager, request)
 }

@@ -10,13 +10,17 @@ import (
 )
 
 type StockSyncCancelSyncRequest struct {
-	ApiGoodsId       int64
+	// Api_goodsspec表的rec_id
+	ApiGoodsId int64
+	// 库存变化量
 	StockChangeCount int64
 }
 
 type StockSyncCancelSyncResponse = types.Response[types.Raw]
 
 // StockSyncCancelSync 取消当前同步 (sales.StockSync.cancelSync)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=sales.StockSync.cancelSync
 func (s *Service) StockSyncCancelSync(ctx context.Context, request StockSyncCancelSyncRequest) (*StockSyncCancelSyncResponse, error) {
 	return api.Call[types.Raw](ctx, s.client, "sales.StockSync.cancelSync", nil, request.ApiGoodsId, request.StockChangeCount)
 }

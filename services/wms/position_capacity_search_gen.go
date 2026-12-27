@@ -10,45 +10,75 @@ import (
 )
 
 type PositionCapacitySearchRequest struct {
-	EndTime     string `json:"end_time,omitzero"`
-	GoodsNo     string `json:"goods_no,omitzero"`
-	SpecNo      string `json:"spec_no,omitzero"`
-	StartTime   string `json:"start_time,omitzero"`
+	// 结束时间，最后修改时间
+	EndTime string `json:"end_time,omitzero"`
+	// 货品编号
+	GoodsNo string `json:"goods_no,omitzero"`
+	// 商家编码（时间不传的情况下，商家编码必传）
+	SpecNo string `json:"spec_no,omitzero"`
+	// 开始时间，最后修改时间
+	StartTime string `json:"start_time,omitzero"`
+	// 仓库编号（时间不传的情况下，仓库编号必传）
 	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type PositionCapacitySearchDataDetailListItem struct {
-	Barcode     types.Text    `json:"barcode"`
-	BrandID     types.Int64   `json:"brand_id"`
-	BrandName   types.Text    `json:"brand_name"`
-	ClassID     types.Int64   `json:"class_id"`
-	ClassName   types.Text    `json:"class_name"`
-	Defect      types.Bool    `json:"defect"`
-	GoodsName   types.Text    `json:"goods_name"`
-	GoodsNo     types.Text    `json:"goods_no"`
-	PositionID  types.Int64   `json:"position_id"`
-	PositionNo  types.Text    `json:"position_no"`
-	RecID       types.Int64   `json:"rec_id"`
-	ShortName   types.Text    `json:"short_name"`
-	SpecCode    types.Text    `json:"spec_code"`
-	SpecID      types.Int64   `json:"spec_id"`
-	SpecName    types.Text    `json:"spec_name"`
-	SpecNo      types.Text    `json:"spec_no"`
-	StockNum    types.Decimal `json:"stock_num,omitzero"`
-	WarehouseID types.Int64   `json:"warehouse_id"`
-	WarehouseNo types.Text    `json:"warehouse_no"`
-	ZoneID      types.Int64   `json:"zone_id"`
-	ZoneNo      types.Text    `json:"zone_no"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 品牌 ID
+	BrandID types.Int64 `json:"brand_id"`
+	// 品牌名称
+	BrandName types.Text `json:"brand_name"`
+	// 分类 ID
+	ClassID types.Int64 `json:"class_id"`
+	// 分类名称
+	ClassName types.Text `json:"class_name"`
+	// 残次品，true:残次品false:正品
+	Defect types.Bool `json:"defect"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 货位 ID
+	PositionID types.Int64 `json:"position_id"`
+	// 货位编号
+	PositionNo types.Text `json:"position_no"`
+	// 主键 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 货品简称
+	ShortName types.Text `json:"short_name"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 单品 ID
+	SpecID types.Int64 `json:"spec_id"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 总库存
+	StockNum types.Decimal `json:"stock_num,omitzero"`
+	// 仓库 ID
+	WarehouseID types.Int64 `json:"warehouse_id"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
+	// 货区 ID
+	ZoneID types.Int64 `json:"zone_id"`
+	// 货区编号
+	ZoneNo types.Text `json:"zone_no"`
 }
 
 type PositionCapacitySearchData struct {
+	// 数据明细
 	DetailList []PositionCapacitySearchDataDetailListItem `json:"detail_list"`
-	TotalCount types.Int64                                `json:"total_count"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type PositionCapacitySearchResponse = types.Response[PositionCapacitySearchData]
 
 // PositionCapacitySearch 默认货位查询 (wms.PositionCapacity.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.PositionCapacity.search
 func (s *Service) PositionCapacitySearch(ctx context.Context, request PositionCapacitySearchRequest, pager types.Pager) (*PositionCapacitySearchResponse, error) {
 	return api.Call[PositionCapacitySearchData](ctx, s.client, "wms.PositionCapacity.search", &pager, request)
 }

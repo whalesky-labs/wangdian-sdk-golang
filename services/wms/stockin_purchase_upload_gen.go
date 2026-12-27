@@ -10,43 +10,68 @@ import (
 )
 
 type StockinPurchaseUploadRequestStockinOrder struct {
-	CreateMode    *int64 `json:"create_mode,omitzero"`
+	// 创建模式，默认00：编辑中1：已提交/待审核2：已完成
+	CreateMode *int64 `json:"create_mode,omitzero"`
+	// 物流编码，系统内自定义物流的编码
 	LogisticsCode string `json:"logistics_code,omitzero"`
-	LogisticsNo   string `json:"logistics_no,omitzero"`
-	PreOrderNo    string `json:"pre_order_no,omitzero"`
-	PurchaseNo    string `json:"purchase_no"`
-	Remark        string `json:"remark,omitzero"`
-	WarehouseNo   string `json:"warehouse_no"`
+	// 物流单号
+	LogisticsNo string `json:"logistics_no,omitzero"`
+	// 入库预约单号，传该字段时 可以不传purchase_no、warehouse_no
+	PreOrderNo string `json:"pre_order_no,omitzero"`
+	// 采购单号
+	PurchaseNo string `json:"purchase_no"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 仓库编号
+	WarehouseNo string `json:"warehouse_no"`
 }
 
 type StockinPurchaseUploadRequestStockinDetailListItemSNInfosItem struct {
-	SecondSN  string `json:"second_sn,omitzero"`
-	SN        string `json:"sn"`
+	// 辅助序列号
+	SecondSN string `json:"second_sn,omitzero"`
+	// 序列号
+	SN string `json:"sn"`
+	// 序列号集合码，序列号
 	SNSuiteNo string `json:"sn_suite_no,omitzero"`
 }
 
 type StockinPurchaseUploadRequestStockinDetailListItem struct {
-	BatchNo        string                                                         `json:"batch_no,omitzero"`
-	Defect         *bool                                                          `json:"defect,omitzero"`
-	ExpireDate     string                                                         `json:"expire_date,omitzero"`
-	Num            types.Decimal                                                  `json:"num"`
-	PositionNo     string                                                         `json:"position_no,omitzero"`
-	ProductionDate string                                                         `json:"production_date,omitzero"`
-	Remark         string                                                         `json:"remark,omitzero"`
-	SNInfos        []StockinPurchaseUploadRequestStockinDetailListItemSNInfosItem `json:"sn_infos,omitzero"`
-	SNStrings      string                                                         `json:"sn_strings,omitzero"`
-	SpecNo         string                                                         `json:"spec_no"`
-	UnitName       string                                                         `json:"unit_name,omitzero"`
+	// 批次号，如采购入库单内批次与采购单内批次不一致，单据推送无法成功，但批次依然自动建立
+	BatchNo string `json:"batch_no,omitzero"`
+	// 是否残次品，默认为非残次品
+	Defect *bool `json:"defect,omitzero"`
+	// 有效期
+	ExpireDate string `json:"expire_date,omitzero"`
+	// 数量
+	Num types.Decimal `json:"num"`
+	// 货位编号
+	PositionNo string `json:"position_no,omitzero"`
+	// 生产日期
+	ProductionDate string `json:"production_date,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 序列号信息，序列号和辅助序列号之间的对应关系,有辅助序列号的情况下需要传该字段
+	SNInfos []StockinPurchaseUploadRequestStockinDetailListItemSNInfosItem `json:"sn_infos,omitzero"`
+	// sn码，用英文逗号分隔（1.6.0.9版本及以上支持强序列号产品 ，1.6.1.1版本及以支持弱序列号产品 create_mode=2 直接推送已完成状态的入库单 ）
+	SNStrings string `json:"sn_strings,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
+	// 采购单位，（辅助单位）默认为”无”
+	UnitName string `json:"unit_name,omitzero"`
 }
 
 type StockinPurchaseUploadRequest struct {
-	StockinOrder      StockinPurchaseUploadRequestStockinOrder
+	// 入库单单据信息
+	StockinOrder StockinPurchaseUploadRequestStockinOrder
+	// 入库单明细信息
 	StockinDetailList []StockinPurchaseUploadRequestStockinDetailListItem
 }
 
 type StockinPurchaseUploadResponse = types.Response[types.Text]
 
 // StockinPurchaseUpload 采购入库单推送 (wms.stockin.Purchase.upload)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockin.Purchase.upload
 func (s *Service) StockinPurchaseUpload(ctx context.Context, request StockinPurchaseUploadRequest) (*StockinPurchaseUploadResponse, error) {
 	return api.Call[types.Text](ctx, s.client, "wms.stockin.Purchase.upload", nil, request.StockinOrder, request.StockinDetailList)
 }

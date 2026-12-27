@@ -10,45 +10,72 @@ import (
 )
 
 type SettlePurchaseUploadRequestSettleOrder struct {
-	FuzzyQuery         *bool         `json:"fuzzy_query,omitzero"`
-	InvoiceNo          string        `json:"invoice_no,omitzero"`
-	InvoiceType        *int64        `json:"invoice_type,omitzero"`
-	IsCheck            *bool         `json:"is_check,omitzero"`
-	LogisticsCompanyNo string        `json:"logistics_company_no,omitzero"`
-	LogisticsNo        string        `json:"logistics_no,omitzero"`
-	OtherFee           types.Decimal `json:"other_fee,omitzero"`
-	PostFee            types.Decimal `json:"post_fee,omitzero"`
-	PurchaseNo         string        `json:"purchase_no"`
-	Remark             string        `json:"remark,omitzero"`
+	// 模糊查询，默认false,业务单号进行模糊查询匹配，匹配数量大于1条时会报错
+	FuzzyQuery *bool `json:"fuzzy_query,omitzero"`
+	// 发票号码
+	InvoiceNo string `json:"invoice_no,omitzero"`
+	// 发票类型0：无发票1：电子普通发票2：纸质普通发票3：电子增值税专用发票4：纸质增值税专用发票
+	InvoiceType *int64 `json:"invoice_type,omitzero"`
+	// 是否审核，默认false,审核失败情况下单据会创建失败
+	IsCheck *bool `json:"is_check,omitzero"`
+	// 物流公司编号，ERP内手动维护的物流公司编号
+	LogisticsCompanyNo string `json:"logistics_company_no,omitzero"`
+	// 物流单号
+	LogisticsNo string `json:"logistics_no,omitzero"`
+	// 其他费用
+	OtherFee types.Decimal `json:"other_fee,omitzero"`
+	// 邮费
+	PostFee types.Decimal `json:"post_fee,omitzero"`
+	// 采购单号
+	PurchaseNo string `json:"purchase_no"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
 }
 
 type SettlePurchaseUploadRequestDetailListItem struct {
-	BatchNo         string        `json:"batch_no,omitzero"`
-	Discount        types.Decimal `json:"discount,omitzero"`
-	ExpireDate      string        `json:"expire_date,omitzero"`
-	InvoiceNum      types.Decimal `json:"invoice_num,omitzero"`
-	Price           types.Decimal `json:"price,omitzero"`
-	Remark          string        `json:"remark,omitzero"`
+	// 批次号，如果采购单包含批次则需传入
+	BatchNo string `json:"batch_no,omitzero"`
+	// 折扣，默认值为采购单明细折扣（折扣字段，默认值为1，1代表原价，无折扣；假设需要折扣为一折时，可将字段值传为0.1，同理，折扣为5折时，传值0.5；折扣为八折时，传值0.8，以此类推）
+	Discount types.Decimal `json:"discount,omitzero"`
+	// 有效期，如果采购单包含有效期则需传入
+	ExpireDate string `json:"expire_date,omitzero"`
+	// 发票数量，默认值为预期数量
+	InvoiceNum types.Decimal `json:"invoice_num,omitzero"`
+	// 单价，默认值为采购单明细税前单价*单位系数
+	Price types.Decimal `json:"price,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 结算数量（非残品），默认值为传入的结算数量
 	SettleNormalNum types.Decimal `json:"settle_normal_num,omitzero"`
-	SettleNum       types.Decimal `json:"settle_num"`
-	ShareOther      types.Decimal `json:"share_other,omitzero"`
-	SharePostFee    types.Decimal `json:"share_post_fee,omitzero"`
-	SpecNo          string        `json:"spec_no"`
-	TaxRate         types.Decimal `json:"tax_rate,omitzero"`
+	// 结算数量
+	SettleNum types.Decimal `json:"settle_num"`
+	// 其他分摊
+	ShareOther types.Decimal `json:"share_other,omitzero"`
+	// 分摊邮费
+	SharePostFee types.Decimal `json:"share_post_fee,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
+	// 税率，默认值为采购单明细税率
+	TaxRate types.Decimal `json:"tax_rate,omitzero"`
 }
 
 type SettlePurchaseUploadRequest struct {
+	// 单据信息
 	SettleOrder SettlePurchaseUploadRequestSettleOrder
-	DetailList  []SettlePurchaseUploadRequestDetailListItem
+	// 明细信息
+	DetailList []SettlePurchaseUploadRequestDetailListItem
 }
 
 type SettlePurchaseUploadData struct {
+	// 结算单号
 	OrderNo types.Text `json:"order_no"`
 }
 
 type SettlePurchaseUploadResponse = types.Response[SettlePurchaseUploadData]
 
 // SettlePurchaseUpload 创建采购结算单 (finance.settle.Purchase.upload)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=finance.settle.Purchase.upload
 func (s *Service) SettlePurchaseUpload(ctx context.Context, request SettlePurchaseUploadRequest) (*SettlePurchaseUploadResponse, error) {
 	return api.Call[SettlePurchaseUploadData](ctx, s.client, "finance.settle.Purchase.upload", nil, request.SettleOrder, request.DetailList)
 }

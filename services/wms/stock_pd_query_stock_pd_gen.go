@@ -10,38 +10,61 @@ import (
 )
 
 type StockPdQueryStockPdRequest struct {
-	EmployeeNo  string `json:"employee_no,omitzero"`
-	EndTime     string `json:"end_time"`
-	GoodsNo     string `json:"goods_no,omitzero"`
-	PdNo        string `json:"pd_no,omitzero"`
-	SpecNo      string `json:"spec_no,omitzero"`
-	StartTime   string `json:"start_time"`
-	Status      *int64 `json:"status,omitzero"`
+	// 制单人（员工编号）
+	EmployeeNo string `json:"employee_no,omitzero"`
+	// 结束时间，上同开始时间
+	EndTime string `json:"end_time"`
+	// 货品编号
+	GoodsNo string `json:"goods_no,omitzero"`
+	// 盘点单号，系统盘点单编号，默认PD开头
+	PdNo string `json:"pd_no,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no,omitzero"`
+	// 开始时间，按照最后修改时间增量查询数据，yyyy-MM-dd HH:mm:ss格式
+	StartTime string `json:"start_time"`
+	// 状态，不传默认获取全部10：已取消20：编辑中30：待盘点31：盘点中33：部分盘点35：待结算40：已完成
+	Status *int64 `json:"status,omitzero"`
+	// 仓库编号
 	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type StockPdQueryStockPdDataPdListItem struct {
-	Created     types.Text  `json:"created"`
-	CreatorNo   types.Text  `json:"creator_no"`
-	Mode        types.Int64 `json:"mode"`
-	Modified    types.Text  `json:"modified"`
-	OperatorNo  types.Text  `json:"operator_no"`
-	PdNo        types.Text  `json:"pd_no"`
-	RecID       types.Int64 `json:"rec_id"`
-	Remark      types.Text  `json:"remark"`
-	Status      types.Int64 `json:"status"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 制单人（员工编号）
+	CreatorNo types.Text `json:"creator_no"`
+	// 盘点方案0：单品盘点1：货位明细盘点2：明细盘点3：货位单品盘点
+	Mode types.Int64 `json:"mode"`
+	// 修改时间，最后修改时间
+	Modified types.Text `json:"modified"`
+	// 操作员（员工编号）
+	OperatorNo types.Text `json:"operator_no"`
+	// 盘点单号，系统盘点单号，默认PD开头
+	PdNo types.Text `json:"pd_no"`
+	// 盘点单 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 盘点单状态10：已取消20：编辑中30：待盘点31：盘点中33：部分盘点35：待结算40：已完成
+	Status types.Int64 `json:"status"`
+	// 仓库 ID
 	WarehouseID types.Int64 `json:"warehouse_id"`
-	WarehouseNo types.Text  `json:"warehouse_no"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type StockPdQueryStockPdData struct {
-	PdList     []StockPdQueryStockPdDataPdListItem `json:"pd_list"`
-	TotalCount types.Int64                         `json:"total_count"`
+	// 数据节点，响应数据节点
+	PdList []StockPdQueryStockPdDataPdListItem `json:"pd_list"`
+	// 总数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockPdQueryStockPdResponse = types.Response[StockPdQueryStockPdData]
 
 // StockPdQueryStockPd 盘点单查询 (wms.StockPd.queryStockPd)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.StockPd.queryStockPd
 func (s *Service) StockPdQueryStockPd(ctx context.Context, request StockPdQueryStockPdRequest, pager types.Pager) (*StockPdQueryStockPdResponse, error) {
 	return api.Call[StockPdQueryStockPdData](ctx, s.client, "wms.StockPd.queryStockPd", &pager, request)
 }

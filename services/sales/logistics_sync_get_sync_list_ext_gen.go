@@ -10,32 +10,52 @@ import (
 )
 
 type LogisticsSyncGetSyncListExtRequest struct {
-	IsOwnPlatform *bool  `json:"is_own_platform,omitzero"`
-	IsPartSync    *int64 `json:"is_part_sync,omitzero"`
-	LogisticsNo   string `json:"logistics_no,omitzero"`
-	ShopNo        string `json:"shop_no,omitzero"`
-	SyncStatus    string `json:"sync_status,omitzero"`
-	Tid           string `json:"tid,omitzero"`
+	// 是否自有平台（自有平台调用传true）是：true 否：false不填默认为false
+	IsOwnPlatform *bool `json:"is_own_platform,omitzero"`
+	// 是否拆单发货，1拆单发货，0非拆单发货 不传则不使用该条件
+	IsPartSync *int64 `json:"is_part_sync,omitzero"`
+	// 物流单号
+	LogisticsNo string `json:"logistics_no,omitzero"`
+	// 店铺编号，不支持传入多个店铺编号
+	ShopNo string `json:"shop_no,omitzero"`
+	// 同步状态，3:淘宝发货等待判断-2:淘宝发货不可达-1:淘宝发货可达0:等待同步2:同步失败3:同步成功4:手动设置同步成功5:手动取消同步6:自动取消同步
+	SyncStatus string `json:"sync_status,omitzero"`
+	// 原始单号
+	Tid string `json:"tid,omitzero"`
 }
 
 type LogisticsSyncGetSyncListExtDataItem struct {
-	Created       types.Text    `json:"created"`
-	GoodsCount    types.Decimal `json:"goods_count,omitzero"`
-	IsPartSync    types.Int64   `json:"is_part_sync"`
-	LogisticsCode types.Text    `json:"logistics_code"`
-	LogisticsName types.Text    `json:"logistics_name"`
-	LogisticsNo   types.Text    `json:"logistics_no"`
-	LogisticsType types.Int64   `json:"logistics_type"`
-	Oids          types.Text    `json:"oids"`
-	PlatformID    types.Int64   `json:"platform_id"`
-	SyncID        types.Int64   `json:"sync_id"`
-	Tid           types.Text    `json:"tid"`
-	TradeID       types.Int64   `json:"trade_id"`
+	// 创建时间，格式: yyyy-MM-dd HH:mm:ss
+	Created types.Text `json:"created"`
+	// 货品数量，物流单号对应的货品数量，当is_part_sync = 1且订单对应店铺为【数量拆单发货】时返回；其他场景不返回
+	GoodsCount types.Decimal `json:"goods_count,omitzero"`
+	// 是否拆单发货，是：1 否：0 店铺下“拆单发货配置”需要为“子单拆分发货”或才可以正确标记拆分情况
+	IsPartSync types.Int64 `json:"is_part_sync"`
+	// 物流公司编号，系统内自定义物流公司的编号，在ERP设置--基本设置--物流页面查看
+	LogisticsCode types.Text `json:"logistics_code"`
+	// 物流公司名称
+	LogisticsName types.Text `json:"logistics_name"`
+	// 物流单号
+	LogisticsNo types.Text `json:"logistics_no"`
+	// 物流公司类型，物流类型
+	LogisticsType types.Int64 `json:"logistics_type"`
+	// 原始子单号,仅拆单发货和部分退款成功的单据该字段有值
+	Oids types.Text `json:"oids"`
+	// 平台 ID
+	PlatformID types.Int64 `json:"platform_id"`
+	// 物流同步 ID
+	SyncID types.Int64 `json:"sync_id"`
+	// 原始单号
+	Tid types.Text `json:"tid"`
+	// 订单 ID
+	TradeID types.Int64 `json:"trade_id"`
 }
 
 type LogisticsSyncGetSyncListExtResponse = types.Response[[]LogisticsSyncGetSyncListExtDataItem]
 
 // LogisticsSyncGetSyncListExt 待同步列表查询 (sales.LogisticsSync.getSyncListExt)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=sales.LogisticsSync.getSyncListExt
 func (s *Service) LogisticsSyncGetSyncListExt(ctx context.Context, request LogisticsSyncGetSyncListExtRequest, pager types.Pager) (*LogisticsSyncGetSyncListExtResponse, error) {
 	return api.Call[[]LogisticsSyncGetSyncListExtDataItem](ctx, s.client, "sales.LogisticsSync.getSyncListExt", &pager, request)
 }

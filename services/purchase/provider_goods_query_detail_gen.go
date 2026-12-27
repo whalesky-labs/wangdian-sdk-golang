@@ -10,77 +10,139 @@ import (
 )
 
 type ProviderGoodsQueryDetailRequest struct {
-	Barcode         string `json:"barcode,omitzero"`
-	GoodsName       string `json:"goods_name,omitzero"`
-	GoodsNo         string `json:"goods_no,omitzero"`
+	// 条码
+	Barcode string `json:"barcode,omitzero"`
+	// 货品名称
+	GoodsName string `json:"goods_name,omitzero"`
+	// 货品编号
+	GoodsNo string `json:"goods_no,omitzero"`
+	// 供应商货号
 	ProviderGoodsNo string `json:"provider_goods_no,omitzero"`
-	ProviderNo      string `json:"provider_no,omitzero"`
-	SpecNo          string `json:"spec_no,omitzero"`
+	// 供应商编号
+	ProviderNo string `json:"provider_no,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no,omitzero"`
 }
 
 type ProviderGoodsQueryDetailDataDetailsItem struct {
-	AvaliableNum      types.Decimal `json:"avaliable_num,omitzero"`
-	BaseUnitName      types.Text    `json:"base_unit_name"`
-	BrandName         types.Text    `json:"brand_name"`
-	ClassName         types.Text    `json:"class_name"`
-	Discount          types.Decimal `json:"discount,omitzero"`
-	FollowerID        types.Int64   `json:"follower_id"`
-	GoodsName         types.Text    `json:"goods_name"`
-	GoodsNo           types.Text    `json:"goods_no"`
-	ImgURL            types.Text    `json:"img_url"`
-	IsDisabled        types.Bool    `json:"is_disabled"`
-	IsMaster          types.Bool    `json:"is_master"`
-	LastPrice         types.Decimal `json:"last_price,omitzero"`
-	LastPurchaseTime  types.Text    `json:"last_purchase_time"`
-	LastSecondPrice   types.Decimal `json:"last_second_price,omitzero"`
-	LowestPrice       types.Decimal `json:"lowest_price,omitzero"`
-	MinPurchaseNum    types.Decimal `json:"min_purchase_num,omitzero"`
-	Num14days         types.Decimal `json:"num_14days,omitzero"`
-	Num7days          types.Decimal `json:"num_7days,omitzero"`
-	NumAll            types.Decimal `json:"num_all,omitzero"`
-	NumMonth          types.Decimal `json:"num_month,omitzero"`
-	OrderNum          types.Decimal `json:"order_num,omitzero"`
-	Origin            types.Text    `json:"origin"`
-	Price             types.Decimal `json:"price,omitzero"`
-	Prop1             types.Text    `json:"prop1"`
-	Prop2             types.Text    `json:"prop2"`
-	Prop3             types.Text    `json:"prop3"`
-	Prop4             types.Text    `json:"prop4"`
-	Prop5             types.Text    `json:"prop5"`
-	Prop6             types.Text    `json:"prop6"`
-	ProviderGoodsNo   types.Text    `json:"provider_goods_no"`
-	ProviderName      types.Text    `json:"provider_name"`
-	ProviderNo        types.Text    `json:"provider_no"`
-	ProviderType      types.Int64   `json:"provider_type"`
+	// 可发库存
+	AvaliableNum types.Decimal `json:"avaliable_num,omitzero"`
+	// 基本单位
+	BaseUnitName types.Text `json:"base_unit_name"`
+	// 品牌名称
+	BrandName types.Text `json:"brand_name"`
+	// 分类名称
+	ClassName types.Text `json:"class_name"`
+	// 折扣
+	Discount types.Decimal `json:"discount,omitzero"`
+	// 采购跟进人 ID
+	FollowerID types.Int64 `json:"follower_id"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 图片地址
+	ImgURL types.Text `json:"img_url"`
+	// 是否停用，true：停用false：未停用
+	IsDisabled types.Bool `json:"is_disabled"`
+	// 是否主供应商，true：主供应商false：不是主供应商
+	IsMaster types.Bool `json:"is_master"`
+	// 最后采购价
+	LastPrice types.Decimal `json:"last_price,omitzero"`
+	// 最后采购时间（毫秒级时间戳格式）最后采购时间为空情况下不返回该字段
+	LastPurchaseTime types.Text `json:"last_purchase_time"`
+	// 上一次采购价
+	LastSecondPrice types.Decimal `json:"last_second_price,omitzero"`
+	// 最低采购价
+	LowestPrice types.Decimal `json:"lowest_price,omitzero"`
+	// 最小采购量
+	MinPurchaseNum types.Decimal `json:"min_purchase_num,omitzero"`
+	// 14天销量
+	Num14days types.Decimal `json:"num_14days,omitzero"`
+	// 七天销量
+	Num7days types.Decimal `json:"num_7days,omitzero"`
+	// 总销量
+	NumAll types.Decimal `json:"num_all,omitzero"`
+	// 月销量
+	NumMonth types.Decimal `json:"num_month,omitzero"`
+	// 待审核量
+	OrderNum types.Decimal `json:"order_num,omitzero"`
+	// 产地
+	Origin types.Text `json:"origin"`
+	// 采购价
+	Price types.Decimal `json:"price,omitzero"`
+	// 单品自定义属性1
+	Prop1 types.Text `json:"prop1"`
+	// 单品自定义属性2
+	Prop2 types.Text `json:"prop2"`
+	// 单品自定义属性3
+	Prop3 types.Text `json:"prop3"`
+	// 单品自定义属性4
+	Prop4 types.Text `json:"prop4"`
+	// 单品自定义属性5
+	Prop5 types.Text `json:"prop5"`
+	// 单品自定义属性6
+	Prop6 types.Text `json:"prop6"`
+	// 供应商货号
+	ProviderGoodsNo types.Text `json:"provider_goods_no"`
+	// 供应商名称
+	ProviderName types.Text `json:"provider_name"`
+	// 供应商编号
+	ProviderNo types.Text `json:"provider_no"`
+	// 供应商属性0：常规 1：档口
+	ProviderType types.Int64 `json:"provider_type"`
+	// 采购到货量
 	PurchaseArriveNum types.Decimal `json:"purchase_arrive_num,omitzero"`
-	PurchaseCycleDay  types.Int64   `json:"purchase_cycle_day"`
-	PurchaseNum       types.Decimal `json:"purchase_num,omitzero"`
-	RecID             types.Int64   `json:"rec_id"`
-	Remark            types.Text    `json:"remark"`
-	RetailPrice       types.Decimal `json:"retail_price,omitzero"`
-	SendingNum        types.Decimal `json:"sending_num,omitzero"`
-	ShortName         types.Text    `json:"short_name"`
-	SpecCode          types.Text    `json:"spec_code"`
-	SpecName          types.Text    `json:"spec_name"`
-	SpecNo            types.Text    `json:"spec_no"`
-	StockNum          types.Decimal `json:"stock_num,omitzero"`
-	SubscribeNum      types.Decimal `json:"subscribe_num,omitzero"`
-	TaxRate           types.Decimal `json:"tax_rate,omitzero"`
-	ToPurchaseNum     types.Decimal `json:"to_purchase_num,omitzero"`
-	TodayNum          types.Decimal `json:"today_num,omitzero"`
-	UnitName          types.Text    `json:"unit_name"`
-	UnitRatio         types.Decimal `json:"unit_ratio,omitzero"`
-	YesterdayNum      types.Decimal `json:"yesterday_num,omitzero"`
+	// 采购周期天数
+	PurchaseCycleDay types.Int64 `json:"purchase_cycle_day"`
+	// 采购在途量
+	PurchaseNum types.Decimal `json:"purchase_num,omitzero"`
+	// 供应商货品主键
+	RecID types.Int64 `json:"rec_id"`
+	// 备注，供应商货品的备注
+	Remark types.Text `json:"remark"`
+	// 零售价
+	RetailPrice types.Decimal `json:"retail_price,omitzero"`
+	// 待发货量
+	SendingNum types.Decimal `json:"sending_num,omitzero"`
+	// 货品简称
+	ShortName types.Text `json:"short_name"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 总库存
+	StockNum types.Decimal `json:"stock_num,omitzero"`
+	// 预订单量
+	SubscribeNum types.Decimal `json:"subscribe_num,omitzero"`
+	// 税率
+	TaxRate types.Decimal `json:"tax_rate,omitzero"`
+	// 待采购量
+	ToPurchaseNum types.Decimal `json:"to_purchase_num,omitzero"`
+	// 今日销量
+	TodayNum types.Decimal `json:"today_num,omitzero"`
+	// 采购单位
+	UnitName types.Text `json:"unit_name"`
+	// 单位变换率，辅助单位和单位的换算系数
+	UnitRatio types.Decimal `json:"unit_ratio,omitzero"`
+	// 昨日销量
+	YesterdayNum types.Decimal `json:"yesterday_num,omitzero"`
 }
 
 type ProviderGoodsQueryDetailData struct {
-	Details    []ProviderGoodsQueryDetailDataDetailsItem `json:"details"`
-	TotalCount types.Int64                               `json:"total_count"`
+	// 结果详情
+	Details []ProviderGoodsQueryDetailDataDetailsItem `json:"details"`
+	// 结果总数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type ProviderGoodsQueryDetailResponse = types.Response[ProviderGoodsQueryDetailData]
 
 // ProviderGoodsQueryDetail 供应商货品查询 (purchase.ProviderGoods.queryDetail)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=purchase.ProviderGoods.queryDetail
 func (s *Service) ProviderGoodsQueryDetail(ctx context.Context, request ProviderGoodsQueryDetailRequest, pager types.Pager) (*ProviderGoodsQueryDetailResponse, error) {
 	return api.Call[ProviderGoodsQueryDetailData](ctx, s.client, "purchase.ProviderGoods.queryDetail", &pager, request)
 }

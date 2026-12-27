@@ -16,6 +16,14 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/whalesky-labs/wangdian-sdk-golang/actions/workflows/ci.yml">
+    <img src="https://github.com/whalesky-labs/wangdian-sdk-golang/actions/workflows/ci.yml/badge.svg?branch=main"
+         alt="main 分支 CI">
+  </a>
+  <a href="https://pkg.go.dev/github.com/whalesky-labs/wangdian-sdk-golang">
+    <img src="https://pkg.go.dev/badge/github.com/whalesky-labs/wangdian-sdk-golang.svg"
+         alt="Go Reference">
+  </a>
   <a href="go.mod">
     <img src="https://img.shields.io/badge/Go-1.24%2B-00ADD8?logo=go&amp;logoColor=white"
          alt="Go 1.24 及以上">
@@ -32,7 +40,9 @@
   <a href="#常用接口">常用接口</a> ·
   <a href="docs/api.md">接口索引</a> ·
   <a href="#接入指南">接入指南</a> ·
-  <a href="#从-php-sdk-迁移">从 PHP SDK 迁移</a>
+  <a href="#从-php-sdk-迁移">从 PHP SDK 迁移</a> ·
+  <a href="docs/verification.md">接口核对</a> ·
+  <a href="CHANGELOG.md">变更记录</a>
 </p>
 
 `wangdian-sdk-golang` 提供 **10 个业务模块、190 个强类型方法**，覆盖订单、商品、采购、仓储和售后等场景。
@@ -52,6 +62,18 @@ go run ./examples/quickstart
 
 ```text
 S001 演示店铺
+```
+
+运行[订单示例](examples/order/main.go)，查看切换卖家、按店铺翻页查询和保留长订单号的用法。
+
+```sh
+go run ./examples/order
+```
+
+```text
+订单总数 2
+原始单号 00001234
+原始单号 9007199254740993
 ```
 
 ## 安装
@@ -140,8 +162,7 @@ func main() {
 同一卖家的并发请求可以复用一个 `Client`。同一应用服务多个卖家时，创建客户端时传入
 `wdt.WithMultiTenant(true)`，再调用 `client.ForSeller(otherSID)` 获取另一个卖家的客户端。
 
-多商户模式下，标准 HTTP 传输使用 HTTP/1.1 短连接。
-通过 `wdt.WithHTTPClient` 注入自定义 `RoundTripper` 时，需要处理 `Request.Close`。
+凭据格式、网关和连接设置见[卖家凭据与多商户接入](docs/authentication.md)。
 
 ### 分页查询
 
@@ -180,6 +201,7 @@ SDK 将分页参数写入 URL 并参与签名，业务参数按位置编码为 J
 
 | 错误类型 | 可读取的信息 |
 | --- | --- |
+| `*wdt.ValidationError` | 参数名 `Field`、说明 `Message` 和可选的底层原因 `Cause` |
 | `*wdt.APIError` | 接口 `Method`、业务码 `Status`、消息 `Message` 和原始响应 `Raw` |
 | `*wdt.HTTPError` | HTTP 状态码 `StatusCode` |
 | `*wdt.TransportError` | 底层传输错误 `Cause` |
@@ -189,10 +211,12 @@ SDK 将分页参数写入 URL 并参与签名，业务参数按位置编码为 J
 
 默认重试次数为零。`wdt.WithRateLimitRetries(n)` 仅对业务码 100 且明确提示每分钟频率或并发超限的响应重试。
 首次等待 5 分钟，后续每次等待 10 分钟。取消 `context` 可终止请求和等待。
+[查看错误处理示例](docs/errors.md)
 
 ## 从 PHP SDK 迁移
 
 在[来源对照表](cmd/sdkgen/sources.csv)中按接口名搜索，`LegacyPHP` 列记录原有 PHP 封装的调用方式。
+其中 64 个接口提供强类型方法，另有 [4 个通用调用示例](docs/verification.md#旧-php-封装迁移)。
 
 | PHP 调用 | Go 调用 | 参数约定 |
 | --- | --- | --- |
@@ -210,27 +234,20 @@ SDK 将分页参数写入 URL 并参与签名，业务参数按位置编码为 J
 接口定义来自[旗舰版接口目录][catalog]、[接口规范][protocol]、[签名算法][sign]和[错误码说明][errors]，
 并与官方 PHP、Python、C#、Java SDK 及原有 PHP 封装交叉核对。接口权限以应用授权为准。
 
-### 参数表与示例差异
+[接口核对记录](docs/verification.md)列出各 SDK 覆盖范围、字段来源和参数表与示例之间的差异。
+来源声明见 [NOTICE](NOTICE)。
 
-- 退货物流包裹查询 `wms.stockin.Refund.returnLogisticsPackageQuery` 按请求示例发送
-  `startTime`、`endTime`。如需参数表中的 `start_time`、`end_time`，可用 `PageCall` 自定义参数。
-- 原始单推送示例中的 `refund_amount` 为空，已完成订单推送示例缺少 `order_price`。
-  Go 方法按参数表将两项作为必填十进制值。布尔和整数标记也按参数表传递。
-- `wms.outer.OuterOut.createOrder` 与
-  `setting.strategy.VirtualWarehouse.reserveExtractAdd` 缺少可用的成功响应示例，
-  可通过 `resp.Raw` 核对实际返回。
+## 参与贡献
 
-### 更新接口索引
-
-维护[接口定义](cmd/sdkgen/catalog.json)和[来源对照表](cmd/sdkgen/sources.csv)后，
-在仓库根目录重新生成代码与索引。`args` 按报文位置排列，`?` 标记可选标量，单元素数组描述列表项，
-`result` 描述响应中的 `data`。
+在仓库根目录运行以下命令，检查生成结果、依赖、格式、构建、竞态测试和离线示例。
 
 ```sh
-go generate .
-go test -race ./...
-go vet ./...
+make check-generated
+make check
+make example
 ```
+
+更新接口快照和发布版本的步骤见[维护指南](CONTRIBUTING.md)和[变更记录](CHANGELOG.md)。
 
 [catalog]: https://open.wangdian.cn/qjb/open/apidoc
 [protocol]: https://open.wangdian.cn/qjb/open/guide?path=qjbguide_jkgf

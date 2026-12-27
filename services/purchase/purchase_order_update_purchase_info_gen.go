@@ -10,13 +10,17 @@ import (
 )
 
 type PurchaseOrderUpdatePurchaseInfoRequest struct {
-	FlagName   string `json:"flag_name"`
+	// 标记名称必须是采购单所属标记当传入无时，清除采购单标记
+	FlagName string `json:"flag_name"`
+	// 采购单号
 	PurchaseNo string `json:"purchase_no"`
 }
 
 type PurchaseOrderUpdatePurchaseInfoResponse = types.Response[types.Raw]
 
 // PurchaseOrderUpdatePurchaseInfo 采购单标记更新 (purchase.PurchaseOrder.updatePurchaseInfo)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=purchase.PurchaseOrder.updatePurchaseInfo
 func (s *Service) PurchaseOrderUpdatePurchaseInfo(ctx context.Context, request PurchaseOrderUpdatePurchaseInfoRequest) (*PurchaseOrderUpdatePurchaseInfoResponse, error) {
 	return api.Call[types.Raw](ctx, s.client, "purchase.PurchaseOrder.updatePurchaseInfo", nil, request)
 }

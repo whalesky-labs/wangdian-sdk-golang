@@ -10,58 +10,101 @@ import (
 )
 
 type PurchaseProviderQueryDetailRequest struct {
-	Contact       string `json:"contact,omitzero"`
-	CreatedBegin  string `json:"created_begin,omitzero"`
-	CreatedEnd    string `json:"created_end,omitzero"`
-	Deleted       *int64 `json:"deleted,omitzero"`
-	Description   string `json:"description,omitzero"`
-	IsDisabled    *int64 `json:"is_disabled,omitzero"`
-	Mobile        string `json:"mobile,omitzero"`
+	// 联系人
+	Contact string `json:"contact,omitzero"`
+	// 创建开始时间
+	CreatedBegin string `json:"created_begin,omitzero"`
+	// 创建结束时间
+	CreatedEnd string `json:"created_end,omitzero"`
+	// 是否删除，0: 未删除 1:已删除
+	Deleted *int64 `json:"deleted,omitzero"`
+	// 采购平台供应商账户名
+	Description string `json:"description,omitzero"`
+	// 是否停用，1: 停用,0:未停用
+	IsDisabled *int64 `json:"is_disabled,omitzero"`
+	// 手机
+	Mobile string `json:"mobile,omitzero"`
+	// 修改开始时间
 	ModifiedBegin string `json:"modified_begin,omitzero"`
-	ModifiedEnd   string `json:"modified_end,omitzero"`
-	ProviderName  string `json:"provider_name,omitzero"`
-	ProviderNo    string `json:"provider_no,omitzero"`
-	Telno         string `json:"telno,omitzero"`
+	// 修改结束时间
+	ModifiedEnd string `json:"modified_end,omitzero"`
+	// 供应商名称
+	ProviderName string `json:"provider_name,omitzero"`
+	// 供应商编号
+	ProviderNo string `json:"provider_no,omitzero"`
+	// 电话
+	Telno string `json:"telno,omitzero"`
 }
 
 type PurchaseProviderQueryDetailDataDetailsItem struct {
-	AccountBank      types.Text  `json:"account_bank"`
-	AccountBankNo    types.Text  `json:"account_bank_no"`
-	Address          types.Text  `json:"address"`
-	ArriveCycleDays  types.Int64 `json:"arrive_cycle_days"`
-	City             types.Text  `json:"city"`
-	CollectName      types.Text  `json:"collect_name"`
-	Contact          types.Text  `json:"contact"`
-	Created          types.Text  `json:"created"`
-	Deleted          types.Int64 `json:"deleted"`
-	District         types.Text  `json:"district"`
-	Email            types.Text  `json:"email"`
-	Fax              types.Text  `json:"fax"`
-	FollowerName     types.Text  `json:"follower_name"`
-	IsDisabled       types.Bool  `json:"is_disabled"`
-	LastPurchaseTime types.Text  `json:"last_purchase_time"`
-	Mobile           types.Text  `json:"mobile"`
-	Modified         types.Text  `json:"modified"`
-	ProviderID       types.Int64 `json:"provider_id"`
-	ProviderName     types.Text  `json:"provider_name"`
-	ProviderNo       types.Text  `json:"provider_no"`
-	Province         types.Text  `json:"province"`
-	Qq               types.Text  `json:"qq"`
-	Remark           types.Text  `json:"remark"`
-	Telno            types.Text  `json:"telno"`
-	Wangwang         types.Text  `json:"wangwang"`
-	Website          types.Text  `json:"website"`
-	Zip              types.Text  `json:"zip"`
+	// 收款银行
+	AccountBank types.Text `json:"account_bank"`
+	// 银行账号
+	AccountBankNo types.Text `json:"account_bank_no"`
+	// 地址
+	Address types.Text `json:"address"`
+	// 到货天数
+	ArriveCycleDays types.Int64 `json:"arrive_cycle_days"`
+	// 市
+	City types.Text `json:"city"`
+	// 收款人
+	CollectName types.Text `json:"collect_name"`
+	// 联系人
+	Contact types.Text `json:"contact"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 是否删除，0: 正常（非0代表已删除）
+	Deleted types.Int64 `json:"deleted"`
+	// 区
+	District types.Text `json:"district"`
+	// 邮件
+	Email types.Text `json:"email"`
+	// 传真
+	Fax types.Text `json:"fax"`
+	// 跟进人
+	FollowerName types.Text `json:"follower_name"`
+	// 停用，false: 未停用, true:停用
+	IsDisabled types.Bool `json:"is_disabled"`
+	// 上次采购日期（若供应商未进行过采购，该字段不返回）
+	LastPurchaseTime types.Text `json:"last_purchase_time"`
+	// 手机
+	Mobile types.Text `json:"mobile"`
+	// 最后修改时间
+	Modified types.Text `json:"modified"`
+	// 供应商 ID，供应商唯一键
+	ProviderID types.Int64 `json:"provider_id"`
+	// 供应商名称
+	ProviderName types.Text `json:"provider_name"`
+	// 供应商编号
+	ProviderNo types.Text `json:"provider_no"`
+	// 省
+	Province types.Text `json:"province"`
+	// QQ 号
+	Qq types.Text `json:"qq"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 固话
+	Telno types.Text `json:"telno"`
+	// 旺旺
+	Wangwang types.Text `json:"wangwang"`
+	// 网址
+	Website types.Text `json:"website"`
+	// 邮编
+	Zip types.Text `json:"zip"`
 }
 
 type PurchaseProviderQueryDetailData struct {
-	Details    []PurchaseProviderQueryDetailDataDetailsItem `json:"details"`
-	TotalCount types.Int64                                  `json:"total_count"`
+	// 结果详情
+	Details []PurchaseProviderQueryDetailDataDetailsItem `json:"details"`
+	// 结果总数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type PurchaseProviderQueryDetailResponse = types.Response[PurchaseProviderQueryDetailData]
 
 // PurchaseProviderQueryDetail 供应商查询 (setting.PurchaseProvider.queryDetail)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.PurchaseProvider.queryDetail
 func (s *Service) PurchaseProviderQueryDetail(ctx context.Context, request PurchaseProviderQueryDetailRequest, pager types.Pager) (*PurchaseProviderQueryDetailResponse, error) {
 	return api.Call[PurchaseProviderQueryDetailData](ctx, s.client, "setting.PurchaseProvider.queryDetail", &pager, request)
 }

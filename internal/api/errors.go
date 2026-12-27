@@ -2,6 +2,22 @@ package api
 
 import "fmt"
 
+// ValidationError identifies an invalid client option or request argument.
+type ValidationError struct {
+	Field   string
+	Message string
+	Cause   error
+}
+
+func (e *ValidationError) Error() string {
+	if e.Cause != nil {
+		return "wangdian: " + e.Message + ": " + e.Cause.Error()
+	}
+	return "wangdian: " + e.Message
+}
+
+func (e *ValidationError) Unwrap() error { return e.Cause }
+
 // APIError reports an ERP application error, even with HTTP status 200.
 type APIError struct {
 	Method  string

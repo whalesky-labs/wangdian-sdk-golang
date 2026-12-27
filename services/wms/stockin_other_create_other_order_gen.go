@@ -10,50 +10,82 @@ import (
 )
 
 type StockinOtherCreateOtherOrderRequestGoodsListItemSNNewListItem struct {
-	SNNo      string `json:"sn_no"`
+	// 序列号
+	SNNo string `json:"sn_no"`
+	// 序列号集合码
 	SNSuiteNo string `json:"sn_suite_no"`
 }
 
 type StockinOtherCreateOtherOrderRequestGoodsListItem struct {
-	BatchNo        string                                                          `json:"batch_no,omitzero"`
-	Defect         *bool                                                           `json:"defect,omitzero"`
-	ExpireDate     string                                                          `json:"expire_date,omitzero"`
-	Num            types.Decimal                                                   `json:"num"`
-	PositionNo     string                                                          `json:"position_no,omitzero"`
-	ProductionDate string                                                          `json:"production_date,omitzero"`
-	Remark         string                                                          `json:"remark,omitzero"`
-	SNList         []string                                                        `json:"sn_list,omitzero"`
-	SNNewList      []StockinOtherCreateOtherOrderRequestGoodsListItemSNNewListItem `json:"sn_new_list,omitzero"`
-	SpecNo         string                                                          `json:"spec_no"`
-	StockinPrice   types.Decimal                                                   `json:"stockin_price,omitzero"`
+	// 批次号（如果传入系统内不存在的批次信息, 将自动创建此批次信息）
+	BatchNo string `json:"batch_no,omitzero"`
+	// 残次品true：是false：否
+	Defect *bool `json:"defect,omitzero"`
+	// 有效期
+	ExpireDate string `json:"expire_date,omitzero"`
+	// 入库数量
+	Num types.Decimal `json:"num"`
+	// 货位编号
+	PositionNo string `json:"position_no,omitzero"`
+	// 生产日期
+	ProductionDate string `json:"production_date,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 序列号（序列号个数要与入库数量保持一致）
+	SNList []string `json:"sn_list,omitzero"`
+	// sn新列表sn_list和sn_new_list当存在序列号的情况下 有一个必传，sn_list优先级最高
+	SNNewList []StockinOtherCreateOtherOrderRequestGoodsListItemSNNewListItem `json:"sn_new_list,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
+	// 入库价，不填取该货品在对应仓库下的实际成本或计划成本（以系统配置中的【系统运行成本价(实际成本)计算方式】为准）
+	StockinPrice types.Decimal `json:"stockin_price,omitzero"`
 }
 
 type StockinOtherCreateOtherOrderRequest struct {
-	GoodsList     []StockinOtherCreateOtherOrderRequestGoodsListItem `json:"goods_list,omitzero"`
-	IsCheck       *int64                                             `json:"is_check,omitzero"`
-	LogisticsCode string                                             `json:"logistics_code,omitzero"`
-	LogisticsNo   string                                             `json:"logistics_no,omitzero"`
-	OuterNo       string                                             `json:"outer_no"`
-	Prop1         string                                             `json:"prop1,omitzero"`
-	Prop2         string                                             `json:"prop2,omitzero"`
-	Prop3         string                                             `json:"prop3,omitzero"`
-	Prop4         string                                             `json:"prop4,omitzero"`
-	Prop5         string                                             `json:"prop5,omitzero"`
-	Prop6         string                                             `json:"prop6,omitzero"`
-	Reason        string                                             `json:"reason,omitzero"`
-	Remark        string                                             `json:"remark,omitzero"`
-	SrcOrderNo    string                                             `json:"src_order_no,omitzero"`
-	WarehouseNo   string                                             `json:"warehouse_no"`
+	// 货品详情
+	GoodsList []StockinOtherCreateOtherOrderRequestGoodsListItem `json:"goods_list,omitzero"`
+	// 创建后的单据状态，0：待审核1：已审核2：编辑中默认0
+	IsCheck *int64 `json:"is_check,omitzero"`
+	// 物流编号（ERP系统物流编号，且该物流公司的业务类型必须为「其它」
+	LogisticsCode string `json:"logistics_code,omitzero"`
+	// 物流单号
+	LogisticsNo string `json:"logistics_no,omitzero"`
+	// 外部单号，创建到ERP后最为入库单号展示
+	OuterNo string `json:"outer_no"`
+	// 自定义属性1，业务单自定义属性1
+	Prop1 string `json:"prop1,omitzero"`
+	// 自定义属性2，业务单自定义属性2
+	Prop2 string `json:"prop2,omitzero"`
+	// 自定义属性3，业务单自定义属性3
+	Prop3 string `json:"prop3,omitzero"`
+	// 自定义属性4，业务单自定义属性4
+	Prop4 string `json:"prop4,omitzero"`
+	// 自定义属性5，业务单自定义属性5
+	Prop5 string `json:"prop5,omitzero"`
+	// 自定义属性6，业务单自定义属性6
+	Prop6 string `json:"prop6,omitzero"`
+	// 入库原因（ERP 系统预设的入库库原因标识。需在「设置 → 基本设置 → 原因列表」中提前维护，传入对应值）
+	Reason string `json:"reason,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 业务单号，当不传入业务单号的情况下，自动创建业务单并关联
+	SrcOrderNo string `json:"src_order_no,omitzero"`
+	// 仓库编码
+	WarehouseNo string `json:"warehouse_no"`
 }
 
 type StockinOtherCreateOtherOrderData struct {
-	Message types.Text  `json:"message"`
-	Status  types.Int64 `json:"status"`
+	// 返回信息，如果创建/修改成功message内容为入库单号,否则为错误信息
+	Message types.Text `json:"message"`
+	// 状态码，0：操作全部成功20：审核失败
+	Status types.Int64 `json:"status"`
 }
 
 type StockinOtherCreateOtherOrderResponse = types.Response[StockinOtherCreateOtherOrderData]
 
 // StockinOtherCreateOtherOrder 其它入库单新建 (wms.stockin.Other.createOtherOrder)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockin.Other.createOtherOrder
 func (s *Service) StockinOtherCreateOtherOrder(ctx context.Context, request StockinOtherCreateOtherOrderRequest) (*StockinOtherCreateOtherOrderResponse, error) {
 	return api.Call[StockinOtherCreateOtherOrderData](ctx, s.client, "wms.stockin.Other.createOtherOrder", nil, request)
 }

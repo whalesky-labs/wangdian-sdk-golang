@@ -10,31 +10,47 @@ import (
 )
 
 type ProviderGoodsUploadRequestPurchaseProviderGoodsListItem struct {
-	Discount         types.Decimal `json:"discount,omitzero"`
-	IsMaster         *bool         `json:"is_master,omitzero"`
-	LowestPrice      types.Decimal `json:"lowest_price,omitzero"`
-	MinPurchaseNum   types.Decimal `json:"min_purchase_num,omitzero"`
-	Price            types.Decimal `json:"price,omitzero"`
-	ProviderGoodsNo  string        `json:"provider_goods_no,omitzero"`
-	ProviderNo       string        `json:"provider_no"`
-	PurchaseCycleDay *int64        `json:"purchase_cycle_day,omitzero"`
-	PurchaseUnitName string        `json:"purchase_unit_name,omitzero"`
-	Remark           string        `json:"remark,omitzero"`
-	SpecNo           string        `json:"spec_no"`
-	TaxRate          types.Decimal `json:"tax_rate,omitzero"`
+	// 折扣率，折扣字段，默认值为1，1代表原价，无折扣；假设需要折扣为一折时，可将字段值传为0.1，同理，折扣为5折时，传值0.5；折扣为八折时，传值0.8，以此类推
+	Discount types.Decimal `json:"discount,omitzero"`
+	// 是否主供应商，默认true
+	IsMaster *bool `json:"is_master,omitzero"`
+	// 最低采购价，默认0
+	LowestPrice types.Decimal `json:"lowest_price,omitzero"`
+	// 最小采购量，默认1
+	MinPurchaseNum types.Decimal `json:"min_purchase_num,omitzero"`
+	// 采购价，默认0
+	Price types.Decimal `json:"price,omitzero"`
+	// 供应商货号，默认空串
+	ProviderGoodsNo string `json:"provider_goods_no,omitzero"`
+	// 供应商编号
+	ProviderNo string `json:"provider_no"`
+	// 采购周期，默认0
+	PurchaseCycleDay *int64 `json:"purchase_cycle_day,omitzero"`
+	// 采购单位，默认无，传入的采购单位必须和基本单位(单品无基本单位则取货品的基本单位)匹配
+	PurchaseUnitName string `json:"purchase_unit_name,omitzero"`
+	// 备注，默认空
+	Remark string `json:"remark,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
+	// 税率，默认0
+	TaxRate types.Decimal `json:"tax_rate,omitzero"`
 }
 
 type ProviderGoodsUploadRequest struct {
+	// 供应商货品明细
 	PurchaseProviderGoodsList []ProviderGoodsUploadRequestPurchaseProviderGoodsListItem
 }
 
 type ProviderGoodsUploadData struct {
+	// 错误信息列表，无异常则list为空
 	ErrorList []types.Text `json:"error_list"`
 }
 
 type ProviderGoodsUploadResponse = types.Response[ProviderGoodsUploadData]
 
 // ProviderGoodsUpload 供应商货品推送 (purchase.ProviderGoods.upload)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=purchase.ProviderGoods.upload
 func (s *Service) ProviderGoodsUpload(ctx context.Context, request ProviderGoodsUploadRequest) (*ProviderGoodsUploadResponse, error) {
 	return api.Call[ProviderGoodsUploadData](ctx, s.client, "purchase.ProviderGoods.upload", nil, request.PurchaseProviderGoodsList)
 }

@@ -10,98 +10,178 @@ import (
 )
 
 type InvoiceInvoiceOrderSearchRequest struct {
-	EndTime        string `json:"end_time,omitzero"`
+	// 结束时间（最后更新时间）
+	EndTime string `json:"end_time,omitzero"`
+	// 发票编号
 	InvoiceOrderNo string `json:"invoice_order_no,omitzero"`
-	Mode           *int64 `json:"mode,omitzero"`
-	PlatformType   *int64 `json:"platform_type,omitzero"`
-	StartTime      string `json:"start_time,omitzero"`
-	Status         *int64 `json:"status,omitzero"`
+	// 查询类型，1:按照传入的条件查询,不限制服务商类型和发票状态.默认仅返回线下待开票的数据
+	Mode *int64 `json:"mode,omitzero"`
+	// 服务商类型，201 金壬
+	PlatformType *int64 `json:"platform_type,omitzero"`
+	// 开始时间（最后更新时间）
+	StartTime string `json:"start_time,omitzero"`
+	// 发票状态，仅mode=1 时生效，5:取消;10:编辑中;20:待审核;35:导入待确认;40:待开票;45:线下待开票;50:开票中;60:开票成功;70开票申请失败;80:开票失败;85:线下开票失败;90:待上传PDF;100:上传失败;110:上传成功
+	Status *int64 `json:"status,omitzero"`
 }
 
 type InvoiceInvoiceOrderSearchDataOrderItemDetailListItem struct {
-	BrandName      types.Text    `json:"brand_name"`
-	Discount       types.Decimal `json:"discount,omitzero"`
+	// 品牌row_type=1不传
+	BrandName types.Text `json:"brand_name"`
+	// 税前折扣金额row_type=1不传
+	Discount types.Decimal `json:"discount,omitzero"`
+	// 折扣总额row_type=1不传
 	DiscountAmount types.Decimal `json:"discount_amount,omitzero"`
-	DiscountTax    types.Decimal `json:"discount_tax,omitzero"`
-	ItemName       types.Text    `json:"item_name"`
-	ItemNo         types.Text    `json:"item_no"`
-	Num            types.Decimal `json:"num,omitzero"`
-	Oid            types.Text    `json:"oid"`
-	PlatformID     types.Int64   `json:"platform_id"`
-	Price          types.Decimal `json:"price,omitzero"`
-	Remark         types.Text    `json:"remark"`
-	RowType        types.Text    `json:"row_type"`
-	SpecNo         types.Text    `json:"spec_no"`
-	SumAmount      types.Decimal `json:"sum_amount,omitzero"`
-	SumPrice       types.Decimal `json:"sum_price,omitzero"`
-	Tax            types.Decimal `json:"tax,omitzero"`
-	TaxCode        types.Text    `json:"tax_code"`
-	TaxRate        types.Decimal `json:"tax_rate,omitzero"`
-	Tid            types.Text    `json:"tid"`
-	TradeNo        types.Text    `json:"trade_no"`
-	UnitName       types.Text    `json:"unit_name"`
+	// 折扣税额row_type=1不传
+	DiscountTax types.Decimal `json:"discount_tax,omitzero"`
+	// 发票项目名称，即商品名称
+	ItemName types.Text `json:"item_name"`
+	// 发票项目编码，即商品规格
+	ItemNo types.Text `json:"item_no"`
+	// 商品数量row_type=1不传
+	Num types.Decimal `json:"num,omitzero"`
+	// 原始子单号
+	Oid types.Text `json:"oid"`
+	// 平台 ID，可参考平台代码表
+	PlatformID types.Int64 `json:"platform_id"`
+	// 税前单价row_type=1不传
+	Price types.Decimal `json:"price,omitzero"`
+	// 电子发票明细备注
+	Remark types.Text `json:"remark"`
+	// 行类型，0: 正常行1：折扣行2：被折扣行
+	RowType types.Text `json:"row_type"`
+	// 商家编码row_type=1不传
+	SpecNo types.Text `json:"spec_no"`
+	// 总价（税前总价+税额）
+	SumAmount types.Decimal `json:"sum_amount,omitzero"`
+	// 税前总价（不含折扣）
+	SumPrice types.Decimal `json:"sum_price,omitzero"`
+	// 税额（不含折扣）
+	Tax types.Decimal `json:"tax,omitzero"`
+	// 税务编码
+	TaxCode types.Text `json:"tax_code"`
+	// 税率
+	TaxRate types.Decimal `json:"tax_rate,omitzero"`
+	// 原始单号
+	Tid types.Text `json:"tid"`
+	// 订单编号
+	TradeNo types.Text `json:"trade_no"`
+	// 单位名称row_type=1不传
+	UnitName types.Text `json:"unit_name"`
 }
 
 type InvoiceInvoiceOrderSearchDataOrderItem struct {
-	BusinessType         types.Int64                                            `json:"business_type"`
-	Created              types.Text                                             `json:"created"`
-	DetailList           []InvoiceInvoiceOrderSearchDataOrderItemDetailListItem `json:"detail_list"`
-	Discount             types.Decimal                                          `json:"discount,omitzero"`
-	DiscountTax          types.Decimal                                          `json:"discount_tax,omitzero"`
-	ErrorInfo            types.Text                                             `json:"error_info"`
-	FileURL              types.Text                                             `json:"file_url"`
-	FlagName             types.Text                                             `json:"flag_name"`
-	GoodsAmount          types.Decimal                                          `json:"goods_amount,omitzero"`
-	GoodsTax             types.Decimal                                          `json:"goods_tax,omitzero"`
-	InvoiceAmount        types.Decimal                                          `json:"invoice_amount,omitzero"`
-	InvoiceCode          types.Text                                             `json:"invoice_code"`
-	InvoiceMask          types.Int64                                            `json:"invoice_mask"`
-	InvoiceNo            types.Text                                             `json:"invoice_no"`
-	InvoiceOrderNo       types.Text                                             `json:"invoice_order_no"`
-	InvoiceOuterAmount   types.Decimal                                          `json:"invoice_outer_amount,omitzero"`
-	InvoiceRemark        types.Text                                             `json:"invoice_remark"`
-	InvoiceTime          types.Text                                             `json:"invoice_time"`
-	InvoiceType          types.Int64                                            `json:"invoice_type"`
-	IsRed                types.Bool                                             `json:"is_red"`
-	PayeeAddress         types.Text                                             `json:"payee_address"`
-	PayeeBankAccount     types.Text                                             `json:"payee_bank_account"`
-	PayeeBankName        types.Text                                             `json:"payee_bank_name"`
-	PayeeChecker         types.Text                                             `json:"payee_checker"`
-	PayeeName            types.Text                                             `json:"payee_name"`
-	PayeeOperator        types.Text                                             `json:"payee_operator"`
-	PayeeReceiver        types.Text                                             `json:"payee_receiver"`
-	PayeeRegisterNo      types.Text                                             `json:"payee_register_no"`
-	PayeeRemark          types.Text                                             `json:"payee_remark"`
-	PayeeTelno           types.Text                                             `json:"payee_telno"`
-	PayerAccount         types.Text                                             `json:"payer_account"`
-	PayerAddress         types.Text                                             `json:"payer_address"`
-	PayerBank            types.Text                                             `json:"payer_bank"`
-	PayerEmail           types.Text                                             `json:"payer_email"`
-	PayerName            types.Text                                             `json:"payer_name"`
-	PayerPhone           types.Text                                             `json:"payer_phone"`
-	PayerRegisterNo      types.Text                                             `json:"payer_register_no"`
-	ProviderName         types.Text                                             `json:"provider_name"`
-	RelationInvoiceCode  types.Text                                             `json:"relation_invoice_code"`
-	RelationInvoiceNoOut types.Text                                             `json:"relation_invoice_no_out"`
-	SerialNo             types.Text                                             `json:"serial_no"`
-	ShopName             types.Text                                             `json:"shop_name"`
-	ShopNo               types.Text                                             `json:"shop_no"`
-	SrcTid               types.Text                                             `json:"src_tid"`
-	Status               types.Int64                                            `json:"status"`
-	SumPrice             types.Decimal                                          `json:"sum_price,omitzero"`
-	SumTax               types.Decimal                                          `json:"sum_tax,omitzero"`
-	TaxControlNo         types.Text                                             `json:"tax_control_no"`
-	TradeNo              types.Text                                             `json:"trade_no"`
+	// 开票类型，0：商家对于个人开具1：商家对于企业开具
+	BusinessType types.Int64 `json:"business_type"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 明细信息
+	DetailList []InvoiceInvoiceOrderSearchDataOrderItemDetailListItem `json:"detail_list"`
+	// 税前折扣金额
+	Discount types.Decimal `json:"discount,omitzero"`
+	// 折扣税率
+	DiscountTax types.Decimal `json:"discount_tax,omitzero"`
+	// 错误信息
+	ErrorInfo types.Text `json:"error_info"`
+	// 发票下载地址
+	FileURL types.Text `json:"file_url"`
+	// 标记名称
+	FlagName types.Text `json:"flag_name"`
+	// 货品合计金额（未扣除折扣）
+	GoodsAmount types.Decimal `json:"goods_amount,omitzero"`
+	// 货品合计税额（未扣除折扣）
+	GoodsTax types.Decimal `json:"goods_tax,omitzero"`
+	// 开票金额，实际合计金额+实际合计税额
+	InvoiceAmount types.Decimal `json:"invoice_amount,omitzero"`
+	// 发票代码
+	InvoiceCode types.Text `json:"invoice_code"`
+	// 发票标记，1发送短信;2整合开票；4导入发票；8线下订单标记；16等待发票开票成功后重开，重开成功后去除；32重开的发票；64开票后原始发票信息变更；128上传发票；256重开的发票金额跟之前相同；512发送邮件；
+	InvoiceMask types.Int64 `json:"invoice_mask"`
+	// 发票号码
+	InvoiceNo types.Text `json:"invoice_no"`
+	// 发票编号，系统内部生成
+	InvoiceOrderNo types.Text `json:"invoice_order_no"`
+	// 实际开票金额
+	InvoiceOuterAmount types.Decimal `json:"invoice_outer_amount,omitzero"`
+	// 发票打印备注
+	InvoiceRemark types.Text `json:"invoice_remark"`
+	// 开票日期，格式: yyyy-MM-dd HH:mm:ss
+	InvoiceTime types.Text `json:"invoice_time"`
+	// 发票类型，0纸质普通发票1电子普通发票 2纸质专用发票3全电普通发票4全电专用发票5电子专用发票
+	InvoiceType types.Int64 `json:"invoice_type"`
+	// 红蓝票，false：蓝票true：红票
+	IsRed types.Bool `json:"is_red"`
+	// 收款方地址
+	PayeeAddress types.Text `json:"payee_address"`
+	// 收款账户（开票方管理页面维护）
+	PayeeBankAccount types.Text `json:"payee_bank_account"`
+	// 收款银行（开票方管理页面维护）
+	PayeeBankName types.Text `json:"payee_bank_name"`
+	// 复核人
+	PayeeChecker types.Text `json:"payee_checker"`
+	// 收款方公司名称
+	PayeeName types.Text `json:"payee_name"`
+	// 开票人
+	PayeeOperator types.Text `json:"payee_operator"`
+	// 收款人
+	PayeeReceiver types.Text `json:"payee_receiver"`
+	// 收款方纳税人识别号
+	PayeeRegisterNo types.Text `json:"payee_register_no"`
+	// 开票方备注
+	PayeeRemark types.Text `json:"payee_remark"`
+	// 收款方联系电话
+	PayeeTelno types.Text `json:"payee_telno"`
+	// 付款方银行账号
+	PayerAccount types.Text `json:"payer_account"`
+	// 付款方地址
+	PayerAddress types.Text `json:"payer_address"`
+	// 付款方银行
+	PayerBank types.Text `json:"payer_bank"`
+	// 电子邮箱
+	PayerEmail types.Text `json:"payer_email"`
+	// 付款方名称，对应发票抬头，付款方名称
+	PayerName types.Text `json:"payer_name"`
+	// 付款方联系电话
+	PayerPhone types.Text `json:"payer_phone"`
+	// 付款方税务登记号
+	PayerRegisterNo types.Text `json:"payer_register_no"`
+	// 开票服务商名称
+	ProviderName types.Text `json:"provider_name"`
+	// 关联发票代码，红字发票对应蓝票的发票代码（为null时不返回）
+	RelationInvoiceCode types.Text `json:"relation_invoice_code"`
+	// 关联发票号码，红字发票对应蓝票的发票号码（为null时不返回）
+	RelationInvoiceNoOut types.Text `json:"relation_invoice_no_out"`
+	// 发票流水号
+	SerialNo types.Text `json:"serial_no"`
+	// 店铺名称
+	ShopName types.Text `json:"shop_name"`
+	// 店铺编号
+	ShopNo types.Text `json:"shop_no"`
+	// 原始单号
+	SrcTid types.Text `json:"src_tid"`
+	// 发票状态，5:取消;10:编辑中;20:待审核;35:导入待确认;40:待开票;45:线下待开票;50:开票中;60:开票成功;70开票申请失败;80:开票失败;85:线下开票失败;90:待上传PDF;100:上传失败;110:上传成功
+	Status types.Int64 `json:"status"`
+	// 实际合计金额，货品合计金额-税前折扣金额
+	SumPrice types.Decimal `json:"sum_price,omitzero"`
+	// 实际合计税额，货品合计税额-折扣税额
+	SumTax types.Decimal `json:"sum_tax,omitzero"`
+	// 税控盘号
+	TaxControlNo types.Text `json:"tax_control_no"`
+	// 订单编号，旺店通系统订单编号
+	TradeNo types.Text `json:"trade_no"`
 }
 
 type InvoiceInvoiceOrderSearchData struct {
-	Order      []InvoiceInvoiceOrderSearchDataOrderItem `json:"order"`
-	TotalCount types.Int64                              `json:"total_count"`
+	// 单据数据
+	Order []InvoiceInvoiceOrderSearchDataOrderItem `json:"order"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type InvoiceInvoiceOrderSearchResponse = types.Response[InvoiceInvoiceOrderSearchData]
 
 // InvoiceInvoiceOrderSearch 发票信息查询 (finance.invoice.InvoiceOrder.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=finance.invoice.InvoiceOrder.search
 func (s *Service) InvoiceInvoiceOrderSearch(ctx context.Context, request InvoiceInvoiceOrderSearchRequest, pager types.Pager) (*InvoiceInvoiceOrderSearchResponse, error) {
 	return api.Call[InvoiceInvoiceOrderSearchData](ctx, s.client, "finance.invoice.InvoiceOrder.search", &pager, request)
 }

@@ -10,28 +10,41 @@ import (
 )
 
 type MeasureUnitSearchUnitAllRequest struct {
-	AuxName   string `json:"aux_name,omitzero"`
+	// 辅助单位
+	AuxName string `json:"aux_name,omitzero"`
+	// 基本单位
 	BasicName string `json:"basic_name,omitzero"`
 }
 
 type MeasureUnitSearchUnitAllDataOrderListItem struct {
-	AuxName    types.Text    `json:"aux_name"`
-	BaseRatio  types.Decimal `json:"base_ratio,omitzero"`
-	BasicName  types.Text    `json:"basic_name"`
-	IsDisabled types.Int64   `json:"is_disabled"`
-	RecID      types.Text    `json:"rec_id"`
-	Remark     types.Text    `json:"remark"`
+	// 辅助单位
+	AuxName types.Text `json:"aux_name"`
+	// 换算系数
+	BaseRatio types.Decimal `json:"base_ratio,omitzero"`
+	// 基本单位
+	BasicName types.Text `json:"basic_name"`
+	// 是否停用，0：未停用 1：已停用
+	IsDisabled types.Int64 `json:"is_disabled"`
+	// 记录 ID
+	RecID types.Text `json:"rec_id"`
+	// 备注
+	Remark types.Text `json:"remark"`
 }
 
 type MeasureUnitSearchUnitAllData struct {
-	OrderList  []MeasureUnitSearchUnitAllDataOrderListItem `json:"order_list"`
-	Total      types.Text                                  `json:"total"`
-	TotalCount types.Int64                                 `json:"total_count"`
+	// 单据数据，货品分类数据
+	OrderList []MeasureUnitSearchUnitAllDataOrderListItem `json:"order_list"`
+	// 总数
+	Total types.Text `json:"total"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type MeasureUnitSearchUnitAllResponse = types.Response[MeasureUnitSearchUnitAllData]
 
 // MeasureUnitSearchUnitAll 辅助单位查询 (setting.MeasureUnit.searchUnitAll)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.MeasureUnit.searchUnitAll
 func (s *Service) MeasureUnitSearchUnitAll(ctx context.Context, request MeasureUnitSearchUnitAllRequest, pager types.Pager) (*MeasureUnitSearchUnitAllResponse, error) {
 	return api.Call[MeasureUnitSearchUnitAllData](ctx, s.client, "setting.MeasureUnit.searchUnitAll", &pager, request)
 }

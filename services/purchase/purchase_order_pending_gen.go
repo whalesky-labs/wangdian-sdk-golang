@@ -10,22 +10,29 @@ import (
 )
 
 type PurchaseOrderPendingRequest struct {
+	// 采购单号
 	PurchaseNos []string
 }
 
 type PurchaseOrderPendingDataErrorInfoItem struct {
+	// 错误信息
 	Message types.Text `json:"message"`
+	// 采购单号
 	OrderNo types.Text `json:"order_no"`
 }
 
 type PurchaseOrderPendingData struct {
+	// 错误信息，如果没有错误信息返回空List
 	ErrorInfo []PurchaseOrderPendingDataErrorInfoItem `json:"error_info"`
-	Status    types.Int64                             `json:"status"`
+	// 状态，0表示正常
+	Status types.Int64 `json:"status"`
 }
 
 type PurchaseOrderPendingResponse = types.Response[PurchaseOrderPendingData]
 
 // PurchaseOrderPending 采购单停止等待 (purchase.PurchaseOrder.pending)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=purchase.PurchaseOrder.pending
 func (s *Service) PurchaseOrderPending(ctx context.Context, request PurchaseOrderPendingRequest) (*PurchaseOrderPendingResponse, error) {
 	return api.Call[PurchaseOrderPendingData](ctx, s.client, "purchase.PurchaseOrder.pending", nil, request.PurchaseNos)
 }

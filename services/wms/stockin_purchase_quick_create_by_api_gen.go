@@ -10,54 +10,93 @@ import (
 )
 
 type StockinPurchaseQuickCreateByApiRequestOrderInfo struct {
-	Contact        string        `json:"contact,omitzero"`
-	FlagName       string        `json:"flag_name,omitzero"`
-	LogisticsCode  string        `json:"logistics_code,omitzero"`
-	LogisticsNo    string        `json:"logistics_no,omitzero"`
-	OperType       *int64        `json:"oper_type,omitzero"`
-	OtherFee       types.Decimal `json:"other_fee,omitzero"`
-	PostFee        types.Decimal `json:"post_fee,omitzero"`
-	ProviderNo     string        `json:"provider_no"`
-	PurchaseNo     string        `json:"purchase_no,omitzero"`
-	PurchaserName  string        `json:"purchaser_name,omitzero"`
-	PurchaserNo    string        `json:"purchaser_no,omitzero"`
-	ReceiveAddress string        `json:"receive_address,omitzero"`
-	Remark         string        `json:"remark,omitzero"`
-	Telno          string        `json:"telno,omitzero"`
-	WarehouseNo    string        `json:"warehouse_no"`
+	// 联系人
+	Contact string `json:"contact,omitzero"`
+	// 标记名称，采购单标记名称。只能使用未停用的非内置采购标记
+	FlagName string `json:"flag_name,omitzero"`
+	// 物流公司编码，系统物流公司编码。物流公司必须存在且为采购类型
+	LogisticsCode string `json:"logistics_code,omitzero"`
+	// 物流单号，采购入库物流单号，最长 40 个字符
+	LogisticsNo string `json:"logistics_no,omitzero"`
+	// 操作类型，0：保存；1：提交；2：提交并审核。默认值为 0
+	OperType *int64 `json:"oper_type,omitzero"`
+	// 其它金额，默认值为 0，必须为非负数
+	OtherFee types.Decimal `json:"other_fee,omitzero"`
+	// 邮资，默认值为 0，必须为非负数
+	PostFee types.Decimal `json:"post_fee,omitzero"`
+	// 供应商编码。供应商必须存在、未停用且未删除
+	ProviderNo string `json:"provider_no"`
+	// 采购单号，为空时，自动生成， 不为空时会做唯一校验
+	PurchaseNo string `json:"purchase_no,omitzero"`
+	// 采购员姓名，系统按员工姓名匹配。purchaser_no同时传时优先使用 purchaser_name
+	PurchaserName string `json:"purchaser_name,omitzero"`
+	// 采购员编号，采购员员工编号。仅在 purchaser_name 为空时使用
+	PurchaserNo string `json:"purchaser_no,omitzero"`
+	// 收货地址
+	ReceiveAddress string `json:"receive_address,omitzero"`
+	// 单据备注，采购入库单备注，最长 255 个字符
+	Remark string `json:"remark,omitzero"`
+	// 联系电话
+	Telno string `json:"telno,omitzero"`
+	// 仓库编码，ERP 内部仓库编码。系统会校验当前调用账号的仓库权限
+	WarehouseNo string `json:"warehouse_no"`
 }
 
 type StockinPurchaseQuickCreateByApiRequestOrderDetailListItem struct {
-	ActualWeight   types.Decimal `json:"actual_weight,omitzero"`
-	BatchNo        string        `json:"batch_no,omitzero"`
-	Defect         *bool         `json:"defect,omitzero"`
-	ExpireDate     string        `json:"expire_date,omitzero"`
-	Num            types.Decimal `json:"num"`
-	PositionNo     string        `json:"position_no,omitzero"`
-	ProductionDate string        `json:"production_date,omitzero"`
-	Prop1          string        `json:"prop1,omitzero"`
-	Prop2          string        `json:"prop2,omitzero"`
-	Prop3          string        `json:"prop3,omitzero"`
-	Prop4          string        `json:"prop4,omitzero"`
+	// 实际重量，默认值为 0，必须为非负数
+	ActualWeight types.Decimal `json:"actual_weight,omitzero"`
+	// 批次号，货品批次号。批次存在时使用已有批次；批次不存在时由接口自动创建
+	BatchNo string `json:"batch_no,omitzero"`
+	// 是否残次品，是否按残次品入库，默认值为 false
+	Defect *bool `json:"defect,omitzero"`
+	// 有效期，支持 yyyy-MM-dd、yyyy-MM-dd HH:mm:ss、yyyy/MM/dd 格式
+	ExpireDate string `json:"expire_date,omitzero"`
+	// 入库数量
+	Num types.Decimal `json:"num"`
+	// 货位编码，当前仓库的货位编码。传值时必须能匹配该仓库的有效货位
+	PositionNo string `json:"position_no,omitzero"`
+	// 生产日期，支持 yyyy-MM-dd、yyyy-MM-dd HH:mm:ss、yyyy/MM/dd 格式
+	ProductionDate string `json:"production_date,omitzero"`
+	// 采购明细自定义属性1
+	Prop1 string `json:"prop1,omitzero"`
+	// 采购明细自定义属性2
+	Prop2 string `json:"prop2,omitzero"`
+	// 采购明细自定义属性3
+	Prop3 string `json:"prop3,omitzero"`
+	// 采购明细自定义属性4
+	Prop4 string `json:"prop4,omitzero"`
+	// 总采购价，当前明细总采购价。未传前两个价格字段且数量不为 0 时按数量反算基本采购价和辅助采购价
 	PurchaseAmount types.Decimal `json:"purchase_amount,omitzero"`
-	PurchasePrice  types.Decimal `json:"purchase_price,omitzero"`
-	Remark         string        `json:"remark,omitzero"`
-	SNList         []string      `json:"sn_list,omitzero"`
-	SpecNo         string        `json:"spec_no"`
-	UnitName       string        `json:"unit_name,omitzero"`
-	UnitPrice      types.Decimal `json:"unit_price,omitzero"`
-	ValidityDays   *int64        `json:"validity_days,omitzero"`
+	// 基本采购价，基本单位采购价。与 unit_price、purchase_amount 同时传入时优先级最高；空字符串和 null 视为未传，显式 0 保留
+	PurchasePrice types.Decimal `json:"purchase_price,omitzero"`
+	// 明细备注，货品明细备注
+	Remark string `json:"remark,omitzero"`
+	// 序列号信息
+	SNList []string `json:"sn_list,omitzero"`
+	// 商家编码，货品商家编码。系统根据该编码匹配未删除的单品
+	SpecNo string `json:"spec_no"`
+	// 辅助单位名称
+	UnitName string `json:"unit_name,omitzero"`
+	// 辅助采购价，辅助单位采购价。未传 purchase_price 时按换算系数反算基本采购价和总采购价
+	UnitPrice types.Decimal `json:"unit_price,omitzero"`
+	// 保质期天数或月数，取货品配置值为默认值；只允许整数 0 至 30000，1.0 可传，1.5 不可传
+	ValidityDays *int64 `json:"validity_days,omitzero"`
 }
 
 type StockinPurchaseQuickCreateByApiRequest struct {
-	OrderInfo       StockinPurchaseQuickCreateByApiRequestOrderInfo
+	// 主单信息，采购入库单主单信息
+	OrderInfo StockinPurchaseQuickCreateByApiRequestOrderInfo
+	// 入库明细
 	OrderDetailList []StockinPurchaseQuickCreateByApiRequestOrderDetailListItem
-	ScCodeList      []string
+	// 唯一码列表，已在系统中维护的唯一码列表；没有唯一码时传空数组
+	ScCodeList []string
 }
 
 type StockinPurchaseQuickCreateByApiResponse = types.Response[types.Int64]
 
 // StockinPurchaseQuickCreateByApi 快速采购入库单创建 (wms.stockin.Purchase.quickCreateByApi)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockin.Purchase.quickCreateByApi
 func (s *Service) StockinPurchaseQuickCreateByApi(ctx context.Context, request StockinPurchaseQuickCreateByApiRequest) (*StockinPurchaseQuickCreateByApiResponse, error) {
 	return api.Call[types.Int64](ctx, s.client, "wms.stockin.Purchase.quickCreateByApi", nil, request.OrderInfo, request.OrderDetailList, request.ScCodeList)
 }

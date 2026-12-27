@@ -10,41 +10,67 @@ import (
 )
 
 type ProcessUploadRequestDetailListItem struct {
-	BatchNo        string        `json:"batch_no,omitzero"`
-	IsProduct      *bool         `json:"is_product,omitzero"`
-	Num            types.Decimal `json:"num"`
-	PositionNo     string        `json:"position_no,omitzero"`
-	ProductionDate string        `json:"production_date,omitzero"`
-	Remark         string        `json:"remark,omitzero"`
-	SpecNo         string        `json:"spec_no"`
+	// 批次号
+	BatchNo string `json:"batch_no,omitzero"`
+	// 是否成品，默认false
+	IsProduct *bool `json:"is_product,omitzero"`
+	// 数量
+	Num types.Decimal `json:"num"`
+	// 货位编号
+	PositionNo string `json:"position_no,omitzero"`
+	// 生产日期，不传默认当前时间
+	ProductionDate string `json:"production_date,omitzero"`
+	// 备注，商家编码是成品传输成品备注，是原材料传输原料备注
+	Remark string `json:"remark,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
 }
 
 type ProcessUploadRequest struct {
-	BOMName        string                               `json:"bom_name,omitzero"`
-	DetailList     []ProcessUploadRequestDetailListItem `json:"detail_list,omitzero"`
-	FlagName       string                               `json:"flag_name,omitzero"`
-	InWarehouseNo  string                               `json:"in_warehouse_no"`
-	IsCheck        *bool                                `json:"is_check,omitzero"`
-	OperatorName   string                               `json:"operator_name"`
-	OutWarehouseNo string                               `json:"out_warehouse_no"`
-	ProcessCount   int64                                `json:"process_count"`
-	ProducerNo     string                               `json:"producer_no"`
-	Remark         string                               `json:"remark,omitzero"`
-	ServiceType    *int64                               `json:"service_type,omitzero"`
-	TotalFee       types.Decimal                        `json:"total_fee,omitzero"`
-	Type           *int64                               `json:"type,omitzero"`
+	// 物料清单名称
+	BOMName string `json:"bom_name,omitzero"`
+	// 货品列表
+	DetailList []ProcessUploadRequestDetailListItem `json:"detail_list,omitzero"`
+	// 标记名称
+	FlagName string `json:"flag_name,omitzero"`
+	// 入库仓库编号
+	InWarehouseNo string `json:"in_warehouse_no"`
+	// 是否审核，不传默认false
+	IsCheck *bool `json:"is_check,omitzero"`
+	// 生产员昵称
+	OperatorName string `json:"operator_name"`
+	// 出库仓库编号
+	OutWarehouseNo string `json:"out_warehouse_no"`
+	// 生产次数
+	ProcessCount int64 `json:"process_count"`
+	// 生产商编号
+	ProducerNo string `json:"producer_no"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 加工类型，仅快速生产支持，内仓只能是0， 0：无1：仓内组合加工2：仓内组合拆分，
+	ServiceType *int64 `json:"service_type,omitzero"`
+	// 生产费用合计
+	TotalFee types.Decimal `json:"total_fee,omitzero"`
+	// 生产方式，0：分步生产1：快速生产默认0
+	Type *int64 `json:"type,omitzero"`
 }
 
 type ProcessUploadData struct {
-	Message   types.Text  `json:"message"`
+	// 信息，默认返回空串，审核失败返回具体信息
+	Message types.Text `json:"message"`
+	// 生产单 ID，审核失败时返回0
 	ProcessID types.Int64 `json:"process_id"`
-	ProcessNo types.Text  `json:"process_no"`
-	Status    types.Int64 `json:"status"`
+	// 生产单号
+	ProcessNo types.Text `json:"process_no"`
+	// 子状态，0：操作全部成功20：审核失败
+	Status types.Int64 `json:"status"`
 }
 
 type ProcessUploadResponse = types.Response[ProcessUploadData]
 
 // ProcessUpload 生产单推送 (process.Process.upload)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=process.Process.upload
 func (s *Service) ProcessUpload(ctx context.Context, request ProcessUploadRequest) (*ProcessUploadResponse, error) {
 	return api.Call[ProcessUploadData](ctx, s.client, "process.Process.upload", nil, request)
 }

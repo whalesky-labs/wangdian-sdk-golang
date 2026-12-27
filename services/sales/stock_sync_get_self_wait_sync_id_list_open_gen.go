@@ -10,18 +10,24 @@ import (
 )
 
 type StockSyncGetSelfWaitSyncIdListOpenRequest struct {
-	Count    int64
+	// 一次的记录数最小值10, 最大值5000
+	Count int64
+	// 起始位置，第一次用0, 后面则使用上一次调用返回的position
 	Position int64
 }
 
 type StockSyncGetSelfWaitSyncIdListOpenData struct {
-	IDList   []types.Int64 `json:"id_list"`
-	Position types.Int64   `json:"position"`
+	// rec_id的集合，待同步的api_goodsspec表rec_id
+	IDList []types.Int64 `json:"id_list"`
+	// 下次调用的起始位置，list中对应最后一条的disable_syn_until
+	Position types.Int64 `json:"position"`
 }
 
 type StockSyncGetSelfWaitSyncIdListOpenResponse = types.Response[StockSyncGetSelfWaitSyncIdListOpenData]
 
 // StockSyncGetSelfWaitSyncIdListOpen 获取自有平台货品需要同步信息 (sales.StockSync.getSelfWaitSyncIdListOpen)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=sales.StockSync.getSelfWaitSyncIdListOpen
 func (s *Service) StockSyncGetSelfWaitSyncIdListOpen(ctx context.Context, request StockSyncGetSelfWaitSyncIdListOpenRequest) (*StockSyncGetSelfWaitSyncIdListOpenResponse, error) {
 	return api.Call[StockSyncGetSelfWaitSyncIdListOpenData](ctx, s.client, "sales.StockSync.getSelfWaitSyncIdListOpen", nil, request.Count, request.Position)
 }

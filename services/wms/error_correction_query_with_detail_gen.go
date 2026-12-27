@@ -10,58 +10,98 @@ import (
 )
 
 type ErrorCorrectionQueryWithDetailRequest struct {
+	// 纠错单号，传纠错单号的情况下，时间非必传
 	CorrectionNo string `json:"correction_no,omitzero"`
-	EndTime      string `json:"end_time"`
-	SrcOrderNo   string `json:"src_order_no,omitzero"`
-	StartTime    string `json:"start_time"`
-	Type         *int64 `json:"type,omitzero"`
-	WarehouseNo  string `json:"warehouse_no,omitzero"`
+	// 结束时间，纠错单修改时间格式：yyyy-MM-dd HH:mm:ss
+	EndTime string `json:"end_time"`
+	// 源单号
+	SrcOrderNo string `json:"src_order_no,omitzero"`
+	// 开始时间，纠错单修改时间格式：yyyy-MM-dd HH:mm:ss
+	StartTime string `json:"start_time"`
+	// 纠错类型，1:采购入库纠错
+	Type *int64 `json:"type,omitzero"`
+	// 仓库编号
+	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type ErrorCorrectionQueryWithDetailDataResultItemDetailListItem struct {
-	Barcode        types.Text    `json:"barcode"`
-	BatchNo        types.Text    `json:"batch_no"`
-	CorrectionID   types.Text    `json:"correction_id"`
-	Defect         types.Bool    `json:"defect"`
-	ExpireDate     types.Text    `json:"expire_date"`
-	GoodsID        types.Text    `json:"goods_id"`
-	GoodsName      types.Text    `json:"goods_name"`
-	GoodsNo        types.Text    `json:"goods_no"`
-	Num            types.Decimal `json:"num,omitzero"`
-	OrderNo        types.Text    `json:"order_no"`
-	OrderType      types.Text    `json:"order_type"`
-	ProductionDate types.Text    `json:"production_date"`
-	RecID          types.Int64   `json:"rec_id"`
-	Remark         types.Text    `json:"remark"`
-	RightNum       types.Decimal `json:"right_num,omitzero"`
-	ShortName      types.Text    `json:"short_name"`
-	SpecCode       types.Text    `json:"spec_code"`
-	SpecName       types.Text    `json:"spec_name"`
-	SpecNo         types.Text    `json:"spec_no"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 批次
+	BatchNo types.Text `json:"batch_no"`
+	// 纠错单 ID
+	CorrectionID types.Text `json:"correction_id"`
+	// 是否残品
+	Defect types.Bool `json:"defect"`
+	// 有效期
+	ExpireDate types.Text `json:"expire_date"`
+	// 货品 ID
+	GoodsID types.Text `json:"goods_id"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 单号，生成的出入库单号
+	OrderNo types.Text `json:"order_no"`
+	// 出入库类型
+	OrderType types.Text `json:"order_type"`
+	// 生产日期
+	ProductionDate types.Text `json:"production_date"`
+	// 主键 ID，主键
+	RecID types.Int64 `json:"rec_id"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 正确数量
+	RightNum types.Decimal `json:"right_num,omitzero"`
+	// 货品简称
+	ShortName types.Text `json:"short_name"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
 }
 
 type ErrorCorrectionQueryWithDetailDataResultItem struct {
-	CorrectionNo  types.Text                                                   `json:"correction_no"`
-	Created       types.Text                                                   `json:"created"`
-	DetailList    []ErrorCorrectionQueryWithDetailDataResultItemDetailListItem `json:"detail_list"`
-	Modified      types.Text                                                   `json:"modified"`
-	OperatorID    types.Text                                                   `json:"operator_id"`
-	RecID         types.Int64                                                  `json:"rec_id"`
-	Remark        types.Text                                                   `json:"remark"`
-	SrcOrderNo    types.Text                                                   `json:"src_order_no"`
-	Type          types.Int64                                                  `json:"type"`
-	WarehouseID   types.Text                                                   `json:"warehouse_id"`
-	WarehouseName types.Text                                                   `json:"warehouse_name"`
+	// 纠错单号
+	CorrectionNo types.Text `json:"correction_no"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 业务单明细
+	DetailList []ErrorCorrectionQueryWithDetailDataResultItemDetailListItem `json:"detail_list"`
+	// 最后修改时间
+	Modified types.Text `json:"modified"`
+	// 操作员 ID
+	OperatorID types.Text `json:"operator_id"`
+	// 主键
+	RecID types.Int64 `json:"rec_id"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 源单号
+	SrcOrderNo types.Text `json:"src_order_no"`
+	// 纠错类型
+	Type types.Int64 `json:"type"`
+	// 仓库 ID
+	WarehouseID types.Text `json:"warehouse_id"`
+	// 仓库名称
+	WarehouseName types.Text `json:"warehouse_name"`
 }
 
 type ErrorCorrectionQueryWithDetailData struct {
-	Result     []ErrorCorrectionQueryWithDetailDataResultItem `json:"result"`
-	TotalCount types.Int64                                    `json:"total_count"`
+	// 数据，明细数据
+	Result []ErrorCorrectionQueryWithDetailDataResultItem `json:"result"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type ErrorCorrectionQueryWithDetailResponse = types.Response[ErrorCorrectionQueryWithDetailData]
 
 // ErrorCorrectionQueryWithDetail 纠错单查询 (wms.ErrorCorrection.queryWithDetail)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.ErrorCorrection.queryWithDetail
 func (s *Service) ErrorCorrectionQueryWithDetail(ctx context.Context, request ErrorCorrectionQueryWithDetailRequest, pager types.Pager) (*ErrorCorrectionQueryWithDetailResponse, error) {
 	return api.Call[ErrorCorrectionQueryWithDetailData](ctx, s.client, "wms.ErrorCorrection.queryWithDetail", &pager, request)
 }

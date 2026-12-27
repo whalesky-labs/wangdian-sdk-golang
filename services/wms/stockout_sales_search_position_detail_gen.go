@@ -10,50 +10,82 @@ import (
 )
 
 type StockoutSalesSearchPositionDetailRequest struct {
-	EndTime     string `json:"end_time"`
-	StartTime   string `json:"start_time"`
-	StockoutNo  string `json:"stockout_no,omitzero"`
-	TradeNo     string `json:"trade_no,omitzero"`
+	// 结束时间，最后修改时间格式: yyyy-MM-dd HH:mm:ss
+	EndTime string `json:"end_time"`
+	// 开始时间，出库单最后修改时间，格式: yyyy-MM-dd HH:mm:ss
+	StartTime string `json:"start_time"`
+	// 出库单号
+	StockoutNo string `json:"stockout_no,omitzero"`
+	// 销售订单号，系统订单号（ERP订单号）
+	TradeNo string `json:"trade_no,omitzero"`
+	// 仓库编号
 	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type StockoutSalesSearchPositionDetailDataOrderListItemDetailListItem struct {
-	Barcode          types.Text    `json:"barcode"`
-	BatchNo          types.Text    `json:"batch_no"`
-	DisNum           types.Decimal `json:"dis_num,omitzero"`
-	ExpireDate       types.Text    `json:"expire_date"`
-	GoodsName        types.Text    `json:"goods_name"`
-	GoodsNo          types.Text    `json:"goods_no"`
-	Num              types.Decimal `json:"num,omitzero"`
-	PositionNo       types.Text    `json:"position_no"`
-	RecID            types.Int64   `json:"rec_id"`
-	Remark           types.Text    `json:"remark"`
-	SharePrice       types.Decimal `json:"share_price,omitzero"`
-	ShortName        types.Text    `json:"short_name"`
-	SpecName         types.Text    `json:"spec_name"`
-	SpecNo           types.Text    `json:"spec_no"`
-	StockinNo        types.Text    `json:"stockin_no"`
-	StockoutDetailID types.Int64   `json:"stockout_detail_id"`
-	StockoutID       types.Int64   `json:"stockout_id"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 货品批次号
+	BatchNo types.Text `json:"batch_no"`
+	// 分配数量（实际货位/批次分配到的数量）
+	DisNum types.Decimal `json:"dis_num,omitzero"`
+	// 有效期
+	ExpireDate types.Text `json:"expire_date"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 货位
+	PositionNo types.Text `json:"position_no"`
+	// 分配明细 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 备注，订单明细备注
+	Remark types.Text `json:"remark"`
+	// 分摊后单价（对应页面货品成交价字段）
+	SharePrice types.Decimal `json:"share_price,omitzero"`
+	// 货品简称
+	ShortName types.Text `json:"short_name"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 原始入库单号
+	StockinNo types.Text `json:"stockin_no"`
+	// 销售出库单明细 ID
+	StockoutDetailID types.Int64 `json:"stockout_detail_id"`
+	// 销售出库单 ID
+	StockoutID types.Int64 `json:"stockout_id"`
 }
 
 type StockoutSalesSearchPositionDetailDataOrderListItem struct {
-	DetailList  []StockoutSalesSearchPositionDetailDataOrderListItemDetailListItem `json:"detail_list"`
-	StockoutID  types.Int64                                                        `json:"stockout_id"`
-	StockoutNo  types.Text                                                         `json:"stockout_no"`
-	TradeNo     types.Text                                                         `json:"trade_no"`
-	WarehouseID types.Int64                                                        `json:"warehouse_id"`
-	WarehouseNo types.Text                                                         `json:"warehouse_no"`
+	// 销售出库单详情
+	DetailList []StockoutSalesSearchPositionDetailDataOrderListItemDetailListItem `json:"detail_list"`
+	// 出库单ID
+	StockoutID types.Int64 `json:"stockout_id"`
+	// 出库单号
+	StockoutNo types.Text `json:"stockout_no"`
+	// 订单编号
+	TradeNo types.Text `json:"trade_no"`
+	// 仓库 ID，仓库主键
+	WarehouseID types.Int64 `json:"warehouse_id"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type StockoutSalesSearchPositionDetailData struct {
-	OrderList  []StockoutSalesSearchPositionDetailDataOrderListItem `json:"order_list"`
-	TotalCount types.Int64                                          `json:"total_count"`
+	// 单据数据
+	OrderList []StockoutSalesSearchPositionDetailDataOrderListItem `json:"order_list"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockoutSalesSearchPositionDetailResponse = types.Response[StockoutSalesSearchPositionDetailData]
 
 // StockoutSalesSearchPositionDetail 销售出库实际出库明细查询 (wms.stockout.Sales.searchPositionDetail)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockout.Sales.searchPositionDetail
 func (s *Service) StockoutSalesSearchPositionDetail(ctx context.Context, request StockoutSalesSearchPositionDetailRequest, pager types.Pager) (*StockoutSalesSearchPositionDetailResponse, error) {
 	return api.Call[StockoutSalesSearchPositionDetailData](ctx, s.client, "wms.stockout.Sales.searchPositionDetail", &pager, request)
 }

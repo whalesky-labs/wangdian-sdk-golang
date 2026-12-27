@@ -10,29 +10,40 @@ import (
 )
 
 type GoodsBrandUploadRequestParamsItem struct {
-	BrandName  string `json:"brand_name"`
-	BrandNo    string `json:"brand_no,omitzero"`
+	// 品牌名称
+	BrandName string `json:"brand_name"`
+	// 品牌编码，brand_no不为空时默认走更新逻辑如果库里不存在对应的brand_no则为新建
+	BrandNo string `json:"brand_no,omitzero"`
+	// 是否停用，0：否1：是默认0
 	IsDisabled *int64 `json:"is_disabled,omitzero"`
-	Remark     string `json:"remark,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
 }
 
 type GoodsBrandUploadRequest struct {
+	// 业务请求参数
 	Params []GoodsBrandUploadRequestParamsItem
 }
 
 type GoodsBrandUploadDataErrorInfoItem struct {
+	// 品牌名称
 	BrandName types.Text `json:"brand_name"`
-	ErrMsg    types.Text `json:"err_msg"`
-	Name      types.Text `json:"name"`
+	// 错误描述
+	ErrMsg types.Text `json:"err_msg"`
+	// 名称
+	Name types.Text `json:"name"`
 }
 
 type GoodsBrandUploadData struct {
+	// 错误信息
 	ErrorInfo []GoodsBrandUploadDataErrorInfoItem `json:"error_info"`
 }
 
 type GoodsBrandUploadResponse = types.Response[GoodsBrandUploadData]
 
 // GoodsBrandUpload 货品品牌新建/更新 (goods.GoodsBrand.upload)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=goods.GoodsBrand.upload
 func (s *Service) GoodsBrandUpload(ctx context.Context, request GoodsBrandUploadRequest) (*GoodsBrandUploadResponse, error) {
 	return api.Call[GoodsBrandUploadData](ctx, s.client, "goods.GoodsBrand.upload", nil, request.Params)
 }

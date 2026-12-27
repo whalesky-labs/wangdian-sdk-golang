@@ -10,41 +10,64 @@ import (
 )
 
 type StockinTransferCreateOrderRequestOrderInfo struct {
-	IsCheck       *int64 `json:"is_check,omitzero"`
-	IsCreateBatch *bool  `json:"is_create_batch,omitzero"`
+	// 创建后的单据状态，0：待审核1：已审核2：编辑中默认0
+	IsCheck *int64 `json:"is_check,omitzero"`
+	// 是否创建批次，true：创建false：不创建默认不创建
+	IsCreateBatch *bool `json:"is_create_batch,omitzero"`
+	// 物流编号（系统物流编号）
 	LogisticsCode string `json:"logistics_code,omitzero"`
-	Remark        string `json:"remark,omitzero"`
-	SrcOrderNo    string `json:"src_order_no"`
-	WarehouseNo   string `json:"warehouse_no"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 源调拨单号
+	SrcOrderNo string `json:"src_order_no"`
+	// 调入仓库编码
+	WarehouseNo string `json:"warehouse_no"`
 }
 
 type StockinTransferCreateOrderRequestDetailListItem struct {
-	BatchNo    string        `json:"batch_no,omitzero"`
-	Defect     *bool         `json:"defect,omitzero"`
-	ExpireDate string        `json:"expire_date,omitzero"`
-	IsEnableSN *int64        `json:"is_enable_sn,omitzero"`
-	Num        types.Decimal `json:"num"`
-	PositionNo string        `json:"position_no,omitzero"`
-	Remark     string        `json:"remark,omitzero"`
-	SNList     string        `json:"sn_list,omitzero"`
-	SpecNo     string        `json:"spec_no"`
-	UnitName   string        `json:"unit_name,omitzero"`
+	// 批次号，不传默认取调拨单中设置的批次号，如果有多个相同货品随机取一条明细填充信息
+	BatchNo string `json:"batch_no,omitzero"`
+	// 残次品，true：残次品false：正品
+	Defect *bool `json:"defect,omitzero"`
+	// 有效期，不传默认取调拨单中设置的有效期，如果有多个相同货品随机取一条明细填充信息
+	ExpireDate string `json:"expire_date,omitzero"`
+	// 是否开启序列号，0：不开启1：开启默认不开启
+	IsEnableSN *int64 `json:"is_enable_sn,omitzero"`
+	// 调拨数量
+	Num types.Decimal `json:"num"`
+	// 调入货位，不传默认取调拨单中设置的入库货位，如果有多个相同货品随机取一条明细填充信息
+	PositionNo string `json:"position_no,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 序列号列表
+	SNList string `json:"sn_list,omitzero"`
+	// 单品信息
+	SpecNo string `json:"spec_no"`
+	// 基本单位，不传默认为调拨单明细对应货品的基本单位
+	UnitName string `json:"unit_name,omitzero"`
 }
 
 type StockinTransferCreateOrderRequest struct {
-	OrderInfo  StockinTransferCreateOrderRequestOrderInfo
+	// 调拨入库单单据信息
+	OrderInfo StockinTransferCreateOrderRequestOrderInfo
+	// 调拨入库单明细信息
 	DetailList []StockinTransferCreateOrderRequestDetailListItem
-	IsCheck    bool
+	// 是否审核（低优先级）V1.4.9.1版本以上非必传
+	IsCheck bool
 }
 
 type StockinTransferCreateOrderData struct {
-	Message types.Text  `json:"message"`
-	Status  types.Int64 `json:"status"`
+	// 返回信息，如果创建/修改成功message内容为单号,否则为错误信息
+	Message types.Text `json:"message"`
+	// 状态码，0：操作全部成功20：审核失败
+	Status types.Int64 `json:"status"`
 }
 
 type StockinTransferCreateOrderResponse = types.Response[StockinTransferCreateOrderData]
 
 // StockinTransferCreateOrder 调拨入库单新建 (wms.stockin.Transfer.createOrder)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockin.Transfer.createOrder
 func (s *Service) StockinTransferCreateOrder(ctx context.Context, request StockinTransferCreateOrderRequest) (*StockinTransferCreateOrderResponse, error) {
 	return api.Call[StockinTransferCreateOrderData](ctx, s.client, "wms.stockin.Transfer.createOrder", nil, request.OrderInfo, request.DetailList, request.IsCheck)
 }

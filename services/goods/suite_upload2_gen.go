@@ -10,61 +10,107 @@ import (
 )
 
 type SuiteUpload2RequestSuite struct {
-	AuxUnitName    string        `json:"aux_unit_name,omitzero"`
-	Barcode        string        `json:"barcode,omitzero"`
-	BrandName      string        `json:"brand_name,omitzero"`
-	ClassName      string        `json:"class_name,omitzero"`
-	GoodsLabelName string        `json:"goods_label_name"`
-	LargeType      *int64        `json:"large_type,omitzero"`
-	MarketPrice    types.Decimal `json:"market_price,omitzero"`
-	MemberPrice    types.Decimal `json:"member_price,omitzero"`
-	PrintSuiteMode *int64        `json:"print_suite_mode,omitzero"`
-	Prop1          string        `json:"prop1,omitzero"`
-	Prop10         string        `json:"prop10,omitzero"`
-	Prop11         string        `json:"prop11,omitzero"`
-	Prop12         string        `json:"prop12,omitzero"`
-	Prop13         string        `json:"prop13,omitzero"`
-	Prop14         string        `json:"prop14,omitzero"`
-	Prop15         string        `json:"prop15,omitzero"`
-	Prop16         string        `json:"prop16,omitzero"`
-	Prop17         string        `json:"prop17,omitzero"`
-	Prop18         string        `json:"prop18,omitzero"`
-	Prop19         string        `json:"prop19,omitzero"`
-	Prop2          string        `json:"prop2,omitzero"`
-	Prop20         string        `json:"prop20,omitzero"`
-	Prop3          string        `json:"prop3,omitzero"`
-	Prop4          string        `json:"prop4,omitzero"`
-	Prop5          string        `json:"prop5,omitzero"`
-	Prop6          string        `json:"prop6,omitzero"`
-	Prop7          string        `json:"prop7,omitzero"`
-	Prop8          string        `json:"prop8,omitzero"`
-	Prop9          string        `json:"prop9,omitzero"`
-	Remark         string        `json:"remark,omitzero"`
-	RetailPrice    types.Decimal `json:"retail_price,omitzero"`
-	ShortName      string        `json:"short_name,omitzero"`
-	SuiteName      string        `json:"suite_name"`
-	SuiteNo        string        `json:"suite_no"`
-	UnitName       string        `json:"unit_name,omitzero"`
-	Weight         types.Decimal `json:"weight,omitzero"`
+	// 辅助单位名称
+	AuxUnitName string `json:"aux_unit_name,omitzero"`
+	// 条码
+	Barcode string `json:"barcode,omitzero"`
+	// 品牌名称
+	BrandName string `json:"brand_name,omitzero"`
+	// 分类名称
+	ClassName string `json:"class_name,omitzero"`
+	// 货品标签，打印方式为明细时不允许设置标签(1)当不设置标签时，需传入空字符串(2)当传入客户端不存在的货品标签时，原货品标签会重置为空值
+	GoodsLabelName string `json:"goods_label_name"`
+	// 拆分属性，0: 非大件 1:普通大件 2: 独立大件 默认0
+	LargeType *int64 `json:"large_type,omitzero"`
+	// 市场价
+	MarketPrice types.Decimal `json:"market_price,omitzero"`
+	// 会员价
+	MemberPrice types.Decimal `json:"member_price,omitzero"`
+	// 打印模式，0:组合装明细1:组合装及明细 2: 组合装 默认0
+	PrintSuiteMode *int64 `json:"print_suite_mode,omitzero"`
+	// 货品自定义属性1
+	Prop1 string `json:"prop1,omitzero"`
+	// 货品自定义属性10
+	Prop10 string `json:"prop10,omitzero"`
+	// 货品自定义属性11
+	Prop11 string `json:"prop11,omitzero"`
+	// 货品自定义属性12
+	Prop12 string `json:"prop12,omitzero"`
+	// 货品自定义属性13
+	Prop13 string `json:"prop13,omitzero"`
+	// 货品自定义属性14
+	Prop14 string `json:"prop14,omitzero"`
+	// 货品自定义属性15
+	Prop15 string `json:"prop15,omitzero"`
+	// 货品自定义属性16
+	Prop16 string `json:"prop16,omitzero"`
+	// 货品自定义属性17
+	Prop17 string `json:"prop17,omitzero"`
+	// 货品自定义属性18
+	Prop18 string `json:"prop18,omitzero"`
+	// 货品自定义属性19
+	Prop19 string `json:"prop19,omitzero"`
+	// 货品自定义属性2
+	Prop2 string `json:"prop2,omitzero"`
+	// 货品自定义属性20
+	Prop20 string `json:"prop20,omitzero"`
+	// 货品自定义属性3
+	Prop3 string `json:"prop3,omitzero"`
+	// 货品自定义属性4
+	Prop4 string `json:"prop4,omitzero"`
+	// 货品自定义属性5
+	Prop5 string `json:"prop5,omitzero"`
+	// 货品自定义属性6
+	Prop6 string `json:"prop6,omitzero"`
+	// 货品自定义属性7
+	Prop7 string `json:"prop7,omitzero"`
+	// 货品自定义属性8
+	Prop8 string `json:"prop8,omitzero"`
+	// 货品自定义属性9
+	Prop9 string `json:"prop9,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 零售价
+	RetailPrice types.Decimal `json:"retail_price,omitzero"`
+	// 简称
+	ShortName string `json:"short_name,omitzero"`
+	// 组合装名称
+	SuiteName string `json:"suite_name"`
+	// 组合装编号
+	SuiteNo string `json:"suite_no"`
+	// 基本单位名称
+	UnitName string `json:"unit_name,omitzero"`
+	// 重量
+	Weight types.Decimal `json:"weight,omitzero"`
+	// 批发价
 	WholesalePrice types.Decimal `json:"wholesale_price,omitzero"`
 }
 
 type SuiteUpload2RequestSuiteDetailListItem struct {
-	FixedPrice   types.Decimal `json:"fixed_price,omitzero"`
-	IsFixedPrice *bool         `json:"is_fixed_price,omitzero"`
-	Num          types.Decimal `json:"num"`
-	Ratio        types.Decimal `json:"ratio,omitzero"`
-	SpecNo       string        `json:"spec_no"`
+	// 固定价格，仅is_fixed_price=true 有效. -1: 使用货品档案内单品零售价
+	FixedPrice types.Decimal `json:"fixed_price,omitzero"`
+	// 是否固定价格，默认false
+	IsFixedPrice *bool `json:"is_fixed_price,omitzero"`
+	// 数量
+	Num types.Decimal `json:"num"`
+	// 金额占比，-1: 按照明细金额自动计算比例
+	Ratio types.Decimal `json:"ratio,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
 }
 
 type SuiteUpload2Request struct {
-	Suite           SuiteUpload2RequestSuite
+	// 组合装信息
+	Suite SuiteUpload2RequestSuite
+	// 组合装明细
 	SuiteDetailList []SuiteUpload2RequestSuiteDetailListItem
 }
 
 type SuiteUpload2Response = types.Response[types.Int64]
 
 // SuiteUpload2 组合装创建/更新 (goods.Suite.upload2)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=goods.Suite.upload2
 func (s *Service) SuiteUpload2(ctx context.Context, request SuiteUpload2Request) (*SuiteUpload2Response, error) {
 	return api.Call[types.Int64](ctx, s.client, "goods.Suite.upload2", nil, request.Suite, request.SuiteDetailList)
 }

@@ -10,28 +10,38 @@ import (
 )
 
 type TradeEditModifyRemarkRequestDataItem struct {
-	CsRemark   string `json:"cs_remark"`
-	IsSuperAdd *bool  `json:"is_super_add,omitzero"`
-	TradeNo    string `json:"trade_no"`
+	// 客服备注
+	CsRemark string `json:"cs_remark"`
+	// 是否按追加方式添加，默认否
+	IsSuperAdd *bool `json:"is_super_add,omitzero"`
+	// 订单编号，系统订单编号
+	TradeNo string `json:"trade_no"`
 }
 
 type TradeEditModifyRemarkRequest struct {
+	// 请求参数
 	Data []TradeEditModifyRemarkRequestDataItem `json:"data,omitzero"`
 }
 
 type TradeEditModifyRemarkDataError struct {
+	// 失败原因
 	Message types.Text `json:"message"`
+	// 失败订单编号
 	TradeNo types.Text `json:"trade_no"`
 }
 
 type TradeEditModifyRemarkData struct {
-	Error   TradeEditModifyRemarkDataError `json:"error"`
-	Message types.Text                     `json:"message"`
+	// 失败信息
+	Error TradeEditModifyRemarkDataError `json:"error"`
+	// 成功信息
+	Message types.Text `json:"message"`
 }
 
 type TradeEditModifyRemarkResponse = types.Response[TradeEditModifyRemarkData]
 
 // TradeEditModifyRemark 订单客服备注修改 (sales.TradeEdit.modifyRemark)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=sales.TradeEdit.modifyRemark
 func (s *Service) TradeEditModifyRemark(ctx context.Context, request TradeEditModifyRemarkRequest) (*TradeEditModifyRemarkResponse, error) {
 	return api.Call[TradeEditModifyRemarkData](ctx, s.client, "sales.TradeEdit.modifyRemark", nil, request)
 }

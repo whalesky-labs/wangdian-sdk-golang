@@ -10,29 +10,43 @@ import (
 )
 
 type PurchaseApplyUploadRequestDetailListItem struct {
-	Num        int64  `json:"num"`
+	// 数量
+	Num int64 `json:"num"`
+	// 供应商编号如果每条明细中的供应商相同，那么该供应商就是申请单的供应商，否则该申请单没有供应商
 	ProviderNo string `json:"provider_no,omitzero"`
-	Remark     string `json:"remark,omitzero"`
-	SpecNo     string `json:"spec_no"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 商家编码，单品商家编码
+	SpecNo string `json:"spec_no"`
 }
 
 type PurchaseApplyUploadRequest struct {
-	DetailList      []PurchaseApplyUploadRequestDetailListItem `json:"detail_list,omitzero"`
-	ExpectedTime    string                                     `json:"expected_time,omitzero"`
-	IsSubmit        *bool                                      `json:"is_submit,omitzero"`
-	PurchaseApplyNo string                                     `json:"purchase_apply_no,omitzero"`
-	Remark          string                                     `json:"remark,omitzero"`
-	WarehouseNo     string                                     `json:"warehouse_no,omitzero"`
+	// 采购申请单明细
+	DetailList []PurchaseApplyUploadRequestDetailListItem `json:"detail_list,omitzero"`
+	// 期望到货时间
+	ExpectedTime string `json:"expected_time,omitzero"`
+	// 是否提交申请单 true:提交后状态是 待引用 false:受【 开启采购申请量确认流程 】配置影响，开启配置 状态是待确认，关闭配置，状态是编辑中默认true
+	IsSubmit *bool `json:"is_submit,omitzero"`
+	// 采购申请单号
+	PurchaseApplyNo string `json:"purchase_apply_no,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 申请仓库编号
+	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type PurchaseApplyUploadData struct {
-	Message types.Text  `json:"message"`
-	Status  types.Int64 `json:"status"`
+	// 返回信息，成功返回创建成功的采购申请单号,否则返回错误信息
+	Message types.Text `json:"message"`
+	// 状态码为0，表示调用成功
+	Status types.Int64 `json:"status"`
 }
 
 type PurchaseApplyUploadResponse = types.Response[PurchaseApplyUploadData]
 
 // PurchaseApplyUpload 采购申请单创建 (purchase.PurchaseApply.upload)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=purchase.PurchaseApply.upload
 func (s *Service) PurchaseApplyUpload(ctx context.Context, request PurchaseApplyUploadRequest) (*PurchaseApplyUploadResponse, error) {
 	return api.Call[PurchaseApplyUploadData](ctx, s.client, "purchase.PurchaseApply.upload", nil, request)
 }

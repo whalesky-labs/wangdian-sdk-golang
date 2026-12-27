@@ -10,35 +10,58 @@ import (
 )
 
 type StockinRefundCreateOrderRequestDetailListItem struct {
-	BatchNo        string        `json:"batch_no,omitzero"`
-	BatchRemark    string        `json:"batch_remark,omitzero"`
-	Defect         *bool         `json:"defect,omitzero"`
-	ExpireDate     string        `json:"expire_date,omitzero"`
-	Num            types.Decimal `json:"num"`
-	PositionNo     string        `json:"position_no,omitzero"`
-	ProductionDate string        `json:"production_date,omitzero"`
-	Remark         string        `json:"remark,omitzero"`
-	SNStrings      string        `json:"sn_strings,omitzero"`
-	SpecNo         string        `json:"spec_no"`
-	StockinPrice   types.Decimal `json:"stockin_price,omitzero"`
-	UnitName       string        `json:"unit_name,omitzero"`
+	// 批次号
+	BatchNo string `json:"batch_no,omitzero"`
+	// 批次备注
+	BatchRemark string `json:"batch_remark,omitzero"`
+	// 是否残次品，true：残次品false：正品默认false
+	Defect *bool `json:"defect,omitzero"`
+	// 有效期
+	ExpireDate string `json:"expire_date,omitzero"`
+	// 数量
+	Num types.Decimal `json:"num"`
+	// 货位编号
+	PositionNo string `json:"position_no,omitzero"`
+	// 生产日期
+	ProductionDate string `json:"production_date,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// sn码，多个之间使用英文逗号分隔
+	SNStrings string `json:"sn_strings,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
+	// 入库价，不传默认取退换单明细中的价格字段
+	StockinPrice types.Decimal `json:"stockin_price,omitzero"`
+	// 基本单位名称
+	UnitName string `json:"unit_name,omitzero"`
 }
 
 type StockinRefundCreateOrderRequest struct {
-	CreateMode    *int64                                          `json:"create_mode,omitzero"`
-	DetailList    []StockinRefundCreateOrderRequestDetailListItem `json:"detail_list,omitzero"`
-	IsCreateBatch *bool                                           `json:"is_create_batch,omitzero"`
-	LogisticsCode string                                          `json:"logistics_code,omitzero"`
-	LogisticsNo   string                                          `json:"logistics_no,omitzero"`
-	OutStockinNo  string                                          `json:"out_stockin_no,omitzero"`
-	RefundNo      string                                          `json:"refund_no"`
-	Remark        string                                          `json:"remark,omitzero"`
-	WarehouseNo   string                                          `json:"warehouse_no"`
+	// 创建模式，默认00：编辑中1：已提交2：已审核
+	CreateMode *int64 `json:"create_mode,omitzero"`
+	// 单据明细，明细信息
+	DetailList []StockinRefundCreateOrderRequestDetailListItem `json:"detail_list,omitzero"`
+	// 是否创建批次，true：创建false：不创建默认不创建
+	IsCreateBatch *bool `json:"is_create_batch,omitzero"`
+	// 系统物流公司编号
+	LogisticsCode string `json:"logistics_code,omitzero"`
+	// 物流单号
+	LogisticsNo string `json:"logistics_no,omitzero"`
+	// 外部单号
+	OutStockinNo string `json:"out_stockin_no,omitzero"`
+	// 退换单号
+	RefundNo string `json:"refund_no"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 仓库编号（不支持传入多个仓库编号）
+	WarehouseNo string `json:"warehouse_no"`
 }
 
 type StockinRefundCreateOrderResponse = types.Response[types.Text]
 
 // StockinRefundCreateOrder 退货入库单推送 (wms.stockin.Refund.createOrder)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockin.Refund.createOrder
 func (s *Service) StockinRefundCreateOrder(ctx context.Context, request StockinRefundCreateOrderRequest) (*StockinRefundCreateOrderResponse, error) {
 	return api.Call[types.Text](ctx, s.client, "wms.stockin.Refund.createOrder", nil, request)
 }

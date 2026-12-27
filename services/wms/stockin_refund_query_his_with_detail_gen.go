@@ -10,137 +10,253 @@ import (
 )
 
 type StockinRefundQueryHisWithDetailRequest struct {
-	EndTime     string `json:"end_time"`
-	IsSlave     *bool  `json:"is_slave,omitzero"`
-	NeedSN      *bool  `json:"need_sn,omitzero"`
-	RefundNo    string `json:"refund_no,omitzero"`
-	ShopNos     string `json:"shop_nos,omitzero"`
-	StartTime   string `json:"start_time"`
-	Status      string `json:"status,omitzero"`
-	StockinNo   string `json:"stockin_no,omitzero"`
-	TimeType    *int64 `json:"time_type,omitzero"`
+	// 结束时间, yyyy-MM-dd HH:mm:ss格式
+	EndTime string `json:"end_time"`
+	// 是否使用从库查询，使用：true 不使用：false（仅对开通从库配置客户生效）
+	IsSlave *bool `json:"is_slave,omitzero"`
+	// 是否返回sn信息，返回：true不返回：false
+	NeedSN *bool `json:"need_sn,omitzero"`
+	// 退换单号
+	RefundNo string `json:"refund_no,omitzero"`
+	// 店铺编号，多个编号间使用英文逗号分隔
+	ShopNos string `json:"shop_nos,omitzero"`
+	// 开始时间，起始时间, yyyy-MM-dd HH:mm:ss格式
+	StartTime string `json:"start_time"`
+	// 入库单状态，英文逗号拼接的状态值:10=已取消；20=编辑中；30=待审核/待处理；80=已完成
+	Status string `json:"status,omitzero"`
+	// 入库单号
+	StockinNo string `json:"stockin_no,omitzero"`
+	// 时间条件类型，查询的时间条件类型, 0:修改时间; 1:入库时间 不传默认为0
+	TimeType *int64 `json:"time_type,omitzero"`
+	// 仓库编号
 	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type StockinRefundQueryHisWithDetailDataOrderItemDetailsListItemRefundOrderDetailListItem struct {
-	Price                types.Decimal `json:"price,omitzero"`
-	RefundOrderID        types.Int64   `json:"refund_order_id"`
-	SpecNo               types.Text    `json:"spec_no"`
-	StockinOrderDetailID types.Int64   `json:"stockin_order_detail_id"`
+	// 价格（退换单明细价格字段）
+	Price types.Decimal `json:"price,omitzero"`
+	// 退换单明细 ID
+	RefundOrderID types.Int64 `json:"refund_order_id"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 入库单明细 ID
+	StockinOrderDetailID types.Int64 `json:"stockin_order_detail_id"`
 }
 
 type StockinRefundQueryHisWithDetailDataOrderItemDetailsListItem struct {
-	ActualRefundAmount    types.Decimal                                                                          `json:"actual_refund_amount,omitzero"`
-	AdjustNum             types.Decimal                                                                          `json:"adjust_num,omitzero"`
-	BaseUnitID            types.Int64                                                                            `json:"base_unit_id"`
-	BaseUnitName          types.Text                                                                             `json:"base_unit_name"`
-	BatchID               types.Int64                                                                            `json:"batch_id"`
-	BatchNo               types.Text                                                                             `json:"batch_no"`
-	BrandName             types.Text                                                                             `json:"brand_name"`
-	BrandNo               types.Text                                                                             `json:"brand_no"`
-	CheckedCostPrice      types.Decimal                                                                          `json:"checked_cost_price,omitzero"`
-	Created               types.Text                                                                             `json:"created"`
-	Defect                types.Bool                                                                             `json:"defect"`
-	ExpectNum             types.Decimal                                                                          `json:"expect_num,omitzero"`
-	ExpireDate            types.Text                                                                             `json:"expire_date"`
-	GoodsID               types.Int64                                                                            `json:"goods_id"`
-	GoodsName             types.Text                                                                             `json:"goods_name"`
-	GoodsNo               types.Text                                                                             `json:"goods_no"`
-	GoodsUnit             types.Text                                                                             `json:"goods_unit"`
-	LogisticsID           types.Int64                                                                            `json:"logistics_id"`
-	LogisticsName         types.Text                                                                             `json:"logistics_name"`
-	LogisticsNo           types.Text                                                                             `json:"logistics_no"`
-	Modified              types.Text                                                                             `json:"modified"`
-	Num                   types.Decimal                                                                          `json:"num,omitzero"`
-	Num2                  types.Decimal                                                                          `json:"num2,omitzero"`
-	OrgStockinDetailID    types.Int64                                                                            `json:"org_stockin_detail_id"`
-	PositionID            types.Int64                                                                            `json:"position_id"`
-	PositionNo            types.Text                                                                             `json:"position_no"`
-	ProductionDate        types.Text                                                                             `json:"production_date"`
-	Prop2                 types.Text                                                                             `json:"prop2"`
-	RecID                 types.Int64                                                                            `json:"rec_id"`
-	RefundAmount          types.Decimal                                                                          `json:"refund_amount,omitzero"`
-	RefundDetailID        types.Text                                                                             `json:"refund_detail_id"`
+	// 退款金额
+	ActualRefundAmount types.Decimal `json:"actual_refund_amount,omitzero"`
+	// 调整数量
+	AdjustNum types.Decimal `json:"adjust_num,omitzero"`
+	// 基本单位 ID
+	BaseUnitID types.Int64 `json:"base_unit_id"`
+	// 单位，基本单位
+	BaseUnitName types.Text `json:"base_unit_name"`
+	// 批次 ID
+	BatchID types.Int64 `json:"batch_id"`
+	// 批次号
+	BatchNo types.Text `json:"batch_no"`
+	// 品牌名称
+	BrandName types.Text `json:"brand_name"`
+	// 品牌编号
+	BrandNo types.Text `json:"brand_no"`
+	// 入库单明细成本价
+	CheckedCostPrice types.Decimal `json:"checked_cost_price,omitzero"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 是否残次品，默认为非残次品
+	Defect types.Bool `json:"defect"`
+	// 预期数量
+	ExpectNum types.Decimal `json:"expect_num,omitzero"`
+	// 有效期，样例: 2020-04-20 00:00:00
+	ExpireDate types.Text `json:"expire_date"`
+	// 货品 ID，货品唯一键
+	GoodsID types.Int64 `json:"goods_id"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编码
+	GoodsNo types.Text `json:"goods_no"`
+	// 辅助单位（入库单对应的辅助单位）
+	GoodsUnit types.Text `json:"goods_unit"`
+	// 物流 ID，物流公司唯一键
+	LogisticsID types.Int64 `json:"logistics_id"`
+	// 物流名称
+	LogisticsName types.Text `json:"logistics_name"`
+	// 物流单号
+	LogisticsNo types.Text `json:"logistics_no"`
+	// 最后修改时间
+	Modified types.Text `json:"modified"`
+	// 数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 辅助数量
+	Num2 types.Decimal `json:"num2,omitzero"`
+	// 库存明细 ID
+	OrgStockinDetailID types.Int64 `json:"org_stockin_detail_id"`
+	// 货位 ID
+	PositionID types.Int64 `json:"position_id"`
+	// 货位
+	PositionNo types.Text `json:"position_no"`
+	// 生产日期
+	ProductionDate types.Text `json:"production_date"`
+	// 单品自定义属性2（来源货品档案）
+	Prop2 types.Text `json:"prop2"`
+	// 入库单明细 ID(主键)，入库单明细ID（主键）
+	RecID types.Int64 `json:"rec_id"`
+	// 退款金额，退换管理明细货品价格*入库数量
+	RefundAmount types.Decimal `json:"refund_amount,omitzero"`
+	// 退换单明细 ID,id之间用逗号分隔
+	RefundDetailID types.Text `json:"refund_detail_id"`
+	// 退换单明细
 	RefundOrderDetailList []StockinRefundQueryHisWithDetailDataOrderItemDetailsListItemRefundOrderDetailListItem `json:"refund_order_detail_list"`
-	Remark                types.Text                                                                             `json:"remark"`
-	RightNum              types.Decimal                                                                          `json:"right_num,omitzero"`
-	SNList                types.Text                                                                             `json:"sn_list"`
-	SpecCode              types.Text                                                                             `json:"spec_code"`
-	SpecID                types.Int64                                                                            `json:"spec_id"`
-	SpecName              types.Text                                                                             `json:"spec_name"`
-	SpecNo                types.Text                                                                             `json:"spec_no"`
-	SrcOrderID            types.Int64                                                                            `json:"src_order_id"`
-	SrcOrderType          types.Int64                                                                            `json:"src_order_type"`
-	StockinID             types.Int64                                                                            `json:"stockin_id"`
-	StockinNum            types.Decimal                                                                          `json:"stockin_num,omitzero"`
-	TotalCost             types.Decimal                                                                          `json:"total_cost,omitzero"`
-	UnitID                types.Int64                                                                            `json:"unit_id"`
-	UnitRatio             types.Decimal                                                                          `json:"unit_ratio,omitzero"`
-	ValidityDays          types.Int64                                                                            `json:"validity_days"`
-	WarehouseID           types.Int64                                                                            `json:"warehouse_id"`
+	// 明细备注
+	Remark types.Text `json:"remark"`
+	// 调整后数量
+	RightNum types.Decimal `json:"right_num,omitzero"`
+	// sn序列号信息，当need_sn=true时返回英文逗号分隔的sn
+	SNList types.Text `json:"sn_list"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 商品 ID，单品唯一键
+	SpecID types.Int64 `json:"spec_id"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 退换单 ID，退换单主键
+	SrcOrderID types.Int64 `json:"src_order_id"`
+	// 业务单类型，固定12
+	SrcOrderType types.Int64 `json:"src_order_type"`
+	// 入库单 ID，入库单ID
+	StockinID types.Int64 `json:"stockin_id"`
+	// 入库数量
+	StockinNum types.Decimal `json:"stockin_num,omitzero"`
+	// 总成本=明细数量*成本（以系统配置决定是实际成本/计划成本）
+	TotalCost types.Decimal `json:"total_cost,omitzero"`
+	// 入库单位 ID
+	UnitID types.Int64 `json:"unit_id"`
+	// 单位换算关系
+	UnitRatio types.Decimal `json:"unit_ratio,omitzero"`
+	// 有效期天数
+	ValidityDays types.Int64 `json:"validity_days"`
+	// 仓库 ID，仓库唯一键
+	WarehouseID types.Int64 `json:"warehouse_id"`
 }
 
 type StockinRefundQueryHisWithDetailDataOrderItem struct {
-	ActualRefundAmount   types.Decimal                                                 `json:"actual_refund_amount,omitzero"`
-	AdjustNum            types.Decimal                                                 `json:"adjust_num,omitzero"`
-	CheckOperatorID      types.Int64                                                   `json:"check_operator_id"`
-	CheckOperatorName    types.Text                                                    `json:"check_operator_name"`
-	CheckTime            types.Text                                                    `json:"check_time"`
-	Created              types.Text                                                    `json:"created"`
-	CreatedTime          types.Text                                                    `json:"created_time"`
-	CustomerName         types.Text                                                    `json:"customer_name"`
-	CustomerNo           types.Text                                                    `json:"customer_no"`
-	DetailsList          []StockinRefundQueryHisWithDetailDataOrderItemDetailsListItem `json:"details_list"`
-	FenxiaoNick          types.Text                                                    `json:"fenxiao_nick"`
-	FlagID               types.Int64                                                   `json:"flag_id"`
-	FlagName             types.Text                                                    `json:"flag_name"`
-	GoodsCount           types.Decimal                                                 `json:"goods_count,omitzero"`
-	GoodsTypeCount       types.Int64                                                   `json:"goods_type_count"`
-	LogisticsID          types.Int64                                                   `json:"logistics_id"`
-	LogisticsName        types.Text                                                    `json:"logistics_name"`
-	LogisticsNo          types.Text                                                    `json:"logistics_no"`
-	LogisticsType        types.Int64                                                   `json:"logistics_type"`
-	Modified             types.Text                                                    `json:"modified"`
-	NickName             types.Text                                                    `json:"nick_name"`
-	NoteCount            types.Int64                                                   `json:"note_count"`
-	OperatorID           types.Int64                                                   `json:"operator_id"`
-	OperatorName         types.Text                                                    `json:"operator_name"`
-	OrderNo              types.Text                                                    `json:"order_no"`
-	ProcessStatus        types.Int64                                                   `json:"process_status"`
-	Reason               types.Text                                                    `json:"reason"`
-	ReasonID             types.Int64                                                   `json:"reason_id"`
-	RefundAmount         types.Decimal                                                 `json:"refund_amount,omitzero"`
-	RefundNo             types.Text                                                    `json:"refund_no"`
-	Remark               types.Text                                                    `json:"remark"`
-	SeqNo                types.Text                                                    `json:"seq_no"`
-	ShopID               types.Int64                                                   `json:"shop_id"`
-	ShopName             types.Text                                                    `json:"shop_name"`
-	ShopNo               types.Text                                                    `json:"shop_no"`
-	ShopPlatformID       types.Int64                                                   `json:"shop_platform_id"`
-	ShopRemark           types.Text                                                    `json:"shop_remark"`
-	SrcOrderID           types.Int64                                                   `json:"src_order_id"`
-	SrcOrderNo           types.Text                                                    `json:"src_order_no"`
-	SrcOrderType         types.Int64                                                   `json:"src_order_type"`
-	Status               types.Int64                                                   `json:"status"`
-	StockinID            types.Int64                                                   `json:"stockin_id"`
-	SubPlatformID        types.Int64                                                   `json:"sub_platform_id"`
-	TidList              types.Text                                                    `json:"tid_list"`
-	TotalGoodsStockinNum types.Decimal                                                 `json:"total_goods_stockin_num,omitzero"`
-	TotalPrice           types.Decimal                                                 `json:"total_price,omitzero"`
-	TradeNoList          types.Text                                                    `json:"trade_no_list"`
-	WarehouseID          types.Int64                                                   `json:"warehouse_id"`
-	WarehouseName        types.Text                                                    `json:"warehouse_name"`
-	WarehouseNo          types.Text                                                    `json:"warehouse_no"`
+	// 退换单实际退款金额
+	ActualRefundAmount types.Decimal `json:"actual_refund_amount,omitzero"`
+	// 调整数量
+	AdjustNum types.Decimal `json:"adjust_num,omitzero"`
+	// 审核人 ID
+	CheckOperatorID types.Int64 `json:"check_operator_id"`
+	// 审核人
+	CheckOperatorName types.Text `json:"check_operator_name"`
+	// 审核时间
+	CheckTime types.Text `json:"check_time"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 制单时间
+	CreatedTime types.Text `json:"created_time"`
+	// 退货人姓名（仅自有平台及线下平台返回，其他平台均不返回）
+	CustomerName types.Text `json:"customer_name"`
+	// 客户编码
+	CustomerNo types.Text `json:"customer_no"`
+	// 入库单明细
+	DetailsList []StockinRefundQueryHisWithDetailDataOrderItemDetailsListItem `json:"details_list"`
+	// 分销商昵称
+	FenxiaoNick types.Text `json:"fenxiao_nick"`
+	// 标记 ID
+	FlagID types.Int64 `json:"flag_id"`
+	// 标记名称
+	FlagName types.Text `json:"flag_name"`
+	// 货品数量
+	GoodsCount types.Decimal `json:"goods_count,omitzero"`
+	// 货品类型数量
+	GoodsTypeCount types.Int64 `json:"goods_type_count"`
+	// 物流 ID，物流公司唯一键
+	LogisticsID types.Int64 `json:"logistics_id"`
+	// 物流公司名称
+	LogisticsName types.Text `json:"logistics_name"`
+	// 物流单号
+	LogisticsNo types.Text `json:"logistics_no"`
+	// 物流方式
+	LogisticsType types.Int64 `json:"logistics_type"`
+	// 修改时间，退货入库单修改时间, 样例: 2020-04-23 14:55:08
+	Modified types.Text `json:"modified"`
+	// 客户网名（仅自有平台及线下平台返回，其他平台均不返回）
+	NickName types.Text `json:"nick_name"`
+	// 便签条数
+	NoteCount types.Int64 `json:"note_count"`
+	// 入库人 ID
+	OperatorID types.Int64 `json:"operator_id"`
+	// 入库人
+	OperatorName types.Text `json:"operator_name"`
+	// 入库单号
+	OrderNo types.Text `json:"order_no"`
+	// 退换单状态，10:已取消;20:待审核;30:已审核;80:已结算;85:待过账;86:已过账;87:成本确认;90:已完成
+	ProcessStatus types.Int64 `json:"process_status"`
+	// 退换说明
+	Reason types.Text `json:"reason"`
+	// 退换说明 ID
+	ReasonID types.Int64 `json:"reason_id"`
+	// 入库总金额，入库单明细退款金额之和
+	RefundAmount types.Decimal `json:"refund_amount,omitzero"`
+	// 退换单号
+	RefundNo types.Text `json:"refund_no"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 查询的记录数
+	SeqNo types.Text `json:"seq_no"`
+	// 店铺 ID，店铺唯一键
+	ShopID types.Int64 `json:"shop_id"`
+	// 店铺名称
+	ShopName types.Text `json:"shop_name"`
+	// 店铺编号
+	ShopNo types.Text `json:"shop_no"`
+	// 店铺平台 ID
+	ShopPlatformID types.Int64 `json:"shop_platform_id"`
+	// 店铺备注
+	ShopRemark types.Text `json:"shop_remark"`
+	// 退换单 ID，退换单主键
+	SrcOrderID types.Int64 `json:"src_order_id"`
+	// 退换单编号
+	SrcOrderNo types.Text `json:"src_order_no"`
+	// 业务单类型，固定12
+	SrcOrderType types.Int64 `json:"src_order_type"`
+	// 入库单状态10:已取消；20:编辑中；30:待处理/待审核；80:已完成
+	Status types.Int64 `json:"status"`
+	// 入库单 ID
+	StockinID types.Int64 `json:"stockin_id"`
+	// 子平台 ID
+	SubPlatformID types.Int64 `json:"sub_platform_id"`
+	// 原始单号，若为多个以“，”分割，超长会被截取
+	TidList types.Text `json:"tid_list"`
+	// 货品入库总数量
+	TotalGoodsStockinNum types.Decimal `json:"total_goods_stockin_num,omitzero"`
+	// 入库单总成本子单明细total_cost的总和
+	TotalPrice types.Decimal `json:"total_price,omitzero"`
+	// 系统订单编号，若为多个以“，”分割，超长会被截取
+	TradeNoList types.Text `json:"trade_no_list"`
+	// 仓库 ID，仓库唯一键
+	WarehouseID types.Int64 `json:"warehouse_id"`
+	// 仓库名称
+	WarehouseName types.Text `json:"warehouse_name"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type StockinRefundQueryHisWithDetailData struct {
-	Order      []StockinRefundQueryHisWithDetailDataOrderItem `json:"order"`
-	TotalCount types.Int64                                    `json:"total_count"`
+	// 单据数据，入库单相关数据
+	Order []StockinRefundQueryHisWithDetailDataOrderItem `json:"order"`
+	// 总数，查询条件总数单据
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockinRefundQueryHisWithDetailResponse = types.Response[StockinRefundQueryHisWithDetailData]
 
 // StockinRefundQueryHisWithDetail 历史退货入库单查询 (wms.stockin.Refund.queryHisWithDetail)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockin.Refund.queryHisWithDetail
 func (s *Service) StockinRefundQueryHisWithDetail(ctx context.Context, request StockinRefundQueryHisWithDetailRequest, pager types.Pager) (*StockinRefundQueryHisWithDetailResponse, error) {
 	return api.Call[StockinRefundQueryHisWithDetailData](ctx, s.client, "wms.stockin.Refund.queryHisWithDetail", &pager, request)
 }

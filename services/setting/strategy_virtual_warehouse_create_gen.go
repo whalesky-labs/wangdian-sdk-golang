@@ -10,38 +10,58 @@ import (
 )
 
 type StrategyVirtualWarehouseCreateRequestOrderMap struct {
+	// 库存不足则不审核，仅在order_type=3时生效，默认01：自动审核时严格检查库存，不足客户端内审核失败"存在库存不足货品，自动审核失败" 0：自动审核时不检查库存是否充足，有多少锁多少，直接审核通过
 	InsufficientStockNotPreCheck *int64 `json:"insufficient_stock_not_pre_check,omitzero"`
-	IsCheck                      *int64 `json:"is_check,omitzero"`
-	IsPreCheck                   *int64 `json:"is_pre_check,omitzero"`
-	OrderType                    *int64 `json:"order_type,omitzero"`
-	PreTime                      string `json:"pre_time,omitzero"`
-	Remark                       string `json:"remark,omitzero"`
-	ToVirtualWarehouseNo         string `json:"to_virtual_warehouse_no,omitzero"`
-	VirtualWarehouseNo           string `json:"virtual_warehouse_no"`
+	// 是否审核单据，1：审核， 0：不审核默认0不审核
+	IsCheck *int64 `json:"is_check,omitzero"`
+	// 是否预审核，仅在order_type=3时生效1：预设审核， 0：不审核
+	IsPreCheck *int64 `json:"is_pre_check,omitzero"`
+	// 单据类型，1:锁定分配,2:释放出库,3:虚拟仓间调拨,4:采购入库默认值为1
+	OrderType *int64 `json:"order_type,omitzero"`
+	// 审核时间，仅在order_type=3时生效, 格式: yyyy-MM-dd HH:mm, 时间要大于当前服务器时间2分钟以上
+	PreTime string `json:"pre_time,omitzero"`
+	// 备注，默认为空
+	Remark string `json:"remark,omitzero"`
+	// 目标虚拟仓编号，order_type=3时必传
+	ToVirtualWarehouseNo string `json:"to_virtual_warehouse_no,omitzero"`
+	// 虚拟仓编号
+	VirtualWarehouseNo string `json:"virtual_warehouse_no"`
 }
 
 type StrategyVirtualWarehouseCreateRequestDetailListItem struct {
-	FactoryNum  types.Decimal `json:"factory_num,omitzero"`
-	Num         types.Decimal `json:"num,omitzero"`
-	Price       types.Decimal `json:"price,omitzero"`
+	// 自定义数量，默认为0
+	FactoryNum types.Decimal `json:"factory_num,omitzero"`
+	// 入库数量，默认为1
+	Num types.Decimal `json:"num,omitzero"`
+	// 成本，默认为0
+	Price types.Decimal `json:"price,omitzero"`
+	// 采购在途数量，默认为0
 	PurchaseNum types.Decimal `json:"purchase_num,omitzero"`
-	SpecNo      string        `json:"spec_no"`
-	WarehouseNo string        `json:"warehouse_no"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
+	// 实体仓编号
+	WarehouseNo string `json:"warehouse_no"`
 }
 
 type StrategyVirtualWarehouseCreateRequest struct {
-	OrderMap   StrategyVirtualWarehouseCreateRequestOrderMap
+	// 单据信息
+	OrderMap StrategyVirtualWarehouseCreateRequestOrderMap
+	// 明细信息
 	DetailList []StrategyVirtualWarehouseCreateRequestDetailListItem
 }
 
 type StrategyVirtualWarehouseCreateData struct {
-	Message types.Text  `json:"message"`
-	Status  types.Int64 `json:"status"`
+	// 返回信息，如果创建成功message内容为单号，否则为错误信息
+	Message types.Text `json:"message"`
+	// 状态码，0：操作全部成功20：审核失败
+	Status types.Int64 `json:"status"`
 }
 
 type StrategyVirtualWarehouseCreateResponse = types.Response[StrategyVirtualWarehouseCreateData]
 
 // StrategyVirtualWarehouseCreate 虚拟仓单据创建 (setting.strategy.VirtualWarehouse.create)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.strategy.VirtualWarehouse.create
 func (s *Service) StrategyVirtualWarehouseCreate(ctx context.Context, request StrategyVirtualWarehouseCreateRequest) (*StrategyVirtualWarehouseCreateResponse, error) {
 	return api.Call[StrategyVirtualWarehouseCreateData](ctx, s.client, "setting.strategy.VirtualWarehouse.create", nil, request.OrderMap, request.DetailList)
 }

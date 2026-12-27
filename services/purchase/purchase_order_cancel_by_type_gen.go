@@ -10,20 +10,28 @@ import (
 )
 
 type PurchaseOrderCancelByTypeRequest struct {
-	AllowCancelCheckedOrder *int64   `json:"allow_cancel_checked_order,omitzero"`
-	OperateType             int64    `json:"operate_type"`
-	PurchaseNoList          []string `json:"purchase_no_list,omitzero"`
+	// 采购单是否允许已审核的单子取消，0：待审核、已审核单据无法取消1：待审核、已审核单据先进行反审核、反编辑再取消默认0
+	AllowCancelCheckedOrder *int64 `json:"allow_cancel_checked_order,omitzero"`
+	// 采购单操作类型，0：采购单取消1：采购单停止等待2：wms停止等待
+	OperateType int64 `json:"operate_type"`
+	// 采购单批量列表节点，采购单号
+	PurchaseNoList []string `json:"purchase_no_list,omitzero"`
 }
 
 type PurchaseOrderCancelByTypeData struct {
-	Code       types.Int64 `json:"code"`
+	// 错误码，0标识成功其他表示失败
+	Code types.Int64 `json:"code"`
+	// 错误数量
 	ErrorCount types.Int64 `json:"error_count"`
-	Message    types.Text  `json:"message"`
+	// 错误描述
+	Message types.Text `json:"message"`
 }
 
 type PurchaseOrderCancelByTypeResponse = types.Response[PurchaseOrderCancelByTypeData]
 
 // PurchaseOrderCancelByType 采购单取消（新） (purchase.PurchaseOrder.cancelByType)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=purchase.PurchaseOrder.cancelByType
 func (s *Service) PurchaseOrderCancelByType(ctx context.Context, request PurchaseOrderCancelByTypeRequest) (*PurchaseOrderCancelByTypeResponse, error) {
 	return api.Call[PurchaseOrderCancelByTypeData](ctx, s.client, "purchase.PurchaseOrder.cancelByType", nil, request)
 }

@@ -10,17 +10,22 @@ import (
 )
 
 type PurchaseReturnCancelOrderRequest struct {
+	// 采购退货单号
 	ReturnNo string
 }
 
 type PurchaseReturnCancelOrderData struct {
-	Message types.Text  `json:"message"`
-	Status  types.Int64 `json:"status"`
+	// 返回信息，如果取消成功message内容为OK,否则为错误信息
+	Message types.Text `json:"message"`
+	// 状态码,0表示调用成功
+	Status types.Int64 `json:"status"`
 }
 
 type PurchaseReturnCancelOrderResponse = types.Response[PurchaseReturnCancelOrderData]
 
 // PurchaseReturnCancelOrder 采购退货单取消 (purchase.PurchaseReturn.cancelOrder)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=purchase.PurchaseReturn.cancelOrder
 func (s *Service) PurchaseReturnCancelOrder(ctx context.Context, request PurchaseReturnCancelOrderRequest) (*PurchaseReturnCancelOrderResponse, error) {
 	return api.Call[PurchaseReturnCancelOrderData](ctx, s.client, "purchase.PurchaseReturn.cancelOrder", nil, request.ReturnNo)
 }

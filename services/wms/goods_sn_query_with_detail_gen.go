@@ -10,53 +10,91 @@ import (
 )
 
 type GoodsSNQueryWithDetailRequest struct {
-	EndTime      string `json:"end_time,omitzero"`
-	OrderNo      string `json:"order_no,omitzero"`
-	OrderType    *int64 `json:"order_type,omitzero"`
-	SecondSN     string `json:"second_sn,omitzero"`
-	SN           string `json:"sn,omitzero"`
-	SpecNo       string `json:"spec_no,omitzero"`
+	// 结束时间，sn创建结束时间
+	EndTime string `json:"end_time,omitzero"`
+	// 出入库单号，传入该字段可以不传起止时间
+	OrderNo string `json:"order_no,omitzero"`
+	// 单据类型，0：出库单1：入库单默认0
+	OrderType *int64 `json:"order_type,omitzero"`
+	// 辅助序列号
+	SecondSN string `json:"second_sn,omitzero"`
+	// 序列号，传入该字段可以不传起止时间 （1.6.2.0版本及以上支持批量查询，多个sn之间用英文逗号隔开）
+	SN string `json:"sn,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no,omitzero"`
+	// 源单据类型1：销售出库2：调拨出库/调拨入库5：生产出库/生产原料入库6：生产入库10：采购入库12：退货入库14：采购退货出库20：其他入库21：其他出库23 :调整入库24:调整出库
 	SrcOrderType *int64 `json:"src_order_type,omitzero"`
-	StartTime    string `json:"start_time,omitzero"`
-	Status       *int64 `json:"status,omitzero"`
-	TimeType     *int64 `json:"time_type,omitzero"`
-	WarehouseNo  string `json:"warehouse_no,omitzero"`
+	// 开始时间，sn创建开始时间
+	StartTime string `json:"start_time,omitzero"`
+	// 状态，10：初始录入15：二次录入20：已入库30：已占用40：已出库
+	Status *int64 `json:"status,omitzero"`
+	// 时间类型，0：创建时间1：更新时间默认0
+	TimeType *int64 `json:"time_type,omitzero"`
+	// 仓库编号
+	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type GoodsSNQueryWithDetailDataSNListItem struct {
-	BatchNo       types.Text    `json:"batch_no"`
-	Created       types.Text    `json:"created"`
-	ExpireDate    types.Text    `json:"expire_date"`
-	Prop1         types.Text    `json:"prop1"`
-	Prop15        types.Text    `json:"prop15"`
-	Prop16        types.Text    `json:"prop16"`
-	Prop17        types.Text    `json:"prop17"`
-	Prop18        types.Text    `json:"prop18"`
-	Prop2         types.Text    `json:"prop2"`
-	Prop3         types.Text    `json:"prop3"`
-	Prop4         types.Text    `json:"prop4"`
-	RecID         types.Int64   `json:"rec_id"`
-	SecondSN      types.Text    `json:"second_sn"`
-	SN            types.Text    `json:"sn"`
-	SpecNo        types.Text    `json:"spec_no"`
-	SrcOrderNo    types.Text    `json:"src_order_no"`
-	SrcOrderType  types.Int64   `json:"src_order_type"`
-	Status        types.Int64   `json:"status"`
-	StockinNo     types.Text    `json:"stockin_no"`
-	StockoutNo    types.Text    `json:"stockout_no"`
-	WarehouseName types.Text    `json:"warehouse_name"`
-	WarehouseNo   types.Text    `json:"warehouse_no"`
-	Weight        types.Decimal `json:"weight,omitzero"`
+	// 批次号
+	BatchNo types.Text `json:"batch_no"`
+	// 创建时间格式: yyyy-MM-dd HH:mm:ss
+	Created types.Text `json:"created"`
+	// 有效期
+	ExpireDate types.Text `json:"expire_date"`
+	// 自定义属性1
+	Prop1 types.Text `json:"prop1"`
+	// 自定义属性15
+	Prop15 types.Text `json:"prop15"`
+	// 自定义属性16
+	Prop16 types.Text `json:"prop16"`
+	// 自定义属性17
+	Prop17 types.Text `json:"prop17"`
+	// 自定义属性18
+	Prop18 types.Text `json:"prop18"`
+	// 自定义属性2
+	Prop2 types.Text `json:"prop2"`
+	// 自定义属性3
+	Prop3 types.Text `json:"prop3"`
+	// 自定义属性4
+	Prop4 types.Text `json:"prop4"`
+	// 唯一键
+	RecID types.Int64 `json:"rec_id"`
+	// 辅助序列号
+	SecondSN types.Text `json:"second_sn"`
+	// sn编号
+	SN types.Text `json:"sn"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 源单号
+	SrcOrderNo types.Text `json:"src_order_no"`
+	// 源单据类型1：销售出库2：调拨出库/调拨入库5：生产出库/生产原料入库6：生产入库10：采购入库12：退货入库14：采购退货出库20：其他入库21：其他出库23 :调整入库24:调整出库
+	SrcOrderType types.Int64 `json:"src_order_type"`
+	// 状态，10：初始录入15：二次录入20：已入库30：已占用40：已出库
+	Status types.Int64 `json:"status"`
+	// 入库单号order_type=1时返回
+	StockinNo types.Text `json:"stockin_no"`
+	// 出库单号order_type=0时返回
+	StockoutNo types.Text `json:"stockout_no"`
+	// 仓库名称(sn所属仓库)
+	WarehouseName types.Text `json:"warehouse_name"`
+	// 仓库编号(sn所属仓库)
+	WarehouseNo types.Text `json:"warehouse_no"`
+	// 重量
+	Weight types.Decimal `json:"weight,omitzero"`
 }
 
 type GoodsSNQueryWithDetailData struct {
-	SNList     []GoodsSNQueryWithDetailDataSNListItem `json:"sn_list"`
-	TotalCount types.Int64                            `json:"total_count"`
+	// 序列号信息
+	SNList []GoodsSNQueryWithDetailDataSNListItem `json:"sn_list"`
+	// 总数，查询条件总数单据
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type GoodsSNQueryWithDetailResponse = types.Response[GoodsSNQueryWithDetailData]
 
 // GoodsSNQueryWithDetail SN码查询 (wms.GoodsSN.queryWithDetail)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.GoodsSN.queryWithDetail
 func (s *Service) GoodsSNQueryWithDetail(ctx context.Context, request GoodsSNQueryWithDetailRequest, pager types.Pager) (*GoodsSNQueryWithDetailResponse, error) {
 	return api.Call[GoodsSNQueryWithDetailData](ctx, s.client, "wms.GoodsSN.queryWithDetail", &pager, request)
 }

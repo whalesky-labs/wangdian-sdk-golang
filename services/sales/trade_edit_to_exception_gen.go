@@ -10,16 +10,20 @@ import (
 )
 
 type TradeEditToExceptionRequest struct {
+	// 订单编号
 	TradeNo string
 }
 
 type TradeEditToExceptionData struct {
+	// 错误信息为空表示操作成功
 	Message types.Text `json:"message"`
 }
 
 type TradeEditToExceptionResponse = types.Response[TradeEditToExceptionData]
 
 // TradeEditToException 订单转异常订单 (sales.TradeEdit.toException)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=sales.TradeEdit.toException
 func (s *Service) TradeEditToException(ctx context.Context, request TradeEditToExceptionRequest) (*TradeEditToExceptionResponse, error) {
 	return api.Call[TradeEditToExceptionData](ctx, s.client, "sales.TradeEdit.toException", nil, request.TradeNo)
 }

@@ -10,97 +10,176 @@ import (
 )
 
 type SuiteSearchRequest struct {
-	Barcode     string `json:"barcode,omitzero"`
-	BrandName   string `json:"brand_name,omitzero"`
-	ClassName   string `json:"class_name,omitzero"`
-	EndTime     string `json:"end_time,omitzero"`
-	GoodsNo     string `json:"goods_no,omitzero"`
-	HideDeleted *bool  `json:"hide_deleted,omitzero"`
-	SpecNo      string `json:"spec_no,omitzero"`
-	StartTime   string `json:"start_time,omitzero"`
-	SuiteName   string `json:"suite_name,omitzero"`
-	SuiteNo     string `json:"suite_no,omitzero"`
+	// 条码
+	Barcode string `json:"barcode,omitzero"`
+	// 品牌编号
+	BrandName string `json:"brand_name,omitzero"`
+	// 分类名称
+	ClassName string `json:"class_name,omitzero"`
+	// 结束时间，结束修改时间, 不填默认为当前时间
+	EndTime string `json:"end_time,omitzero"`
+	// 货品编号
+	GoodsNo string `json:"goods_no,omitzero"`
+	// 是否隐藏已删除的货品，默认不隐藏 false:不隐藏已删除 true:隐藏已删除
+	HideDeleted *bool `json:"hide_deleted,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no,omitzero"`
+	// 开始时间，起始修改时间
+	StartTime string `json:"start_time,omitzero"`
+	// 组合装名称
+	SuiteName string `json:"suite_name,omitzero"`
+	// 组合装商家编码（如果不传时间，组合装商家编码必传）
+	SuiteNo string `json:"suite_no,omitzero"`
 }
 
 type SuiteSearchDataSuiteListItemDetailListItem struct {
-	Barcode      types.Text    `json:"barcode"`
-	Created      types.Text    `json:"created"`
-	Deleted      types.Int64   `json:"deleted"`
-	FixedPrice   types.Decimal `json:"fixed_price,omitzero"`
-	GoodsID      types.Int64   `json:"goods_id"`
-	GoodsName    types.Text    `json:"goods_name"`
-	GoodsNo      types.Text    `json:"goods_no"`
-	IsFixedPrice types.Bool    `json:"is_fixed_price"`
-	Modified     types.Text    `json:"modified"`
-	Num          types.Decimal `json:"num,omitzero"`
-	Ratio        types.Decimal `json:"ratio,omitzero"`
-	RecID        types.Int64   `json:"rec_id"`
-	SpecCode     types.Text    `json:"spec_code"`
-	SpecID       types.Int64   `json:"spec_id"`
-	SpecName     types.Text    `json:"spec_name"`
-	SpecNo       types.Text    `json:"spec_no"`
-	SuiteID      types.Int64   `json:"suite_id"`
-	Unit         types.Int64   `json:"unit"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 组合装明细创建时间
+	Created types.Text `json:"created"`
+	// 删除 ID，删除后自增生成的id值
+	Deleted types.Int64 `json:"deleted"`
+	// 固定售价/单价
+	FixedPrice types.Decimal `json:"fixed_price,omitzero"`
+	// 货品 ID，货品主键
+	GoodsID types.Int64 `json:"goods_id"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 固定价格，是否固定价格true:是false:否
+	IsFixedPrice types.Bool `json:"is_fixed_price"`
+	// 组合装明细修改时间
+	Modified types.Text `json:"modified"`
+	// 数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 金额占比
+	Ratio types.Decimal `json:"ratio,omitzero"`
+	// 明细主键 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 单品 ID，单品主键
+	SpecID types.Int64 `json:"spec_id"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 组合装 ID，组合装主键
+	SuiteID types.Int64 `json:"suite_id"`
+	// 基本单位 ID
+	Unit types.Int64 `json:"unit"`
 }
 
 type SuiteSearchDataSuiteListItem struct {
-	AuxUnitName    types.Text                                   `json:"aux_unit_name"`
-	Barcode        types.Text                                   `json:"barcode"`
-	BarcodeCount   types.Int64                                  `json:"barcode_count"`
-	BrandID        types.Int64                                  `json:"brand_id"`
-	BrandName      types.Text                                   `json:"brand_name"`
-	ClassID        types.Int64                                  `json:"class_id"`
-	ClassName      types.Text                                   `json:"class_name"`
-	Deleted        types.Int64                                  `json:"deleted"`
-	DetailList     []SuiteSearchDataSuiteListItemDetailListItem `json:"detail_list"`
-	FlagName       types.Text                                   `json:"flag_name"`
-	GoodsLabel     types.Text                                   `json:"goods_label"`
-	ImgURL         types.Text                                   `json:"img_url"`
-	LargeType      types.Int64                                  `json:"large_type"`
-	MarketPrice    types.Decimal                                `json:"market_price,omitzero"`
-	MemberPrice    types.Decimal                                `json:"member_price,omitzero"`
-	PrintSuiteMode types.Int64                                  `json:"print_suite_mode"`
-	Prop1          types.Text                                   `json:"prop1"`
-	Prop10         types.Text                                   `json:"prop10"`
-	Prop11         types.Text                                   `json:"prop11"`
-	Prop12         types.Text                                   `json:"prop12"`
-	Prop13         types.Text                                   `json:"prop13"`
-	Prop14         types.Text                                   `json:"prop14"`
-	Prop15         types.Text                                   `json:"prop15"`
-	Prop16         types.Text                                   `json:"prop16"`
-	Prop17         types.Text                                   `json:"prop17"`
-	Prop18         types.Text                                   `json:"prop18"`
-	Prop19         types.Text                                   `json:"prop19"`
-	Prop2          types.Text                                   `json:"prop2"`
-	Prop20         types.Text                                   `json:"prop20"`
-	Prop3          types.Text                                   `json:"prop3"`
-	Prop4          types.Text                                   `json:"prop4"`
-	Prop5          types.Text                                   `json:"prop5"`
-	Prop6          types.Text                                   `json:"prop6"`
-	Prop7          types.Text                                   `json:"prop7"`
-	Prop8          types.Text                                   `json:"prop8"`
-	Prop9          types.Text                                   `json:"prop9"`
-	Remark         types.Text                                   `json:"remark"`
-	RetailPrice    types.Decimal                                `json:"retail_price,omitzero"`
-	ShortName      types.Text                                   `json:"short_name"`
-	SuiteCreated   types.Text                                   `json:"suite_created"`
-	SuiteID        types.Int64                                  `json:"suite_id"`
-	SuiteModified  types.Text                                   `json:"suite_modified"`
-	SuiteName      types.Text                                   `json:"suite_name"`
-	SuiteNo        types.Text                                   `json:"suite_no"`
-	UnitName       types.Text                                   `json:"unit_name"`
-	Weight         types.Decimal                                `json:"weight,omitzero"`
-	WholesalePrice types.Decimal                                `json:"wholesale_price,omitzero"`
+	// 辅助单位
+	AuxUnitName types.Text `json:"aux_unit_name"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 条码个数
+	BarcodeCount types.Int64 `json:"barcode_count"`
+	// 品牌 ID
+	BrandID types.Int64 `json:"brand_id"`
+	// 品牌名称
+	BrandName types.Text `json:"brand_name"`
+	// 分类 ID
+	ClassID types.Int64 `json:"class_id"`
+	// 分类名称（类别），分类名称
+	ClassName types.Text `json:"class_name"`
+	// 是否已删除，大于0表示已删除，删除后自增生成的id值
+	Deleted types.Int64 `json:"deleted"`
+	// 组合装明细
+	DetailList []SuiteSearchDataSuiteListItemDetailListItem `json:"detail_list"`
+	// 标记名称
+	FlagName types.Text `json:"flag_name"`
+	// 货品标签
+	GoodsLabel types.Text `json:"goods_label"`
+	// 组合装图片链接
+	ImgURL types.Text `json:"img_url"`
+	// 拆分属性-1:非单发件0:普通件1:普通大件2:独立大件3:按箱规拆分
+	LargeType types.Int64 `json:"large_type"`
+	// 市场价
+	MarketPrice types.Decimal `json:"market_price,omitzero"`
+	// 会员价
+	MemberPrice types.Decimal `json:"member_price,omitzero"`
+	// 打印内容0：组合装明细1：组合装及明细2：组合装
+	PrintSuiteMode types.Int64 `json:"print_suite_mode"`
+	// 自定义属性1
+	Prop1 types.Text `json:"prop1"`
+	// 自定义属性10
+	Prop10 types.Text `json:"prop10"`
+	// 自定义属性11
+	Prop11 types.Text `json:"prop11"`
+	// 自定义属性12
+	Prop12 types.Text `json:"prop12"`
+	// 自定义属性13
+	Prop13 types.Text `json:"prop13"`
+	// 自定义属性14
+	Prop14 types.Text `json:"prop14"`
+	// 自定义属性15
+	Prop15 types.Text `json:"prop15"`
+	// 自定义属性16
+	Prop16 types.Text `json:"prop16"`
+	// 自定义属性17
+	Prop17 types.Text `json:"prop17"`
+	// 自定义属性18
+	Prop18 types.Text `json:"prop18"`
+	// 自定义属性19
+	Prop19 types.Text `json:"prop19"`
+	// 自定义属性2
+	Prop2 types.Text `json:"prop2"`
+	// 自定义属性20
+	Prop20 types.Text `json:"prop20"`
+	// 自定义属性3
+	Prop3 types.Text `json:"prop3"`
+	// 自定义属性4
+	Prop4 types.Text `json:"prop4"`
+	// 自定义属性5
+	Prop5 types.Text `json:"prop5"`
+	// 自定义属性6
+	Prop6 types.Text `json:"prop6"`
+	// 自定义属性7
+	Prop7 types.Text `json:"prop7"`
+	// 自定义属性8
+	Prop8 types.Text `json:"prop8"`
+	// 自定义属性9
+	Prop9 types.Text `json:"prop9"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 零售价
+	RetailPrice types.Decimal `json:"retail_price,omitzero"`
+	// 组合装简称
+	ShortName types.Text `json:"short_name"`
+	// 组合装创建时间
+	SuiteCreated types.Text `json:"suite_created"`
+	// 组合装 ID，组合装主键
+	SuiteID types.Int64 `json:"suite_id"`
+	// 组合装修改时间
+	SuiteModified types.Text `json:"suite_modified"`
+	// 组合装名称
+	SuiteName types.Text `json:"suite_name"`
+	// 商家编码，组合装商家编码
+	SuiteNo types.Text `json:"suite_no"`
+	// 基本单位
+	UnitName types.Text `json:"unit_name"`
+	// 重量
+	Weight types.Decimal `json:"weight,omitzero"`
+	// 批发价
+	WholesalePrice types.Decimal `json:"wholesale_price,omitzero"`
 }
 
 type SuiteSearchData struct {
-	SuiteList  []SuiteSearchDataSuiteListItem `json:"suite_list"`
-	TotalCount types.Int64                    `json:"total_count"`
+	// 货品数据
+	SuiteList []SuiteSearchDataSuiteListItem `json:"suite_list"`
+	// 总数，查询条件总数单据
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type SuiteSearchResponse = types.Response[SuiteSearchData]
 
 // SuiteSearch 组合装查询 (goods.Suite.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=goods.Suite.search
 func (s *Service) SuiteSearch(ctx context.Context, request SuiteSearchRequest, pager types.Pager) (*SuiteSearchResponse, error) {
 	return api.Call[SuiteSearchData](ctx, s.client, "goods.Suite.search", &pager, request)
 }

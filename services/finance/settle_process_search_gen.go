@@ -10,67 +10,116 @@ import (
 )
 
 type SettleProcessSearchRequest struct {
-	EndTime    string `json:"end_time,omitzero"`
-	ProcessNo  string `json:"process_no,omitzero"`
+	// 结束时间（生产结算单的创建时间）
+	EndTime string `json:"end_time,omitzero"`
+	// 生产单号
+	ProcessNo string `json:"process_no,omitzero"`
+	// 生产商编码
 	ProducerNo string `json:"producer_no,omitzero"`
-	SettleNo   string `json:"settle_no,omitzero"`
-	StartTime  string `json:"start_time,omitzero"`
+	// 结算单号
+	SettleNo string `json:"settle_no,omitzero"`
+	// 开始时间（生产结算单的创建时间）
+	StartTime string `json:"start_time,omitzero"`
 }
 
 type SettleProcessSearchDataOrderItemDetailListItem struct {
-	Barcode       types.Text    `json:"barcode"`
-	BaseUnitID    types.Text    `json:"base_unit_id"`
-	BaseUnitName  types.Text    `json:"base_unit_name"`
-	BatchNo       types.Text    `json:"batch_no"`
-	Cost          types.Text    `json:"cost"`
-	CostPrice     types.Text    `json:"cost_price"`
-	CostTotal     types.Text    `json:"cost_total"`
-	Defect        types.Int64   `json:"defect"`
-	ExpireDate    types.Text    `json:"expire_date"`
-	ProcessID     types.Int64   `json:"process_id"`
-	ProcessNo     types.Text    `json:"process_no"`
-	Proportion    types.Text    `json:"proportion"`
-	RecID         types.Text    `json:"rec_id"`
-	Remark        types.Text    `json:"remark"`
-	SettleID      types.Int64   `json:"settle_id"`
-	SettleNum     types.Decimal `json:"settle_num,omitzero"`
-	ShareOtherFee types.Text    `json:"share_other_fee"`
-	SpecCode      types.Text    `json:"spec_code"`
-	SpecID        types.Text    `json:"spec_id"`
-	SpecName      types.Text    `json:"spec_name"`
-	SpecNo        types.Text    `json:"spec_no"`
-	StockinPrice  types.Text    `json:"stockin_price"`
-	WarehouseID   types.Text    `json:"warehouse_id"`
-	WarehouseName types.Text    `json:"warehouse_name"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 基本单位 ID
+	BaseUnitID types.Text `json:"base_unit_id"`
+	// 单位
+	BaseUnitName types.Text `json:"base_unit_name"`
+	// 批次号
+	BatchNo types.Text `json:"batch_no"`
+	// 结算单价
+	Cost types.Text `json:"cost"`
+	// 参考成本
+	CostPrice types.Text `json:"cost_price"`
+	// 结算总金额
+	CostTotal types.Text `json:"cost_total"`
+	// 残次品0：正品1：残次品
+	Defect types.Int64 `json:"defect"`
+	// 有效期
+	ExpireDate types.Text `json:"expire_date"`
+	// 生产单主键
+	ProcessID types.Int64 `json:"process_id"`
+	// 生产单号
+	ProcessNo types.Text `json:"process_no"`
+	// 分配比例
+	Proportion types.Text `json:"proportion"`
+	// 记录 ID
+	RecID types.Text `json:"rec_id"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 结算单主键
+	SettleID types.Int64 `json:"settle_id"`
+	// 结算数量
+	SettleNum types.Decimal `json:"settle_num,omitzero"`
+	// 分摊其他费用
+	ShareOtherFee types.Text `json:"share_other_fee"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 单品 ID
+	SpecID types.Text `json:"spec_id"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 入库结算单价
+	StockinPrice types.Text `json:"stockin_price"`
+	// 仓库 ID
+	WarehouseID types.Text `json:"warehouse_id"`
+	// 仓库名称
+	WarehouseName types.Text `json:"warehouse_name"`
 }
 
 type SettleProcessSearchDataOrderItem struct {
-	Created         types.Text                                       `json:"created"`
-	DetailList      []SettleProcessSearchDataOrderItemDetailListItem `json:"detail_list"`
-	GoodsCount      types.Text                                       `json:"goods_count"`
-	IsShareOtherFee types.Int64                                      `json:"is_share_other_fee"`
-	MaterialAmount  types.Text                                       `json:"material_amount"`
-	OtherFee        types.Decimal                                    `json:"other_fee,omitzero"`
-	ProcessFee      types.Text                                       `json:"process_fee"`
-	ProcessID       types.Int64                                      `json:"process_id"`
-	ProducerID      types.Int64                                      `json:"producer_id"`
-	ProducerName    types.Text                                       `json:"producer_name"`
-	ProducerNo      types.Text                                       `json:"producer_no"`
-	Remark          types.Text                                       `json:"remark"`
-	SettleID        types.Int64                                      `json:"settle_id"`
-	SettleNo        types.Text                                       `json:"settle_no"`
-	SettlerID       types.Text                                       `json:"settler_id"`
-	Status          types.Text                                       `json:"status"`
+	// 建单时间
+	Created types.Text `json:"created"`
+	// 结算单明细
+	DetailList []SettleProcessSearchDataOrderItemDetailListItem `json:"detail_list"`
+	// 货品总数
+	GoodsCount types.Text `json:"goods_count"`
+	// 分摊其它费用0：否1：是
+	IsShareOtherFee types.Int64 `json:"is_share_other_fee"`
+	// 原料成本
+	MaterialAmount types.Text `json:"material_amount"`
+	// 其他费用
+	OtherFee types.Decimal `json:"other_fee,omitzero"`
+	// 生产费用
+	ProcessFee types.Text `json:"process_fee"`
+	// 生产单 ID
+	ProcessID types.Int64 `json:"process_id"`
+	// 生产商 ID
+	ProducerID types.Int64 `json:"producer_id"`
+	// 生产商名称
+	ProducerName types.Text `json:"producer_name"`
+	// 生产商编号
+	ProducerNo types.Text `json:"producer_no"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 结算单主键
+	SettleID types.Int64 `json:"settle_id"`
+	// 结算单号
+	SettleNo types.Text `json:"settle_no"`
+	// 结算单主键
+	SettlerID types.Text `json:"settler_id"`
+	// 结算状态10：编辑中20：待审核30：已审核40：已取消
+	Status types.Text `json:"status"`
 }
 
 type SettleProcessSearchData struct {
-	Order      []SettleProcessSearchDataOrderItem `json:"order"`
-	TotalCount types.Int64                        `json:"total_count"`
+	// 数据，明细数据
+	Order []SettleProcessSearchDataOrderItem `json:"order"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type SettleProcessSearchResponse = types.Response[SettleProcessSearchData]
 
 // SettleProcessSearch 生产结算单查询 (finance.settle.process.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=finance.settle.process.search
 func (s *Service) SettleProcessSearch(ctx context.Context, request SettleProcessSearchRequest, pager types.Pager) (*SettleProcessSearchResponse, error) {
 	return api.Call[SettleProcessSearchData](ctx, s.client, "finance.settle.process.search", &pager, request)
 }

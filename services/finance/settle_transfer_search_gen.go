@@ -10,59 +10,100 @@ import (
 )
 
 type SettleTransferSearchRequest struct {
-	EndTime         string `json:"end_time"`
+	// 结束时间，默认创建时间
+	EndTime string `json:"end_time"`
+	// 源仓库编号
 	FromWarehouseNo string `json:"from_warehouse_no,omitzero"`
-	SettleNo        string `json:"settle_no,omitzero"`
-	StartTime       string `json:"start_time"`
-	Status          string `json:"status,omitzero"`
-	TimeType        *int64 `json:"time_type,omitzero"`
-	ToWarehouseNo   string `json:"to_warehouse_no,omitzero"`
-	TransferNo      string `json:"transfer_no,omitzero"`
+	// 结算单号 （按结算单号查询可不传时间参数）
+	SettleNo string `json:"settle_no,omitzero"`
+	// 开始时间，默认创建时间
+	StartTime string `json:"start_time"`
+	// 结算单状态，10:编辑中,20:待审核,30:已审核,40 已取消.不传默认显示全部.传入多个状态时使用英文逗号分隔
+	Status string `json:"status,omitzero"`
+	// 时间类型0：创建时间1：修改时间默认0
+	TimeType *int64 `json:"time_type,omitzero"`
+	// 目标仓库编号
+	ToWarehouseNo string `json:"to_warehouse_no,omitzero"`
+	// 调拨单号 （按调拨单号查询可不传时间参数）
+	TransferNo string `json:"transfer_no,omitzero"`
 }
 
 type SettleTransferSearchDataOrderItemDetailListItem struct {
-	Barcode      types.Text    `json:"barcode"`
-	CostPrice    types.Decimal `json:"cost_price,omitzero"`
-	Defect       types.Bool    `json:"defect"`
-	GoodsName    types.Text    `json:"goods_name"`
-	GoodsNo      types.Text    `json:"goods_no"`
-	InNum        types.Decimal `json:"in_num,omitzero"`
-	Num          types.Decimal `json:"num,omitzero"`
-	OutNum       types.Decimal `json:"out_num,omitzero"`
-	Remark       types.Text    `json:"remark"`
-	ShareOther   types.Decimal `json:"share_other,omitzero"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 入库结算单价
+	CostPrice types.Decimal `json:"cost_price,omitzero"`
+	// 是否残次品，true:残次品false:正品
+	Defect types.Bool `json:"defect"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 入库数量
+	InNum types.Decimal `json:"in_num,omitzero"`
+	// 调拨数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 出库数量
+	OutNum types.Decimal `json:"out_num,omitzero"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 分摊其它费用
+	ShareOther types.Decimal `json:"share_other,omitzero"`
+	// 分摊邮费
 	SharePostFee types.Decimal `json:"share_post_fee,omitzero"`
-	SpecCode     types.Text    `json:"spec_code"`
-	SpecName     types.Text    `json:"spec_name"`
-	SpecNo       types.Text    `json:"spec_no"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
 }
 
 type SettleTransferSearchDataOrderItem struct {
-	CheckerName     types.Text                                        `json:"checker_name"`
-	Created         types.Text                                        `json:"created"`
-	DetailList      []SettleTransferSearchDataOrderItemDetailListItem `json:"detail_list"`
-	FromWarehouseNo types.Text                                        `json:"from_warehouse_no"`
-	OtherFee        types.Decimal                                     `json:"other_fee,omitzero"`
-	PostCost        types.Decimal                                     `json:"post_cost,omitzero"`
-	Remark          types.Text                                        `json:"remark"`
-	SettleNo        types.Text                                        `json:"settle_no"`
-	SettlerName     types.Text                                        `json:"settler_name"`
-	Status          types.Int64                                       `json:"status"`
-	ToWarehouseNo   types.Text                                        `json:"to_warehouse_no"`
-	TotalAmount     types.Decimal                                     `json:"total_amount,omitzero"`
-	TotalCost       types.Decimal                                     `json:"total_cost,omitzero"`
-	TransferNo      types.Text                                        `json:"transfer_no"`
-	TransferOrderID types.Int64                                       `json:"transfer_order_id"`
+	// 审核员
+	CheckerName types.Text `json:"checker_name"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 调拨结算明细列表
+	DetailList []SettleTransferSearchDataOrderItemDetailListItem `json:"detail_list"`
+	// 源仓库编号
+	FromWarehouseNo types.Text `json:"from_warehouse_no"`
+	// 其它金额
+	OtherFee types.Decimal `json:"other_fee,omitzero"`
+	// 邮费
+	PostCost types.Decimal `json:"post_cost,omitzero"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 结算单号
+	SettleNo types.Text `json:"settle_no"`
+	// 结算员
+	SettlerName types.Text `json:"settler_name"`
+	// 状态10:编辑中,20:待审核,30:已审核,40 已取消
+	Status types.Int64 `json:"status"`
+	// 目标仓库编号
+	ToWarehouseNo types.Text `json:"to_warehouse_no"`
+	// 总成本
+	TotalAmount types.Decimal `json:"total_amount,omitzero"`
+	// 货品总成本
+	TotalCost types.Decimal `json:"total_cost,omitzero"`
+	// 调拨单号
+	TransferNo types.Text `json:"transfer_no"`
+	// 调拨单 ID
+	TransferOrderID types.Int64 `json:"transfer_order_id"`
 }
 
 type SettleTransferSearchData struct {
-	Order      []SettleTransferSearchDataOrderItem `json:"order"`
-	TotalCount types.Int64                         `json:"total_count"`
+	// 单据数据
+	Order []SettleTransferSearchDataOrderItem `json:"order"`
+	// 总条数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type SettleTransferSearchResponse = types.Response[SettleTransferSearchData]
 
 // SettleTransferSearch 调拨结算查询 (finance.settle.Transfer.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=finance.settle.Transfer.search
 func (s *Service) SettleTransferSearch(ctx context.Context, request SettleTransferSearchRequest, pager types.Pager) (*SettleTransferSearchResponse, error) {
 	return api.Call[SettleTransferSearchData](ctx, s.client, "finance.settle.Transfer.search", &pager, request)
 }

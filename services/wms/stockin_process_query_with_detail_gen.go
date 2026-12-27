@@ -10,77 +10,136 @@ import (
 )
 
 type StockinProcessQueryWithDetailRequest struct {
-	EndTime     string `json:"end_time"`
-	ProcessNo   string `json:"process_no,omitzero"`
-	StartTime   string `json:"start_time"`
-	Status      string `json:"status,omitzero"`
-	StockinNo   string `json:"stockin_no,omitzero"`
-	TimeType    *int64 `json:"time_type,omitzero"`
+	// 结束时间，上同开始时间
+	EndTime string `json:"end_time"`
+	// 生产单号
+	ProcessNo string `json:"process_no,omitzero"`
+	// 开始时间，起始时间，若无入库单编码或生产单编码，则为必填
+	StartTime string `json:"start_time"`
+	// 入库单状态10: 已取消20: 编辑中30: 待审核37: 待质检40: 质检待确认80: 已完成用逗号分隔开数字的分隔符
+	Status string `json:"status,omitzero"`
+	// 入库单号
+	StockinNo string `json:"stockin_no,omitzero"`
+	// 时间类型，时间判断的类型，1为建单时间，2为审核时间，3为最后修改时间默认为建单时间
+	TimeType *int64 `json:"time_type,omitzero"`
+	// 仓库编号
 	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type StockinProcessQueryWithDetailDataOrderItemDetailListItem struct {
-	AuxUnitName    types.Text    `json:"aux_unit_name"`
-	Barcode        types.Text    `json:"barcode"`
-	BaseUnitName   types.Text    `json:"base_unit_name"`
-	BatchNo        types.Text    `json:"batch_no"`
-	BrandName      types.Text    `json:"brand_name"`
-	Defect         types.Bool    `json:"defect"`
-	ExpectNum      types.Decimal `json:"expect_num,omitzero"`
-	ExpireDate     types.Text    `json:"expire_date"`
-	GoodsName      types.Text    `json:"goods_name"`
-	GoodsNo        types.Text    `json:"goods_no"`
-	GoodsWeight    types.Decimal `json:"goods_weight,omitzero"`
+	// 辅助单位
+	AuxUnitName types.Text `json:"aux_unit_name"`
+	// 主条码
+	Barcode types.Text `json:"barcode"`
+	// 单位
+	BaseUnitName types.Text `json:"base_unit_name"`
+	// 批次号
+	BatchNo types.Text `json:"batch_no"`
+	// 品牌名称
+	BrandName types.Text `json:"brand_name"`
+	// 是否残次品，true：残次品false：正品
+	Defect types.Bool `json:"defect"`
+	// 预期入库量
+	ExpectNum types.Decimal `json:"expect_num,omitzero"`
+	// 有效期
+	ExpireDate types.Text `json:"expire_date"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编码
+	GoodsNo types.Text `json:"goods_no"`
+	// 单品总重量
+	GoodsWeight types.Decimal `json:"goods_weight,omitzero"`
+	// 待质检数量
 	NeedInspectNum types.Decimal `json:"need_inspect_num,omitzero"`
-	Num            types.Decimal `json:"num,omitzero"`
-	Num2           types.Decimal `json:"num2,omitzero"`
-	PositionNo     types.Text    `json:"position_no"`
-	ProductionDate types.Text    `json:"production_date"`
-	RecID          types.Int64   `json:"rec_id"`
-	Remark         types.Text    `json:"remark"`
-	ShortName      types.Text    `json:"short_name"`
-	SpecCode       types.Text    `json:"spec_code"`
-	SpecID         types.Int64   `json:"spec_id"`
-	SpecName       types.Text    `json:"spec_name"`
-	SpecNo         types.Text    `json:"spec_no"`
-	UnitRatio      types.Decimal `json:"unit_ratio,omitzero"`
-	ValidityDays   types.Int64   `json:"validity_days"`
-	Weight         types.Decimal `json:"weight,omitzero"`
+	// 数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 辅助单位数量
+	Num2 types.Decimal `json:"num2,omitzero"`
+	// 货位编号
+	PositionNo types.Text `json:"position_no"`
+	// 生产日期
+	ProductionDate types.Text `json:"production_date"`
+	// 明细 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 货品简称
+	ShortName types.Text `json:"short_name"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 单品 ID
+	SpecID types.Int64 `json:"spec_id"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 系数，单位换算系数
+	UnitRatio types.Decimal `json:"unit_ratio,omitzero"`
+	// 保质期，天数
+	ValidityDays types.Int64 `json:"validity_days"`
+	// 预估重量
+	Weight types.Decimal `json:"weight,omitzero"`
 }
 
 type StockinProcessQueryWithDetailDataOrderItem struct {
-	CheckTime      types.Text                                                 `json:"check_time"`
-	Created        types.Text                                                 `json:"created"`
-	DetailList     []StockinProcessQueryWithDetailDataOrderItemDetailListItem `json:"detail_list"`
-	FlagID         types.Int64                                                `json:"flag_id"`
-	FlagName       types.Text                                                 `json:"flag_name"`
-	GoodsCount     types.Decimal                                              `json:"goods_count,omitzero"`
-	GoodsTypeCount types.Int64                                                `json:"goods_type_count"`
-	LogisticsName  types.Text                                                 `json:"logistics_name"`
-	LogisticsNo    types.Text                                                 `json:"logistics_no"`
-	Modified       types.Text                                                 `json:"modified"`
-	NoteCount      types.Int64                                                `json:"note_count"`
-	OperatorName   types.Text                                                 `json:"operator_name"`
-	ProcessNo      types.Text                                                 `json:"process_no"`
-	ProducerName   types.Text                                                 `json:"producer_name"`
-	Remark         types.Text                                                 `json:"remark"`
-	RightNum       types.Decimal                                              `json:"right_num,omitzero"`
-	SrcOrderType   types.Int64                                                `json:"src_order_type"`
-	Status         types.Int64                                                `json:"status"`
-	StockinID      types.Int64                                                `json:"stockin_id"`
-	StockinNo      types.Text                                                 `json:"stockin_no"`
-	WarehouseName  types.Text                                                 `json:"warehouse_name"`
-	WarehouseNo    types.Text                                                 `json:"warehouse_no"`
+	// 审核时间
+	CheckTime types.Text `json:"check_time"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 生产入库单明细，生产入库单的明细信息
+	DetailList []StockinProcessQueryWithDetailDataOrderItemDetailListItem `json:"detail_list"`
+	// 标记 ID
+	FlagID types.Int64 `json:"flag_id"`
+	// 标记名称，入库单标记
+	FlagName types.Text `json:"flag_name"`
+	// 货品数量
+	GoodsCount types.Decimal `json:"goods_count,omitzero"`
+	// 货品种类数
+	GoodsTypeCount types.Int64 `json:"goods_type_count"`
+	// 物流公司名称
+	LogisticsName types.Text `json:"logistics_name"`
+	// 物流单号
+	LogisticsNo types.Text `json:"logistics_no"`
+	// 最后修改时间
+	Modified types.Text `json:"modified"`
+	// 便签条数
+	NoteCount types.Int64 `json:"note_count"`
+	// 经办人
+	OperatorName types.Text `json:"operator_name"`
+	// 生产单号
+	ProcessNo types.Text `json:"process_no"`
+	// 生产商名
+	ProducerName types.Text `json:"producer_name"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 调整后数量，货品数量加纠错数量
+	RightNum types.Decimal `json:"right_num,omitzero"`
+	// 入库单源单据类型，5生产原料单6生产成品单
+	SrcOrderType types.Int64 `json:"src_order_type"`
+	// 入库单状态10: 已取消20: 编辑中30: 待审核37: 待质检40: 质检待确认80: 已完成
+	Status types.Int64 `json:"status"`
+	// 入库单 ID
+	StockinID types.Int64 `json:"stockin_id"`
+	// 入库单号
+	StockinNo types.Text `json:"stockin_no"`
+	// 仓库名称，入库的仓库名称
+	WarehouseName types.Text `json:"warehouse_name"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type StockinProcessQueryWithDetailData struct {
-	Order      []StockinProcessQueryWithDetailDataOrderItem `json:"order"`
-	TotalCount types.Int64                                  `json:"total_count"`
+	// 生产入库单数据
+	Order []StockinProcessQueryWithDetailDataOrderItem `json:"order"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockinProcessQueryWithDetailResponse = types.Response[StockinProcessQueryWithDetailData]
 
 // StockinProcessQueryWithDetail 生产入库查询 (wms.stockin.Process.queryWithDetail)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockin.Process.queryWithDetail
 func (s *Service) StockinProcessQueryWithDetail(ctx context.Context, request StockinProcessQueryWithDetailRequest, pager types.Pager) (*StockinProcessQueryWithDetailResponse, error) {
 	return api.Call[StockinProcessQueryWithDetailData](ctx, s.client, "wms.stockin.Process.queryWithDetail", &pager, request)
 }

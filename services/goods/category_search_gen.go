@@ -10,33 +10,51 @@ import (
 )
 
 type CategorySearchRequest struct {
-	EndTime   string `json:"end_time"`
-	ShopNo    string `json:"shop_no,omitzero"`
+	// 结束时间（最后修改时间）
+	EndTime string `json:"end_time"`
+	// 店铺编号
+	ShopNo string `json:"shop_no,omitzero"`
+	// 开始时间（最后修改时间）
 	StartTime string `json:"start_time"`
 }
 
 type CategorySearchDataCategoryListItem struct {
-	CategoryName     types.Text    `json:"category_name"`
-	Cid              types.Text    `json:"cid"`
+	// 类目名称
+	CategoryName types.Text `json:"category_name"`
+	// 类目 ID
+	Cid types.Text `json:"cid"`
+	// 佣金系数
 	CommissionFactor types.Decimal `json:"commission_factor,omitzero"`
-	IsLeaf           types.Int64   `json:"is_leaf"`
-	ParentID         types.Text    `json:"parent_id"`
-	Path             types.Text    `json:"path"`
-	PlatformID       types.Int64   `json:"platform_id"`
-	RecID            types.Int64   `json:"rec_id"`
-	ShopID           types.Int64   `json:"shop_id"`
-	ShopNo           types.Text    `json:"shop_no"`
-	Status           types.Int64   `json:"status"`
+	// 是否根节点
+	IsLeaf types.Int64 `json:"is_leaf"`
+	// 父级分类 ID
+	ParentID types.Text `json:"parent_id"`
+	// 记录了从根元素到当前元素的ID，以逗号分隔
+	Path types.Text `json:"path"`
+	// 平台 ID
+	PlatformID types.Int64 `json:"platform_id"`
+	// 唯一键
+	RecID types.Int64 `json:"rec_id"`
+	// 店铺 ID
+	ShopID types.Int64 `json:"shop_id"`
+	// 店铺编号
+	ShopNo types.Text `json:"shop_no"`
+	// 状态0：正常1：类目已删除2：无效类目
+	Status types.Int64 `json:"status"`
 }
 
 type CategorySearchData struct {
+	// 货品类目数据信息
 	CategoryList []CategorySearchDataCategoryListItem `json:"category_list"`
-	TotalCount   types.Int64                          `json:"total_count"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type CategorySearchResponse = types.Response[CategorySearchData]
 
 // CategorySearch 平台类目查询 (goods.Category.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=goods.Category.search
 func (s *Service) CategorySearch(ctx context.Context, request CategorySearchRequest, pager types.Pager) (*CategorySearchResponse, error) {
 	return api.Call[CategorySearchData](ctx, s.client, "goods.Category.search", &pager, request)
 }

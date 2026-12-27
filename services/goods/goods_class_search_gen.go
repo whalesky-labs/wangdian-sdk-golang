@@ -10,29 +10,43 @@ import (
 )
 
 type GoodsClassSearchRequest struct {
+	// 分类名称
 	ClassName string `json:"class_name,omitzero"`
-	EndTime   string `json:"end_time,omitzero"`
+	// 结束时间（最后修改时间）
+	EndTime string `json:"end_time,omitzero"`
+	// 开始时间（最后修改时间）
 	StartTime string `json:"start_time,omitzero"`
 }
 
 type GoodsClassSearchDataOrderListItem struct {
-	ClassID   types.Int64 `json:"class_id"`
-	ClassName types.Text  `json:"class_name"`
-	Created   types.Text  `json:"created"`
-	IsLeaf    types.Bool  `json:"is_leaf"`
-	Modified  types.Text  `json:"modified"`
-	ParentID  types.Int64 `json:"parent_id"`
-	Path      types.Text  `json:"path"`
+	// 分类 ID
+	ClassID types.Int64 `json:"class_id"`
+	// 分类名称
+	ClassName types.Text `json:"class_name"`
+	// 创建时间,格式：yyyy-MM-dd HH:mm:ss
+	Created types.Text `json:"created"`
+	// 是否最后一级节点，是否根节点
+	IsLeaf types.Bool `json:"is_leaf"`
+	// 修改时间,格式：yyyy-MM-dd HH:mm:ss
+	Modified types.Text `json:"modified"`
+	// 父级分类 ID
+	ParentID types.Int64 `json:"parent_id"`
+	// 记录了从根元素到当前元素的 ID，以逗号分隔
+	Path types.Text `json:"path"`
 }
 
 type GoodsClassSearchData struct {
-	OrderList  []GoodsClassSearchDataOrderListItem `json:"order_list"`
-	TotalCount types.Int64                         `json:"total_count"`
+	// 单据数据，货品分类数据
+	OrderList []GoodsClassSearchDataOrderListItem `json:"order_list"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type GoodsClassSearchResponse = types.Response[GoodsClassSearchData]
 
 // GoodsClassSearch 货品分类查询 (goods.GoodsClass.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=goods.GoodsClass.search
 func (s *Service) GoodsClassSearch(ctx context.Context, request GoodsClassSearchRequest, pager types.Pager) (*GoodsClassSearchResponse, error) {
 	return api.Call[GoodsClassSearchData](ctx, s.client, "goods.GoodsClass.search", &pager, request)
 }

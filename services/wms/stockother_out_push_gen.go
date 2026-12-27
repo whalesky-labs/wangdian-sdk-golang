@@ -10,55 +10,92 @@ import (
 )
 
 type StockotherOutPushRequestOrder struct {
+	// 创建单据时校验库存，0：创建单据时校验可用库存1：审核单据时校验可用库存默认1
 	CreateCheckStock *int64 `json:"create_check_stock,omitzero"`
-	FlagName         string `json:"flag_name,omitzero"`
-	IsCheck          *bool  `json:"is_check,omitzero"`
-	LogisticsCode    string `json:"logistics_code,omitzero"`
-	LogisticsNo      string `json:"logistics_no,omitzero"`
-	OuterNo          string `json:"outer_no,omitzero"`
-	Prop1            string `json:"prop1,omitzero"`
-	Prop2            string `json:"prop2,omitzero"`
-	Prop3            string `json:"prop3,omitzero"`
-	Prop4            string `json:"prop4,omitzero"`
-	Prop5            string `json:"prop5,omitzero"`
-	Prop6            string `json:"prop6,omitzero"`
-	Reason           string `json:"reason,omitzero"`
-	ReceiverAddress  string `json:"receiver_address,omitzero"`
-	ReceiverCity     string `json:"receiver_city,omitzero"`
+	// 标记名称
+	FlagName string `json:"flag_name,omitzero"`
+	// 是否审核，审核传入true,不传默认false,传入false则创建的业务单为待审核状态
+	IsCheck *bool `json:"is_check,omitzero"`
+	// 物流公司编号，ERP系统内自行维护的物流公司的编号
+	LogisticsCode string `json:"logistics_code,omitzero"`
+	// 物流单号
+	LogisticsNo string `json:"logistics_no,omitzero"`
+	// 外部单号，传入外部单号则使用外部单号作为系统内业务单号
+	OuterNo string `json:"outer_no,omitzero"`
+	// 其它出库业务单属性1
+	Prop1 string `json:"prop1,omitzero"`
+	// 其它出库业务单属性2
+	Prop2 string `json:"prop2,omitzero"`
+	// 其它出库业务单属性3
+	Prop3 string `json:"prop3,omitzero"`
+	// 其它出库业务单属性4
+	Prop4 string `json:"prop4,omitzero"`
+	// 其它出库业务单属性5
+	Prop5 string `json:"prop5,omitzero"`
+	// 其它出库业务单属性6
+	Prop6 string `json:"prop6,omitzero"`
+	// 出库原因（ERP 系统预设的出库原因标识。需在「设置 → 基本设置 → 原因列表」中提前维护，传入对应值）
+	Reason string `json:"reason,omitzero"`
+	// 地址（外部仓库必须传入该字段）
+	ReceiverAddress string `json:"receiver_address,omitzero"`
+	// 市（外部仓库必须传入该字段）
+	ReceiverCity string `json:"receiver_city,omitzero"`
+	// 区（外部仓库必须传入该字段）
 	ReceiverDistrict string `json:"receiver_district,omitzero"`
-	ReceiverMobile   string `json:"receiver_mobile,omitzero"`
-	ReceiverName     string `json:"receiver_name,omitzero"`
+	// 收件人手机（外部仓库必须传入该字段）
+	ReceiverMobile string `json:"receiver_mobile,omitzero"`
+	// 收件人姓名（外部仓库必须传入该字段）
+	ReceiverName string `json:"receiver_name,omitzero"`
+	// 省（外部仓库必须传入该字段）
 	ReceiverProvince string `json:"receiver_province,omitzero"`
-	Remark           string `json:"remark,omitzero"`
-	WarehouseNo      string `json:"warehouse_no"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 仓库编号
+	WarehouseNo string `json:"warehouse_no"`
 }
 
 type StockotherOutPushRequestOrderDetailsItem struct {
-	AuxUnitName    string        `json:"aux_unit_name,omitzero"`
-	BatchNo        string        `json:"batch_no,omitzero"`
-	Defect         *bool         `json:"defect,omitzero"`
-	ExpireDate     string        `json:"expire_date,omitzero"`
-	Num            types.Decimal `json:"num"`
-	PositionNo     string        `json:"position_no,omitzero"`
-	ProductionDate string        `json:"production_date,omitzero"`
-	Remark         string        `json:"remark,omitzero"`
-	SpecNo         string        `json:"spec_no"`
+	// 辅助单位名称，基本单位取值：优先取单品，单品无则取货品基本单位，辅助单位需要和基本单位有匹配关系
+	AuxUnitName string `json:"aux_unit_name,omitzero"`
+	// 批次
+	BatchNo string `json:"batch_no,omitzero"`
+	// 是否残次品，默认false
+	Defect *bool `json:"defect,omitzero"`
+	// 有效期
+	ExpireDate string `json:"expire_date,omitzero"`
+	// 数量
+	Num types.Decimal `json:"num"`
+	// 货位
+	PositionNo string `json:"position_no,omitzero"`
+	// 生产日期yyyy-MM-dd例： 2024-09-01
+	ProductionDate string `json:"production_date,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
 }
 
 type StockotherOutPushRequest struct {
-	Order        StockotherOutPushRequestOrder
+	// 单据数据
+	Order StockotherOutPushRequestOrder
+	// 单据明细
 	OrderDetails []StockotherOutPushRequestOrderDetailsItem
 }
 
 type StockotherOutPushData struct {
-	Message types.Text  `json:"message"`
-	OuterNo types.Text  `json:"outer_no"`
-	Status  types.Int64 `json:"status"`
+	// 返回信息，status = 0时,返回创建成功的单号;否则返回错误信息
+	Message types.Text `json:"message"`
+	// 单号，单据是在旺店通系统上创建成功，仅下发wms失败时返回业务单号
+	OuterNo types.Text `json:"outer_no"`
+	// 状态码，0：表示操作全部成功20：审核失败
+	Status types.Int64 `json:"status"`
 }
 
 type StockotherOutPushResponse = types.Response[StockotherOutPushData]
 
 // StockotherOutPush 其它出库业务单创建 (wms.stockother.Out.push)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockother.Out.push
 func (s *Service) StockotherOutPush(ctx context.Context, request StockotherOutPushRequest) (*StockotherOutPushResponse, error) {
 	return api.Call[StockotherOutPushData](ctx, s.client, "wms.stockother.Out.push", nil, request.Order, request.OrderDetails)
 }

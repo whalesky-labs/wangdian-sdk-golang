@@ -10,28 +10,41 @@ import (
 )
 
 type CustomAttrGetTradeLabelRequest struct {
-	EndTime   string `json:"end_time,omitzero"`
+	// 结束时间，最后修改时间
+	EndTime string `json:"end_time,omitzero"`
+	// 开始时间，最后修改时间
 	StartTime string `json:"start_time,omitzero"`
 }
 
 type CustomAttrGetTradeLabelDataDetailListItem struct {
-	AttrKey   types.Int64 `json:"attr_key"`
-	AttrName  types.Text  `json:"attr_name"`
-	AttrType  types.Int64 `json:"attr_type"`
-	Created   types.Text  `json:"created"`
-	IsBuiltin types.Bool  `json:"is_builtin"`
-	Modified  types.Text  `json:"modified"`
-	RecID     types.Int64 `json:"rec_id"`
+	// 标签key
+	AttrKey types.Int64 `json:"attr_key"`
+	// 标签名称
+	AttrName types.Text `json:"attr_name"`
+	// 标签类型
+	AttrType types.Int64 `json:"attr_type"`
+	// 创建时间，yyyy-MM-dd HH:mm:ss格式
+	Created types.Text `json:"created"`
+	// 是否内置
+	IsBuiltin types.Bool `json:"is_builtin"`
+	// 最后修改时间，yyyy-MM-dd HH:mm:ss格式
+	Modified types.Text `json:"modified"`
+	// 标签唯一 ID
+	RecID types.Int64 `json:"rec_id"`
 }
 
 type CustomAttrGetTradeLabelData struct {
+	// 数据节点
 	DetailList []CustomAttrGetTradeLabelDataDetailListItem `json:"detail_list"`
-	TotalCount types.Int64                                 `json:"total_count"`
+	// 总条数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type CustomAttrGetTradeLabelResponse = types.Response[CustomAttrGetTradeLabelData]
 
 // CustomAttrGetTradeLabel 订单标签查询 (setting.CustomAttr.getTradeLabel)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.CustomAttr.getTradeLabel
 func (s *Service) CustomAttrGetTradeLabel(ctx context.Context, request CustomAttrGetTradeLabelRequest, pager types.Pager) (*CustomAttrGetTradeLabelResponse, error) {
 	return api.Call[CustomAttrGetTradeLabelData](ctx, s.client, "setting.CustomAttr.getTradeLabel", &pager, request)
 }

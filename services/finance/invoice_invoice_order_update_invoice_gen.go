@@ -10,25 +10,38 @@ import (
 )
 
 type InvoiceInvoiceOrderUpdateInvoiceRequestInvoicesItem struct {
-	ErrorInfo          string        `json:"error_info,omitzero"`
-	FileURL            string        `json:"file_url"`
-	InvoiceCode        string        `json:"invoice_code"`
-	InvoiceNo          string        `json:"invoice_no"`
-	InvoiceOrderNo     string        `json:"invoice_order_no"`
+	// 错误信息
+	ErrorInfo string `json:"error_info,omitzero"`
+	// 发票下载地址pdf（旺店通V1.5.8.0及以上版本file_url为必传项）（旺店通V1.5.8.4及以上版本 当status传85时，file_url可以不传）
+	FileURL string `json:"file_url"`
+	// 发票代码
+	InvoiceCode string `json:"invoice_code"`
+	// 发票号码
+	InvoiceNo string `json:"invoice_no"`
+	// 发票编号，系统内部自动生成
+	InvoiceOrderNo string `json:"invoice_order_no"`
+	// 开票金额（实际金额）
 	InvoiceOuterAmount types.Decimal `json:"invoice_outer_amount,omitzero"`
-	InvoiceTime        string        `json:"invoice_time,omitzero"`
-	OfdURL             string        `json:"ofd_url,omitzero"`
-	Status             int64         `json:"status"`
-	XMLURL             string        `json:"xml_url,omitzero"`
+	// 开票时间，yyyy-MM-dd HH:mm:ss格式
+	InvoiceTime string `json:"invoice_time,omitzero"`
+	// 发票下载地址ofd
+	OfdURL string `json:"ofd_url,omitzero"`
+	// 状态，60：开票成功85：线下开票失败
+	Status int64 `json:"status"`
+	// 发票下载地址xml
+	XMLURL string `json:"xml_url,omitzero"`
 }
 
 type InvoiceInvoiceOrderUpdateInvoiceRequest struct {
+	// 发票列表
 	Invoices []InvoiceInvoiceOrderUpdateInvoiceRequestInvoicesItem
 }
 
 type InvoiceInvoiceOrderUpdateInvoiceResponse = types.Response[types.Raw]
 
 // InvoiceInvoiceOrderUpdateInvoice 发票信息更新 (finance.invoice.InvoiceOrder.updateInvoice)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=finance.invoice.InvoiceOrder.updateInvoice
 func (s *Service) InvoiceInvoiceOrderUpdateInvoice(ctx context.Context, request InvoiceInvoiceOrderUpdateInvoiceRequest) (*InvoiceInvoiceOrderUpdateInvoiceResponse, error) {
 	return api.Call[types.Raw](ctx, s.client, "finance.invoice.InvoiceOrder.updateInvoice", nil, request.Invoices)
 }

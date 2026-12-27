@@ -10,24 +10,33 @@ import (
 )
 
 type CompositeCheckOrderByApiRequest struct {
-	OperateType *int64   `json:"operate_type,omitzero"`
+	// 审核类型 1 ：单据审核 2 ：财务审核 默认1
+	OperateType *int64 `json:"operate_type,omitzero"`
+	// 单号列表，对应类型的单号列表
 	OrderNoList []string `json:"order_no_list,omitzero"`
-	Type        int64    `json:"type"`
+	// 单据类型，1=订单审核 2=退换单审核 3=调拨出入库单审核
+	Type int64 `json:"type"`
 }
 
 type CompositeCheckOrderByApiDataErrorListItem struct {
+	// 错误原因，失败原因
 	Message types.Text `json:"message"`
+	// 单号，失败的单号
 	OrderNo types.Text `json:"order_no"`
 }
 
 type CompositeCheckOrderByApiData struct {
+	// 错误列表，审核失败时返回
 	ErrorList []CompositeCheckOrderByApiDataErrorListItem `json:"errorList"`
-	Message   types.Text                                  `json:"message"`
+	// 提示信息，审核成功时返回"审核成功"
+	Message types.Text `json:"message"`
 }
 
 type CompositeCheckOrderByApiResponse = types.Response[CompositeCheckOrderByApiData]
 
 // CompositeCheckOrderByApi 综合审核接口 (composite.Composite.checkOrderByApi)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=composite.Composite.checkOrderByApi
 func (s *Service) CompositeCheckOrderByApi(ctx context.Context, request CompositeCheckOrderByApiRequest) (*CompositeCheckOrderByApiResponse, error) {
 	return api.Call[CompositeCheckOrderByApiData](ctx, s.client, "composite.Composite.checkOrderByApi", nil, request)
 }

@@ -10,75 +10,132 @@ import (
 )
 
 type StockinJitRefundSearchOrderWithDetailRequest struct {
-	EndTime   string `json:"end_time"`
+	// 结束时间, yyyy-MM-dd HH:mm:ss格式
+	EndTime string `json:"end_time"`
+	// 开始时间，起始时间, yyyy-MM-dd HH:mm:ss格式
 	StartTime string `json:"start_time"`
 }
 
 type StockinJitRefundSearchOrderWithDetailDataOrderListItemDetailListItem struct {
-	Amount            types.Decimal `json:"amount,omitzero"`
-	AuxUnitName       types.Text    `json:"aux_unit_name"`
-	BaseUnitName      types.Text    `json:"base_unit_name"`
-	BrandID           types.Int64   `json:"brand_id"`
-	BrandNo           types.Text    `json:"brand_no"`
+	// 金额
+	Amount types.Decimal `json:"amount,omitzero"`
+	// 辅助单位
+	AuxUnitName types.Text `json:"aux_unit_name"`
+	// 基本单位
+	BaseUnitName types.Text `json:"base_unit_name"`
+	// 品牌 ID
+	BrandID types.Int64 `json:"brand_id"`
+	// 品牌编号
+	BrandNo types.Text `json:"brand_no"`
+	// 总成本（建议使用该字段）
 	CheckedCostAmount types.Decimal `json:"checked_cost_amount,omitzero"`
-	CheckedCostPrice  types.Decimal `json:"checked_cost_price,omitzero"`
-	Created           types.Text    `json:"created"`
-	Defect            types.Bool    `json:"defect"`
-	ExpectNum         types.Decimal `json:"expect_num,omitzero"`
-	GoodsID           types.Int64   `json:"goods_id"`
-	GoodsName         types.Text    `json:"goods_name"`
-	GoodsNo           types.Text    `json:"goods_no"`
-	Modified          types.Text    `json:"modified"`
-	Num               types.Decimal `json:"num,omitzero"`
-	Num2              types.Decimal `json:"num2,omitzero"`
-	PoNo              types.Text    `json:"po_no"`
-	Price             types.Decimal `json:"price,omitzero"`
-	RecID             types.Int64   `json:"rec_id"`
-	Remark            types.Text    `json:"remark"`
-	SpecCode          types.Text    `json:"spec_code"`
-	SpecID            types.Int64   `json:"spec_id"`
-	SpecName          types.Text    `json:"spec_name"`
-	SpecNo            types.Text    `json:"spec_no"`
-	StockinID         types.Int64   `json:"stockin_id"`
-	TaxAmount         types.Decimal `json:"tax_amount,omitzero"`
-	TaxPrice          types.Decimal `json:"tax_price,omitzero"`
-	TotalCost         types.Decimal `json:"total_cost,omitzero"`
+	// 成本价
+	CheckedCostPrice types.Decimal `json:"checked_cost_price,omitzero"`
+	// 创建时间 格式: yyyy-MM-dd HH:mm:ss
+	Created types.Text `json:"created"`
+	// 是否残次品
+	Defect types.Bool `json:"defect"`
+	// 预期入库数量
+	ExpectNum types.Decimal `json:"expect_num,omitzero"`
+	// 货品 ID
+	GoodsID types.Int64 `json:"goods_id"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编码
+	GoodsNo types.Text `json:"goods_no"`
+	// 最后修改时间 格式: yyyy-MM-dd HH:mm:ss
+	Modified types.Text `json:"modified"`
+	// 数量，入库数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 辅助数量
+	Num2 types.Decimal `json:"num2,omitzero"`
+	// PO单
+	PoNo types.Text `json:"po_no"`
+	// 价格
+	Price types.Decimal `json:"price,omitzero"`
+	// 明细 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 单品 ID
+	SpecID types.Int64 `json:"spec_id"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 入库单 ID，入库单ID
+	StockinID types.Int64 `json:"stockin_id"`
+	// 含税金额
+	TaxAmount types.Decimal `json:"tax_amount,omitzero"`
+	// 含税价格
+	TaxPrice types.Decimal `json:"tax_price,omitzero"`
+	// 总成本
+	TotalCost types.Decimal `json:"total_cost,omitzero"`
 }
 
 type StockinJitRefundSearchOrderWithDetailDataOrderListItem struct {
-	Amount         types.Decimal                                                          `json:"amount,omitzero"`
-	CheckTime      types.Text                                                             `json:"check_time"`
-	Created        types.Text                                                             `json:"created"`
-	DetailList     []StockinJitRefundSearchOrderWithDetailDataOrderListItemDetailListItem `json:"detail_list"`
-	FlagName       types.Text                                                             `json:"flag_name"`
-	GoodsCount     types.Decimal                                                          `json:"goods_count,omitzero"`
-	GoodsTypeCount types.Int64                                                            `json:"goods_type_count"`
-	JitRefundNo    types.Text                                                             `json:"jit_refund_no"`
-	Modified       types.Text                                                             `json:"modified"`
-	NoteCount      types.Int64                                                            `json:"note_count"`
-	OperatorName   types.Text                                                             `json:"operator_name"`
-	RefundNo       types.Text                                                             `json:"refund_no"`
-	Remark         types.Text                                                             `json:"remark"`
-	ShopID         types.Int64                                                            `json:"shop_id"`
-	ShopNo         types.Text                                                             `json:"shop_no"`
-	Status         types.Int64                                                            `json:"status"`
-	StockinID      types.Int64                                                            `json:"stockin_id"`
-	StockinNo      types.Text                                                             `json:"stockin_no"`
-	TaxAmount      types.Decimal                                                          `json:"tax_amount,omitzero"`
-	TotalCost      types.Decimal                                                          `json:"total_cost,omitzero"`
-	WarehouseID    types.Int64                                                            `json:"warehouse_id"`
-	WarehouseName  types.Text                                                             `json:"warehouse_name"`
-	WarehouseNo    types.Text                                                             `json:"warehouse_no"`
+	// 货款金额
+	Amount types.Decimal `json:"amount,omitzero"`
+	// 审核时间
+	CheckTime types.Text `json:"check_time"`
+	// 创建时间，入库单创建时间
+	Created types.Text `json:"created"`
+	// 入库单明细列表
+	DetailList []StockinJitRefundSearchOrderWithDetailDataOrderListItemDetailListItem `json:"detail_list"`
+	// 标记名称
+	FlagName types.Text `json:"flag_name"`
+	// 货品数量
+	GoodsCount types.Decimal `json:"goods_count,omitzero"`
+	// 货品种类
+	GoodsTypeCount types.Int64 `json:"goods_type_count"`
+	// 平台退货单号
+	JitRefundNo types.Text `json:"jit_refund_no"`
+	// 最后修改时间，入库单最后修改时间
+	Modified types.Text `json:"modified"`
+	// 便签数量
+	NoteCount types.Int64 `json:"note_count"`
+	// 制单人
+	OperatorName types.Text `json:"operator_name"`
+	// 退货单号
+	RefundNo types.Text `json:"refund_no"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 店铺 ID
+	ShopID types.Int64 `json:"shop_id"`
+	// 店铺编号
+	ShopNo types.Text `json:"shop_no"`
+	// 入库单状态10：已取消20：编辑中30：待审核37：待质检40：质检待确认80：已完成
+	Status types.Int64 `json:"status"`
+	// 入库单 ID
+	StockinID types.Int64 `json:"stockin_id"`
+	// 入库单号
+	StockinNo types.Text `json:"stockin_no"`
+	// 含税货款总额
+	TaxAmount types.Decimal `json:"tax_amount,omitzero"`
+	// 货品总成本
+	TotalCost types.Decimal `json:"total_cost,omitzero"`
+	// 仓库 ID
+	WarehouseID types.Int64 `json:"warehouse_id"`
+	// 仓库名称
+	WarehouseName types.Text `json:"warehouse_name"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type StockinJitRefundSearchOrderWithDetailData struct {
-	OrderList  []StockinJitRefundSearchOrderWithDetailDataOrderListItem `json:"order_list"`
-	TotalCount types.Int64                                              `json:"total_count"`
+	// 单据数据，JIT入库单相关数据
+	OrderList []StockinJitRefundSearchOrderWithDetailDataOrderListItem `json:"order_list"`
+	// 总数，查询条件总数单据
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockinJitRefundSearchOrderWithDetailResponse = types.Response[StockinJitRefundSearchOrderWithDetailData]
 
 // StockinJitRefundSearchOrderWithDetail JIT退货入库单查询 (wms.stockin.JitRefund.searchOrderWithDetail)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockin.JitRefund.searchOrderWithDetail
 func (s *Service) StockinJitRefundSearchOrderWithDetail(ctx context.Context, request StockinJitRefundSearchOrderWithDetailRequest, pager types.Pager) (*StockinJitRefundSearchOrderWithDetailResponse, error) {
 	return api.Call[StockinJitRefundSearchOrderWithDetailData](ctx, s.client, "wms.stockin.JitRefund.searchOrderWithDetail", &pager, request)
 }

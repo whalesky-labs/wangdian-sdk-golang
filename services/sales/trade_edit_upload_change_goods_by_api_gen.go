@@ -10,20 +10,28 @@ import (
 )
 
 type TradeEditUploadChangeGoodsByApiRequestParamsItem struct {
+	// 是否停用，0：否（默认）1：是
 	IsDisabled *int64 `json:"is_disabled,omitzero"`
+	// 是否可互换，0：否1：是（默认）会建两条数据，两个分单品分别做换出传入
 	IsMutually *int64 `json:"is_mutually,omitzero"`
-	Priority   *int64 `json:"priority,omitzero"`
-	SpecNoIn   string `json:"spec_no_in"`
-	SpecNoOut  string `json:"spec_no_out"`
+	// 优先级，默认1
+	Priority *int64 `json:"priority,omitzero"`
+	// 换入货品
+	SpecNoIn string `json:"spec_no_in"`
+	// 换出货品
+	SpecNoOut string `json:"spec_no_out"`
 }
 
 type TradeEditUploadChangeGoodsByApiRequest struct {
+	// 业务请求参数
 	Params []TradeEditUploadChangeGoodsByApiRequestParamsItem
 }
 
 type TradeEditUploadChangeGoodsByApiResponse = types.Response[types.Raw]
 
 // TradeEditUploadChangeGoodsByApi 优先级换货策略写入和更新 (sales.TradeEdit.uploadChangeGoodsByApi)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=sales.TradeEdit.uploadChangeGoodsByApi
 func (s *Service) TradeEditUploadChangeGoodsByApi(ctx context.Context, request TradeEditUploadChangeGoodsByApiRequest) (*TradeEditUploadChangeGoodsByApiResponse, error) {
 	return api.Call[types.Raw](ctx, s.client, "sales.TradeEdit.uploadChangeGoodsByApi", nil, request.Params)
 }

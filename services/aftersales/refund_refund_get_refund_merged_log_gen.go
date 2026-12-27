@@ -10,26 +10,37 @@ import (
 )
 
 type RefundRefundGetRefundMergedLogRequest struct {
-	EndTime   string `json:"end_time"`
+	// 结束时间，结束值，格式：yyyy-MM-dd HH:mm:ss
+	EndTime string `json:"end_time"`
+	// 起始时间，起始值，格式：yyyy-MM-dd HH:mm:ss
 	StartTime string `json:"start_time"`
 }
 
 type RefundRefundGetRefundMergedLogDataLogListItem struct {
-	Created      types.Text  `json:"created"`
-	MainRefundNo types.Text  `json:"main_refund_no"`
-	RecID        types.Int64 `json:"rec_id"`
-	RefundID     types.Int64 `json:"refund_id"`
-	RefundNo     types.Text  `json:"refund_no"`
+	// 合并时间
+	Created types.Text `json:"created"`
+	// 合并到的退货单号
+	MainRefundNo types.Text `json:"main_refund_no"`
+	// 唯一 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 被合并退货单 ID
+	RefundID types.Int64 `json:"refund_id"`
+	// 被合并退货单号
+	RefundNo types.Text `json:"refund_no"`
 }
 
 type RefundRefundGetRefundMergedLogData struct {
-	LogList    []RefundRefundGetRefundMergedLogDataLogListItem `json:"log_list"`
-	TotalCount types.Int64                                     `json:"total_count"`
+	// 单据数据
+	LogList []RefundRefundGetRefundMergedLogDataLogListItem `json:"log_list"`
+	// 总条数，结果总条数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type RefundRefundGetRefundMergedLogResponse = types.Response[RefundRefundGetRefundMergedLogData]
 
 // RefundRefundGetRefundMergedLog 被合并退换单查询 (aftersales.refund.Refund.getRefundMergedLog)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=aftersales.refund.Refund.getRefundMergedLog
 func (s *Service) RefundRefundGetRefundMergedLog(ctx context.Context, request RefundRefundGetRefundMergedLogRequest, pager types.Pager) (*RefundRefundGetRefundMergedLogResponse, error) {
 	return api.Call[RefundRefundGetRefundMergedLogData](ctx, s.client, "aftersales.refund.Refund.getRefundMergedLog", &pager, request)
 }

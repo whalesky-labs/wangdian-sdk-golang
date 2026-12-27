@@ -10,235 +10,452 @@ import (
 )
 
 type TradeQueryQueryHistoryWithDetailRequest struct {
-	AccurateQuery      *bool  `json:"accurate_query,omitzero"`
-	CalSharePostAmount *bool  `json:"cal_share_post_amount,omitzero"`
-	CutLogisticsNo     *bool  `json:"cut_logistics_no,omitzero"`
-	EndTime            string `json:"end_time"`
-	FenxiaoTid         string `json:"fenxiao_tid,omitzero"`
-	IsSlave            *bool  `json:"is_slave,omitzero"`
-	IsSplit            *bool  `json:"is_split,omitzero"`
-	LogisticsNo        string `json:"logistics_no,omitzero"`
-	NeedGiftRelation   *bool  `json:"need_gift_relation,omitzero"`
-	OrderType          *int64 `json:"order_type,omitzero"`
-	ShopNo             string `json:"shop_no,omitzero"`
-	SrcTid             string `json:"src_tid,omitzero"`
-	StartTime          string `json:"start_time"`
-	Status             string `json:"status,omitzero"`
-	TimeType           *int64 `json:"time_type,omitzero"`
-	TradeFrom          string `json:"trade_from,omitzero"`
-	TradeNo            string `json:"trade_no,omitzero"`
-	WarehouseNo        string `json:"warehouse_no,omitzero"`
+	// 是否强制指定src_tid精准查询，是否精准查询（客户端V1.5.6.8及以上版本支持）0：否1：是默认0
+	AccurateQuery *bool `json:"accurate_query,omitzero"`
+	// 是否需要查询分摊邮费，需要：true 不需要：false
+	CalSharePostAmount *bool `json:"cal_share_post_amount,omitzero"`
+	// 是否截取物流单号，0：不截取1：截取默认0
+	CutLogisticsNo *bool `json:"cut_logistics_no,omitzero"`
+	// 结束时间，修改结束时间，上同开始时间
+	EndTime string `json:"end_time"`
+	// 分销原始单号
+	FenxiaoTid string `json:"fenxiao_tid,omitzero"`
+	// 是否使用从库查询，使用：true 不使用：false(仅对开通从库配置客户生效)
+	IsSlave *bool `json:"is_slave,omitzero"`
+	// 是否已拆分，0：不拆分1：拆分默认全部
+	IsSplit *bool `json:"is_split,omitzero"`
+	// 物流单号
+	LogisticsNo string `json:"logistics_no,omitzero"`
+	// 是否返回赠品关联关系，0：不返回1：返回默认1
+	NeedGiftRelation *bool `json:"need_gift_relation,omitzero"`
+	// 排序类型，0：默认排序1：修改时间降序
+	OrderType *int64 `json:"order_type,omitzero"`
+	// 店铺编号
+	ShopNo string `json:"shop_no,omitzero"`
+	// 原始单号, 多个原始单号之间使用英文逗号分隔
+	SrcTid string `json:"src_tid,omitzero"`
+	// 开始时间，修改起始时间，若无订单号，则为必填
+	StartTime string `json:"start_time"`
+	// 订单状态
+	Status string `json:"status,omitzero"`
+	// 时间类型1：修改时间2：支付时间3：下单时间默认1
+	TimeType *int64 `json:"time_type,omitzero"`
+	// 订单来源1、API抓单2、手工建单3、导入4、复制订单5、接口推送6、补发订单7、PDA选货开单8、分销补发订单
+	TradeFrom string `json:"trade_from,omitzero"`
+	// 订单编号
+	TradeNo string `json:"trade_no,omitzero"`
+	// 仓库编号
+	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type TradeQueryQueryHistoryWithDetailDataOrderItemDetailListItem struct {
-	Adjust            types.Decimal `json:"adjust,omitzero"`
-	APIGoodsID        types.Text    `json:"api_goods_id"`
-	APIGoodsName      types.Text    `json:"api_goods_name"`
-	APISpecID         types.Text    `json:"api_spec_id"`
-	APISpecName       types.Text    `json:"api_spec_name"`
-	AvgCost           types.Decimal `json:"avg_cost,omitzero"`
-	BaseUnitName      types.Text    `json:"base_unit_name"`
-	ClassName         types.Text    `json:"class_name"`
-	Commission        types.Decimal `json:"commission,omitzero"`
-	Created           types.Text    `json:"created"`
-	CreatedDate       types.Text    `json:"created_date"`
-	DeliveryTerm      types.Int64   `json:"delivery_term"`
-	Discount          types.Decimal `json:"discount,omitzero"`
-	FenxiaoRecID      types.Int64   `json:"fenxiao_rec_id"`
-	FromMask          types.Int64   `json:"from_mask"`
-	FromMaskExt       types.Int64   `json:"from_mask_ext"`
-	GiftType          types.Int64   `json:"gift_type"`
-	GoodsGiftRelation types.Text    `json:"goods_gift_relation"`
-	GoodsName         types.Text    `json:"goods_name"`
-	GoodsNo           types.Text    `json:"goods_no"`
-	GoodsProp1        types.Text    `json:"goods_prop1"`
-	GoodsProp10       types.Text    `json:"goods_prop10"`
-	GoodsProp11       types.Text    `json:"goods_prop11"`
-	GoodsProp12       types.Text    `json:"goods_prop12"`
-	GoodsProp13       types.Text    `json:"goods_prop13"`
-	GoodsProp14       types.Text    `json:"goods_prop14"`
-	GoodsProp15       types.Text    `json:"goods_prop15"`
-	GoodsProp16       types.Text    `json:"goods_prop16"`
-	GoodsProp17       types.Text    `json:"goods_prop17"`
-	GoodsProp18       types.Text    `json:"goods_prop18"`
-	GoodsProp19       types.Text    `json:"goods_prop19"`
-	GoodsProp2        types.Text    `json:"goods_prop2"`
-	GoodsProp20       types.Text    `json:"goods_prop20"`
-	GoodsProp3        types.Text    `json:"goods_prop3"`
-	GoodsProp4        types.Text    `json:"goods_prop4"`
-	GoodsProp5        types.Text    `json:"goods_prop5"`
-	GoodsProp6        types.Text    `json:"goods_prop6"`
-	GoodsProp7        types.Text    `json:"goods_prop7"`
-	GoodsProp8        types.Text    `json:"goods_prop8"`
-	GoodsProp9        types.Text    `json:"goods_prop9"`
-	GoodsType         types.Int64   `json:"goods_type"`
-	GuaranteeMode     types.Int64   `json:"guarantee_mode"`
-	ImgURL            types.Text    `json:"img_url"`
-	Modified          types.Text    `json:"modified"`
-	ModifiedDate      types.Text    `json:"modified_date"`
-	Num               types.Decimal `json:"num,omitzero"`
-	OrderPrice        types.Decimal `json:"order_price,omitzero"`
-	Paid              types.Decimal `json:"paid,omitzero"`
-	PayTime           types.Text    `json:"pay_time"`
-	PlatformID        types.Int64   `json:"platform_id"`
-	PlatformStatus    types.Int64   `json:"platform_status"`
-	PostCost          types.Decimal `json:"post_cost,omitzero"`
-	Price             types.Decimal `json:"price,omitzero"`
-	Prop1             types.Text    `json:"prop1"`
-	Prop10            types.Text    `json:"prop10"`
-	Prop11            types.Text    `json:"prop11"`
-	Prop12            types.Text    `json:"prop12"`
-	Prop13            types.Text    `json:"prop13"`
-	Prop14            types.Text    `json:"prop14"`
-	Prop15            types.Text    `json:"prop15"`
-	Prop16            types.Text    `json:"prop16"`
-	Prop17            types.Text    `json:"prop17"`
-	Prop18            types.Text    `json:"prop18"`
-	Prop19            types.Text    `json:"prop19"`
-	Prop2             types.Text    `json:"prop2"`
-	Prop20            types.Text    `json:"prop20"`
-	Prop3             types.Text    `json:"prop3"`
-	Prop4             types.Text    `json:"prop4"`
-	Prop5             types.Text    `json:"prop5"`
-	Prop6             types.Text    `json:"prop6"`
-	Prop7             types.Text    `json:"prop7"`
-	Prop8             types.Text    `json:"prop8"`
-	Prop9             types.Text    `json:"prop9"`
-	RecID             types.Int64   `json:"rec_id"`
-	RefundNum         types.Decimal `json:"refund_num,omitzero"`
-	RefundStatus      types.Int64   `json:"refund_status"`
-	Remark            types.Text    `json:"remark"`
-	ReserveNum        types.Decimal `json:"reserve_num,omitzero"`
-	ShareAmount       types.Decimal `json:"share_amount,omitzero"`
-	SharePostAmount   types.Decimal `json:"share_post_amount,omitzero"`
-	SharePrice        types.Decimal `json:"share_price,omitzero"`
-	ShortName         types.Text    `json:"short_name"`
-	SpecCode          types.Text    `json:"spec_code"`
-	SpecName          types.Text    `json:"spec_name"`
-	SpecNo            types.Text    `json:"spec_no"`
-	SrcOid            types.Text    `json:"src_oid"`
-	SrcTid            types.Text    `json:"src_tid"`
-	SuiteAmount       types.Decimal `json:"suite_amount,omitzero"`
-	SuiteDiscount     types.Decimal `json:"suite_discount,omitzero"`
-	SuiteName         types.Text    `json:"suite_name"`
-	SuiteNo           types.Text    `json:"suite_no"`
-	SuiteNum          types.Decimal `json:"suite_num,omitzero"`
-	TaxRate           types.Decimal `json:"tax_rate,omitzero"`
-	TradeID           types.Int64   `json:"trade_id"`
-	Weight            types.Decimal `json:"weight,omitzero"`
+	// 手工调整价,正数为加价,负数为减价,暂未处理
+	Adjust types.Decimal `json:"adjust,omitzero"`
+	// 平台货品 ID
+	APIGoodsID types.Text `json:"api_goods_id"`
+	// 平台货品名称
+	APIGoodsName types.Text `json:"api_goods_name"`
+	// 平台规格 ID
+	APISpecID types.Text `json:"api_spec_id"`
+	// 平台规格名称
+	APISpecName types.Text `json:"api_spec_name"`
+	// 成本价（客户端V1.5.7.4及以上版本支持）
+	AvgCost types.Decimal `json:"avg_cost,omitzero"`
+	// 基本单位名称
+	BaseUnitName types.Text `json:"base_unit_name"`
+	// 分类名称
+	ClassName types.Text `json:"class_name"`
+	// 佣金
+	Commission types.Decimal `json:"commission,omitzero"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 创建时间，DateTime格式
+	CreatedDate types.Text `json:"created_date"`
+	// 发货条件:1、款到发货 2、货到付款(包含部分货到付款)3、分期付款
+	DeliveryTerm types.Int64 `json:"delivery_term"`
+	// 优惠
+	Discount types.Decimal `json:"discount,omitzero"`
+	// 分销商 ID
+	FenxiaoRecID types.Int64 `json:"fenxiao_rec_id"`
+	// 订单内部来源
+	FromMask types.Int64 `json:"from_mask"`
+	// 订单内部来源扩展，订单内部来源:2：小时达订单4：自选物流16：国补订单32：直播订单
+	FromMaskExt types.Int64 `json:"from_mask_ext"`
+	// 赠品方式 0、非赠品1、自动赠送 2、手工赠送 4、周期购赠送 8、平台赠送
+	GiftType types.Int64 `json:"gift_type"`
+	// 赠品关联关系 返回执行的策略编号和名称
+	GoodsGiftRelation types.Text `json:"goods_gift_relation"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 货品自定义属性1
+	GoodsProp1 types.Text `json:"goods_prop1"`
+	// 货品自定义属性10
+	GoodsProp10 types.Text `json:"goods_prop10"`
+	// 货品自定义属性11
+	GoodsProp11 types.Text `json:"goods_prop11"`
+	// 货品自定义属性12
+	GoodsProp12 types.Text `json:"goods_prop12"`
+	// 货品自定义属性13
+	GoodsProp13 types.Text `json:"goods_prop13"`
+	// 货品自定义属性14
+	GoodsProp14 types.Text `json:"goods_prop14"`
+	// 货品自定义属性15
+	GoodsProp15 types.Text `json:"goods_prop15"`
+	// 货品自定义属性16
+	GoodsProp16 types.Text `json:"goods_prop16"`
+	// 货品自定义属性17
+	GoodsProp17 types.Text `json:"goods_prop17"`
+	// 货品自定义属性18
+	GoodsProp18 types.Text `json:"goods_prop18"`
+	// 货品自定义属性19
+	GoodsProp19 types.Text `json:"goods_prop19"`
+	// 货品自定义属性2，货品货品自定义属性2
+	GoodsProp2 types.Text `json:"goods_prop2"`
+	// 货品自定义属性20
+	GoodsProp20 types.Text `json:"goods_prop20"`
+	// 货品自定义属性3
+	GoodsProp3 types.Text `json:"goods_prop3"`
+	// 货品自定义属性4
+	GoodsProp4 types.Text `json:"goods_prop4"`
+	// 货品自定义属性5
+	GoodsProp5 types.Text `json:"goods_prop5"`
+	// 货品自定义属性6
+	GoodsProp6 types.Text `json:"goods_prop6"`
+	// 货品自定义属性7
+	GoodsProp7 types.Text `json:"goods_prop7"`
+	// 货品自定义属性8
+	GoodsProp8 types.Text `json:"goods_prop8"`
+	// 货品自定义属性9
+	GoodsProp9 types.Text `json:"goods_prop9"`
+	// 货品类型
+	GoodsType types.Int64 `json:"goods_type"`
+	// 退款模式，平台状态:10、未确认20、待尾款30、待发货40、部分发货50、已发货60、已签收70、已完成80、已退款90、已关闭
+	GuaranteeMode types.Int64 `json:"guarantee_mode"`
+	// 图片路径
+	ImgURL types.Text `json:"img_url"`
+	// 修改时间
+	Modified types.Text `json:"modified"`
+	// 最后更新时间，DateTime格式
+	ModifiedDate types.Text `json:"modified_date"`
+	// 货品数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 成交价,原始单折扣及分摊之后的价格
+	OrderPrice types.Decimal `json:"order_price,omitzero"`
+	// 已支付金额
+	Paid types.Decimal `json:"paid,omitzero"`
+	// 支付时间，DateTime格式，取自原始订单支付时间
+	PayTime types.Text `json:"pay_time"`
+	// 平台ID
+	PlatformID types.Int64 `json:"platform_id"`
+	// 子单平台状态，如果没有对应的原始单明细,则返回0.平台状态:10、未确认20、待尾款30、待发货40、部分发货50、已发货60、已签收70、已完成80、已退款90、已关闭
+	PlatformStatus types.Int64 `json:"platform_status"`
+	// 分摊后称重预估邮资
+	PostCost types.Decimal `json:"post_cost,omitzero"`
+	// 标价，手工新建时使用货品属性中的“零售价”
+	Price types.Decimal `json:"price,omitzero"`
+	// 单品自定义属性1
+	Prop1 types.Text `json:"prop1"`
+	// 单品自定义属性10
+	Prop10 types.Text `json:"prop10"`
+	// 单品自定义属性11
+	Prop11 types.Text `json:"prop11"`
+	// 单品自定义属性12
+	Prop12 types.Text `json:"prop12"`
+	// 单品自定义属性13
+	Prop13 types.Text `json:"prop13"`
+	// 单品自定义属性14
+	Prop14 types.Text `json:"prop14"`
+	// 单品自定义属性15
+	Prop15 types.Text `json:"prop15"`
+	// 单品自定义属性16
+	Prop16 types.Text `json:"prop16"`
+	// 单品自定义属性17
+	Prop17 types.Text `json:"prop17"`
+	// 单品自定义属性18
+	Prop18 types.Text `json:"prop18"`
+	// 单品自定义属性19
+	Prop19 types.Text `json:"prop19"`
+	// 自定义属性2
+	Prop2 types.Text `json:"prop2"`
+	// 单品自定义属性20
+	Prop20 types.Text `json:"prop20"`
+	// 单品自定义属性3
+	Prop3 types.Text `json:"prop3"`
+	// 单品自定义属性4
+	Prop4 types.Text `json:"prop4"`
+	// 单品自定义属性5
+	Prop5 types.Text `json:"prop5"`
+	// 单品自定义属性6
+	Prop6 types.Text `json:"prop6"`
+	// 单品自定义属性7
+	Prop7 types.Text `json:"prop7"`
+	// 单品自定义属性8
+	Prop8 types.Text `json:"prop8"`
+	// 单品自定义属性9
+	Prop9 types.Text `json:"prop9"`
+	// 订单明细唯一键
+	RecID types.Int64 `json:"rec_id"`
+	// 售后退款数量
+	RefundNum types.Decimal `json:"refund_num,omitzero"`
+	// 退款状态:0、无退款1、已取消2、已申请退款3、待退款，平台已退款,系统未退款,但订单已审核,不能直接改成,除非驳回4、等待取消,平台上取消退款,系统已退款,但订单已审核,不能直接改成,除非驳回5、退款成功6、未付款关闭，未付款的取消了
+	RefundStatus types.Int64 `json:"refund_status"`
+	// 子单备注
+	Remark types.Text `json:"remark"`
+	// 已占用库存
+	ReserveNum types.Decimal `json:"reserve_num,omitzero"`
+	// 分摊后总价=share_price*num
+	ShareAmount types.Decimal `json:"share_amount,omitzero"`
+	// 分摊邮费，非退款成功/非未付款取消的订单中，(分摊后合计/分摊后合计之和)/对应原始单的邮费之和,相同原始单邮费不累加
+	SharePostAmount types.Decimal `json:"share_post_amount,omitzero"`
+	// 分摊后价格,进入ERP后再次调整的价格，默认值与order_price一致
+	SharePrice types.Decimal `json:"share_price,omitzero"`
+	// 货品简称
+	ShortName types.Text `json:"short_name"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 原始子单号
+	SrcOid types.Text `json:"src_oid"`
+	// 原始单号
+	SrcTid types.Text `json:"src_tid"`
+	// 组合装分摊后总价
+	SuiteAmount types.Decimal `json:"suite_amount,omitzero"`
+	// 组合装优惠
+	SuiteDiscount types.Decimal `json:"suite_discount,omitzero"`
+	// 组合装名称，如果是组合装拆分的，此为组合装名称
+	SuiteName types.Text `json:"suite_name"`
+	// 组合装编码
+	SuiteNo types.Text `json:"suite_no"`
+	// 组合装数量,不受拆分合并影响
+	SuiteNum types.Decimal `json:"suite_num,omitzero"`
+	// 税率
+	TaxRate types.Decimal `json:"tax_rate,omitzero"`
+	// 订单唯一键
+	TradeID types.Int64 `json:"trade_id"`
+	// 货品重量（子单货品预估总重量）
+	Weight types.Decimal `json:"weight,omitzero"`
 }
 
 type TradeQueryQueryHistoryWithDetailDataOrderItem struct {
-	BadReason          types.Int64                                                   `json:"bad_reason"`
-	BuyerMessage       types.Text                                                    `json:"buyer_message"`
-	BuyerNick          types.Text                                                    `json:"buyer_nick"`
-	CheckerName        types.Text                                                    `json:"checker_name"`
-	CheckouterName     types.Text                                                    `json:"checkouter_name"`
-	CodAmount          types.Decimal                                                 `json:"cod_amount,omitzero"`
-	Commission         types.Decimal                                                 `json:"commission,omitzero"`
-	ConsignTime        types.Text                                                    `json:"consign_time"`
-	Created            types.Text                                                    `json:"created"`
-	CsRemark           types.Text                                                    `json:"cs_remark"`
-	Currency           types.Text                                                    `json:"currency"`
-	CustomerName       types.Text                                                    `json:"customer_name"`
-	CustomerNo         types.Text                                                    `json:"customer_no"`
-	CustomerUniqueID   types.Text                                                    `json:"customer_unique_id"`
-	DelayToTime        types.Text                                                    `json:"delay_to_time"`
-	DeliveryTerm       types.Int64                                                   `json:"delivery_term"`
-	DetailList         []TradeQueryQueryHistoryWithDetailDataOrderItemDetailListItem `json:"detail_list"`
-	Discount           types.Decimal                                                 `json:"discount,omitzero"`
-	EndTime            types.Text                                                    `json:"end_time"`
-	ExtCodFee          types.Decimal                                                 `json:"ext_cod_fee,omitzero"`
-	FcheckerName       types.Text                                                    `json:"fchecker_name"`
-	FenxiaoNick        types.Text                                                    `json:"fenxiao_nick"`
-	FenxiaoNickNo      types.Text                                                    `json:"fenxiao_nick_no"`
-	FenxiaoTid         types.Text                                                    `json:"fenxiao_tid"`
-	FenxiaoType        types.Int64                                                   `json:"fenxiao_type"`
-	FlagID             types.Int64                                                   `json:"flag_id"`
-	FlagName           types.Text                                                    `json:"flag_name"`
-	FreezeReason       types.Text                                                    `json:"freeze_reason"`
-	FreezeReasonID     types.Int64                                                   `json:"freeze_reason_id"`
-	GoodsAmount        types.Decimal                                                 `json:"goods_amount,omitzero"`
-	GoodsCost          types.Decimal                                                 `json:"goods_cost,omitzero"`
-	GoodsCount         types.Decimal                                                 `json:"goods_count,omitzero"`
-	GoodsTypeCount     types.Decimal                                                 `json:"goods_type_count,omitzero"`
-	IDCardType         types.Int64                                                   `json:"id_card_type"`
-	InvoiceContent     types.Text                                                    `json:"invoice_content"`
-	InvoiceID          types.Int64                                                   `json:"invoice_id"`
-	InvoiceTitle       types.Text                                                    `json:"invoice_title"`
-	InvoiceType        types.Int64                                                   `json:"invoice_type"`
-	LogisticsCode      types.Text                                                    `json:"logistics_code"`
-	LogisticsName      types.Text                                                    `json:"logistics_name"`
-	LogisticsNo        types.Text                                                    `json:"logistics_no"`
-	LogisticsTypeName  types.Text                                                    `json:"logistics_type_name"`
-	Modified           types.Text                                                    `json:"modified"`
-	OtherAmount        types.Decimal                                                 `json:"other_amount,omitzero"`
-	PackageCost        types.Decimal                                                 `json:"package_cost,omitzero"`
-	PayAccount         types.Text                                                    `json:"pay_account"`
-	PayTime            types.Text                                                    `json:"pay_time"`
-	PlatformID         types.Int64                                                   `json:"platform_id"`
-	PlatformLabel      types.Text                                                    `json:"platform_label"`
-	PostAmount         types.Decimal                                                 `json:"post_amount,omitzero"`
-	PostCost           types.Decimal                                                 `json:"post_cost,omitzero"`
-	PreSyncLogisticsNo types.Text                                                    `json:"pre_sync_logistics_no"`
-	PreSyncTime        types.Text                                                    `json:"pre_sync_time"`
-	PrintRemark        types.Text                                                    `json:"print_remark"`
-	Profit             types.Decimal                                                 `json:"profit,omitzero"`
-	RawGoodsCount      types.Decimal                                                 `json:"raw_goods_count,omitzero"`
-	RawGoodsTypeCount  types.Int64                                                   `json:"raw_goods_type_count"`
-	Receivable         types.Decimal                                                 `json:"receivable,omitzero"`
-	ReceiveAccount     types.Text                                                    `json:"receive_account"`
-	ReceiverAddress    types.Text                                                    `json:"receiver_address"`
-	ReceiverArea       types.Text                                                    `json:"receiver_area"`
-	ReceiverCity       types.Int64                                                   `json:"receiver_city"`
-	ReceiverDistrict   types.Int64                                                   `json:"receiver_district"`
-	ReceiverDtb        types.Text                                                    `json:"receiver_dtb"`
-	ReceiverMobile     types.Text                                                    `json:"receiver_mobile"`
-	ReceiverName       types.Text                                                    `json:"receiver_name"`
-	ReceiverProvince   types.Int64                                                   `json:"receiver_province"`
-	ReceiverRing       types.Text                                                    `json:"receiver_ring"`
-	ReceiverTelno      types.Text                                                    `json:"receiver_telno"`
-	ReceiverZip        types.Text                                                    `json:"receiver_zip"`
-	RefundStatus       types.Int64                                                   `json:"refund_status"`
-	RemarkFlag         types.Int64                                                   `json:"remark_flag"`
-	SalesmanName       types.Text                                                    `json:"salesman_name"`
-	SettleTime         types.Text                                                    `json:"settle_time"`
-	ShopID             types.Int64                                                   `json:"shop_id"`
-	ShopName           types.Text                                                    `json:"shop_name"`
-	ShopNo             types.Text                                                    `json:"shop_no"`
-	ShopPlatformID     types.Int64                                                   `json:"shop_platform_id"`
-	ShopRemark         types.Text                                                    `json:"shop_remark"`
-	SimpleGoods        types.Text                                                    `json:"simple_goods"`
-	SingleSpecNo       types.Text                                                    `json:"single_spec_no"`
-	SrcTids            types.Text                                                    `json:"src_tids"`
-	StockoutNo         types.Text                                                    `json:"stockout_no"`
-	SubPlatformID      types.Int64                                                   `json:"sub_platform_id"`
-	Tasks              types.Text                                                    `json:"tasks"`
-	Tax                types.Decimal                                                 `json:"tax,omitzero"`
-	TaxRate            types.Decimal                                                 `json:"tax_rate,omitzero"`
-	ToDeliverTime      types.Text                                                    `json:"to_deliver_time"`
-	TradeFrom          types.Int64                                                   `json:"trade_from"`
-	TradeID            types.Int64                                                   `json:"trade_id"`
-	TradeLabel         types.Text                                                    `json:"trade_label"`
-	TradeNo            types.Text                                                    `json:"trade_no"`
-	TradeStatus        types.Int64                                                   `json:"trade_status"`
-	TradeTime          types.Text                                                    `json:"trade_time"`
-	TradeType          types.Int64                                                   `json:"trade_type"`
-	VersionID          types.Int64                                                   `json:"version_id"`
-	WarehouseNo        types.Text                                                    `json:"warehouse_no"`
-	WarehouseType      types.Int64                                                   `json:"warehouse_type"`
-	WarningFlag        types.Text                                                    `json:"warning_flag"`
-	Weight             types.Decimal                                                 `json:"weight,omitzero"`
+	// 异常订单原因（位运算）:2、修改地址4、修改发票8、更换仓库16、修改备注32、更换货品128、拦截赠品256、拦截换货512、买家留言变化1024、拦截平台已发货
+	BadReason types.Int64 `json:"bad_reason"`
+	// 买家留言
+	BuyerMessage types.Text `json:"buyer_message"`
+	// 客户网名, （仅自有平台及线下平台返回，其他平台均不返回）
+	BuyerNick types.Text `json:"buyer_nick"`
+	// 审核人
+	CheckerName types.Text `json:"checker_name"`
+	// 签出人
+	CheckouterName types.Text `json:"checkouter_name"`
+	// COD金额，货到付款金额/COD金额
+	CodAmount types.Decimal `json:"cod_amount,omitzero"`
+	// 佣金
+	Commission types.Decimal `json:"commission,omitzero"`
+	// 发货时间
+	ConsignTime types.Text `json:"consign_time"`
+	// 递交时间
+	Created types.Text `json:"created"`
+	// 客服备注
+	CsRemark types.Text `json:"cs_remark"`
+	// 币种
+	Currency types.Text `json:"currency"`
+	// 客户姓名
+	CustomerName types.Text `json:"customer_name"`
+	// 客户编码
+	CustomerNo types.Text `json:"customer_no"`
+	// 客户唯一编码（客户端V1.5.7.4及以上版本支持）
+	CustomerUniqueID types.Text `json:"customer_unique_id"`
+	// 计划发货时间
+	DelayToTime types.Text `json:"delay_to_time"`
+	// 发货条件:1、款到发货 2、货到付款(包含部分货到付款) 3、分期付款
+	DeliveryTerm types.Int64 `json:"delivery_term"`
+	// 订单明细
+	DetailList []TradeQueryQueryHistoryWithDetailDataOrderItemDetailListItem `json:"detail_list"`
+	// 优惠
+	Discount types.Decimal `json:"discount,omitzero"`
+	// 订单结束时间
+	EndTime types.Text `json:"end_time"`
+	// 买家COD费用
+	ExtCodFee types.Decimal `json:"ext_cod_fee,omitzero"`
+	// 财审人
+	FcheckerName types.Text `json:"fchecker_name"`
+	// 分销商昵称
+	FenxiaoNick types.Text `json:"fenxiao_nick"`
+	// 分销商编号
+	FenxiaoNickNo types.Text `json:"fenxiao_nick_no"`
+	// 分销原始单号（无长度限制）
+	FenxiaoTid types.Text `json:"fenxiao_tid"`
+	// 分销类别:0、非分销订单1、代销2、经销
+	FenxiaoType types.Int64 `json:"fenxiao_type"`
+	// 标记 ID
+	FlagID types.Int64 `json:"flag_id"`
+	// 标记名称
+	FlagName types.Text `json:"flag_name"`
+	// 冻结原因
+	FreezeReason types.Text `json:"freeze_reason"`
+	// 冻结原因 ID
+	FreezeReasonID types.Int64 `json:"freeze_reason_id"`
+	// 货品总额
+	GoodsAmount types.Decimal `json:"goods_amount,omitzero"`
+	// 预估货品成本
+	GoodsCost types.Decimal `json:"goods_cost,omitzero"`
+	// 货品总量
+	GoodsCount types.Decimal `json:"goods_count,omitzero"`
+	// 货品种类数
+	GoodsTypeCount types.Decimal `json:"goods_type_count,omitzero"`
+	// 证件类别
+	IDCardType types.Int64 `json:"id_card_type"`
+	// 发票内容
+	InvoiceContent types.Text `json:"invoice_content"`
+	// 发票ID(自增生成)，0代表没有发票或已取消/已冲红
+	InvoiceID types.Int64 `json:"invoice_id"`
+	// 发票抬头
+	InvoiceTitle types.Text `json:"invoice_title"`
+	// 发票类别:0、不需要1、普通发票2、普通增值税发票3、专用增值税发票
+	InvoiceType types.Int64 `json:"invoice_type"`
+	// 物流公司编号
+	LogisticsCode types.Text `json:"logistics_code"`
+	// 物流公司名称
+	LogisticsName types.Text `json:"logistics_name"`
+	// 物流单号
+	LogisticsNo types.Text `json:"logistics_no"`
+	// 物流类型
+	LogisticsTypeName types.Text `json:"logistics_type_name"`
+	// 修改时间
+	Modified types.Text `json:"modified"`
+	// 其它费用
+	OtherAmount types.Decimal `json:"other_amount,omitzero"`
+	// 包装成本（计划成本）
+	PackageCost types.Decimal `json:"package_cost,omitzero"`
+	// 平台支付帐号, （仅自有平台及线下平台返回，其他平台均不返回）
+	PayAccount types.Text `json:"pay_account"`
+	// 付款时间
+	PayTime types.Text `json:"pay_time"`
+	// 平台ID
+	PlatformID types.Int64 `json:"platform_id"`
+	// 平台标签（客户端V1.5.6.8及以上版本返回）
+	PlatformLabel types.Text `json:"platform_label"`
+	// 邮资（买家支付邮费）
+	PostAmount types.Decimal `json:"post_amount,omitzero"`
+	// 预估邮资成本
+	PostCost types.Decimal `json:"post_cost,omitzero"`
+	// 预物流同步单号
+	PreSyncLogisticsNo types.Text `json:"pre_sync_logistics_no"`
+	// 预物流同步时间
+	PreSyncTime types.Text `json:"pre_sync_time"`
+	// 打印备注
+	PrintRemark types.Text `json:"print_remark"`
+	// 预估毛利
+	Profit types.Decimal `json:"profit,omitzero"`
+	// 原始货品数量
+	RawGoodsCount types.Decimal `json:"raw_goods_count,omitzero"`
+	// 原始货品种类数
+	RawGoodsTypeCount types.Int64 `json:"raw_goods_type_count"`
+	// 应收金额
+	Receivable types.Decimal `json:"receivable,omitzero"`
+	// 收款账户，手工建单页面收款账户
+	ReceiveAccount types.Text `json:"receive_account"`
+	// 地址，收件人地址, （仅自有平台及线下平台返回，其他平台均不返回）
+	ReceiverAddress types.Text `json:"receiver_address"`
+	// 省市县
+	ReceiverArea types.Text `json:"receiver_area"`
+	// 城市 ID，可参考城市代码表
+	ReceiverCity types.Int64 `json:"receiver_city"`
+	// 地区 ID，可参考城市代码表
+	ReceiverDistrict types.Int64 `json:"receiver_district"`
+	// 大头笔
+	ReceiverDtb types.Text `json:"receiver_dtb"`
+	// 手机, （仅自有平台及线下平台返回，其他平台均不返回）
+	ReceiverMobile types.Text `json:"receiver_mobile"`
+	// 收货人/收件人, （仅自有平台及线下平台返回，其他平台均不返回）
+	ReceiverName types.Text `json:"receiver_name"`
+	// 省份 ID，可参考城市代码表
+	ReceiverProvince types.Int64 `json:"receiver_province"`
+	// 京东几环
+	ReceiverRing types.Text `json:"receiver_ring"`
+	// 固话, （仅自有平台及线下平台返回，其他平台均不返回）
+	ReceiverTelno types.Text `json:"receiver_telno"`
+	// 邮编
+	ReceiverZip types.Text `json:"receiver_zip"`
+	// 退款状态:0、无退款1、申请退款2、部分退款3、全部退款
+	RefundStatus types.Int64 `json:"refund_status"`
+	// 标旗（1 红、2 黄、3 绿、4 蓝、5 紫 ）
+	RemarkFlag types.Int64 `json:"remark_flag"`
+	// 业务员
+	SalesmanName types.Text `json:"salesman_name"`
+	// 订单结算时间
+	SettleTime types.Text `json:"settle_time"`
+	// 店铺 ID
+	ShopID types.Int64 `json:"shop_id"`
+	// 店铺名称
+	ShopName types.Text `json:"shop_name"`
+	// 店铺编号
+	ShopNo types.Text `json:"shop_no"`
+	// 店铺平台 ID
+	ShopPlatformID types.Int64 `json:"shop_platform_id"`
+	// 店铺备注
+	ShopRemark types.Text `json:"shop_remark"`
+	// 货品摘要
+	SimpleGoods types.Text `json:"simple_goods"`
+	// 货品商家编码，单一货品商家编码,多种货品为空,组合装时为组合装编码
+	SingleSpecNo types.Text `json:"single_spec_no"`
+	// 原始单号，如果有多个，以","分隔，且以增序排列,不重复,过长将被裁剪
+	SrcTids types.Text `json:"src_tids"`
+	// 出库单号（系统产生的出库单号）
+	StockoutNo types.Text `json:"stockout_no"`
+	// 子平台 ID
+	SubPlatformID types.Int64 `json:"sub_platform_id"`
+	// 订单便签
+	Tasks types.Text `json:"tasks"`
+	// 税额
+	Tax types.Decimal `json:"tax,omitzero"`
+	// 税率
+	TaxRate types.Decimal `json:"tax_rate,omitzero"`
+	// 送货时间
+	ToDeliverTime types.Text `json:"to_deliver_time"`
+	// 订单来源:1、API抓单2、手工建单3、导入4、复制订单5、接口推送6、补发订单7、PDA选货开单
+	TradeFrom types.Int64 `json:"trade_from"`
+	// 订单唯一键
+	TradeID types.Int64 `json:"trade_id"`
+	// 订单标签
+	TradeLabel types.Text `json:"trade_label"`
+	// 订单号
+	TradeNo types.Text `json:"trade_no"`
+	// 订单状态
+	TradeStatus types.Int64 `json:"trade_status"`
+	// 下单时间
+	TradeTime types.Text `json:"trade_time"`
+	// 订单类型:1、网店销售2、线下订单3、售后换货4、批发业务7、现款销售8、分销101、自定义类型一102、自定义类型二103、自定义类型三104、自定义类型四105、自定义类型五106、自定义类型六
+	TradeType types.Int64 `json:"trade_type"`
+	// 版本号
+	VersionID types.Int64 `json:"version_id"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
+	// 仓库类型:1、普通仓库,大于1为委外仓库(如京东仓储,物流宝等)
+	WarehouseType types.Int64 `json:"warehouse_type"`
+	// 内置标记，订单管理页面内置标记
+	WarningFlag types.Text `json:"warning_flag"`
+	// 预估称重kg
+	Weight types.Decimal `json:"weight,omitzero"`
 }
 
 type TradeQueryQueryHistoryWithDetailData struct {
-	Order      []TradeQueryQueryHistoryWithDetailDataOrderItem `json:"order"`
-	TotalCount types.Int64                                     `json:"total_count"`
+	// 单据数据，订单相关数据
+	Order []TradeQueryQueryHistoryWithDetailDataOrderItem `json:"order"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type TradeQueryQueryHistoryWithDetailResponse = types.Response[TradeQueryQueryHistoryWithDetailData]
 
 // TradeQueryQueryHistoryWithDetail 历史订单查询 (sales.TradeQuery.queryHistoryWithDetail)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=sales.TradeQuery.queryHistoryWithDetail
 func (s *Service) TradeQueryQueryHistoryWithDetail(ctx context.Context, request TradeQueryQueryHistoryWithDetailRequest, pager types.Pager) (*TradeQueryQueryHistoryWithDetailResponse, error) {
 	return api.Call[TradeQueryQueryHistoryWithDetailData](ctx, s.client, "sales.TradeQuery.queryHistoryWithDetail", &pager, request)
 }

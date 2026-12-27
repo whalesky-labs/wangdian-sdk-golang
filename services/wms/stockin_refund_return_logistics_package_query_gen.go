@@ -10,44 +10,73 @@ import (
 )
 
 type StockinRefundReturnLogisticsPackageQueryRequest struct {
-	EndTime       string `json:"endTime"`
-	LogisticsNo   string `json:"logistics_no,omitzero"`
-	StartTime     string `json:"startTime"`
+	// 结束时间
+	EndTime string `json:"endTime"`
+	// 物流单号（当传入物流单号，其他不校验）
+	LogisticsNo string `json:"logistics_no,omitzero"`
+	// 开始时间
+	StartTime string `json:"startTime"`
+	// 入库单状态，-2待处理，10已取消，20编辑者，30待审核，37待质检，40质检待确认，80已完成
 	StockinStatus *int64 `json:"stockin_status,omitzero"`
 }
 
 type StockinRefundReturnLogisticsPackageQueryDataRecordItem struct {
-	CheckTime           types.Text  `json:"check_time"`
-	Created             types.Text  `json:"created"`
-	FlagName            types.Text  `json:"flag_name"`
-	IsDisabled          types.Text  `json:"is_disabled"`
-	LogisticsID         types.Text  `json:"logistics_id"`
-	LogisticsName       types.Text  `json:"logistics_name"`
-	LogisticsNo         types.Text  `json:"logistics_no"`
-	OperatorID          types.Text  `json:"operator_id"`
-	OperatorName        types.Text  `json:"operator_name"`
-	PreStockinNo        types.Text  `json:"pre_stockin_no"`
-	PreStockinStatus    types.Int64 `json:"pre_stockin_status"`
-	RecID               types.Int64 `json:"rec_id"`
-	RefundNo            types.Text  `json:"refund_no"`
-	RefundRemark        types.Text  `json:"refund_remark"`
-	RefundStatus        types.Int64 `json:"refund_status"`
+	// 入库单审核日期 格式：yyyy-MM-dd HH:mm:ss
+	CheckTime types.Text `json:"check_time"`
+	// 创建日期，创建时间 格式：yyyy-MM-dd HH:mm:ss
+	Created types.Text `json:"created"`
+	// 入库标记
+	FlagName types.Text `json:"flag_name"`
+	// 是否停用
+	IsDisabled types.Text `json:"is_disabled"`
+	// 物流 ID
+	LogisticsID types.Text `json:"logistics_id"`
+	// 物流公司名称
+	LogisticsName types.Text `json:"logistics_name"`
+	// 物流单号
+	LogisticsNo types.Text `json:"logistics_no"`
+	// 操作员 ID
+	OperatorID types.Text `json:"operator_id"`
+	// 操作人员
+	OperatorName types.Text `json:"operator_name"`
+	// 预入库单号
+	PreStockinNo types.Text `json:"pre_stockin_no"`
+	// 预入库状态，-2待处理，10已取消，20编辑者，30待审核，37待质检，40质检待确认，80已完成
+	PreStockinStatus types.Int64 `json:"pre_stockin_status"`
+	// 物流单唯一键，物流单唯一主键
+	RecID types.Int64 `json:"rec_id"`
+	// 退换单号
+	RefundNo types.Text `json:"refund_no"`
+	// 备注
+	RefundRemark types.Text `json:"refund_remark"`
+	// 退换单状态，处理状态 10已取消 20待审核 30已同意 40已拒绝 50待财审 60待收货 70部分到货 80待结算 90已完成
+	RefundStatus types.Int64 `json:"refund_status"`
+	// 退换单入库状态，入库状态0未入库1待入库2部分入库3全部入库4终止入库(停止等待)
 	RefundStockinStatus types.Int64 `json:"refund_stockin_status"`
-	StockinNo           types.Text  `json:"stockin_no"`
-	StockinOperatorID   types.Text  `json:"stockin_operator_id"`
-	StockinOperatorName types.Text  `json:"stockin_operator_name"`
-	StockinStatus       types.Int64 `json:"stockin_status"`
-	StockinTime         types.Text  `json:"stockin_time"`
+	// 入库单号
+	StockinNo types.Text `json:"stockin_no"`
+	// 入库操作员 ID
+	StockinOperatorID types.Text `json:"stockin_operator_id"`
+	// 入库人
+	StockinOperatorName types.Text `json:"stockin_operator_name"`
+	// 入库状态，-2待处理，10已取消，20编辑者，30待审核，37待质检，40质检待确认，80已完成
+	StockinStatus types.Int64 `json:"stockin_status"`
+	// 首次拆包时间 格式：yyyy-MM-dd HH:mm:ss
+	StockinTime types.Text `json:"stockin_time"`
 }
 
 type StockinRefundReturnLogisticsPackageQueryData struct {
-	Record     []StockinRefundReturnLogisticsPackageQueryDataRecordItem `json:"record"`
-	TotalCount types.Int64                                              `json:"total_count"`
+	// 数据节点
+	Record []StockinRefundReturnLogisticsPackageQueryDataRecordItem `json:"record"`
+	// 总条数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockinRefundReturnLogisticsPackageQueryResponse = types.Response[StockinRefundReturnLogisticsPackageQueryData]
 
 // StockinRefundReturnLogisticsPackageQuery 退货物流包裹查询 (wms.stockin.Refund.returnLogisticsPackageQuery)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockin.Refund.returnLogisticsPackageQuery
 func (s *Service) StockinRefundReturnLogisticsPackageQuery(ctx context.Context, request StockinRefundReturnLogisticsPackageQueryRequest, pager types.Pager) (*StockinRefundReturnLogisticsPackageQueryResponse, error) {
 	return api.Call[StockinRefundReturnLogisticsPackageQueryData](ctx, s.client, "wms.stockin.Refund.returnLogisticsPackageQuery", &pager, request)
 }

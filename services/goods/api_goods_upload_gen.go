@@ -10,31 +10,47 @@ import (
 )
 
 type ApiGoodsUploadRequestGoodsListItem struct {
-	GoodsID   string        `json:"goods_id,omitzero"`
-	GoodsName string        `json:"goods_name,omitzero"`
-	GoodsNo   string        `json:"goods_no,omitzero"`
-	PicURL    string        `json:"pic_url,omitzero"`
-	Price     types.Decimal `json:"price,omitzero"`
-	SpecID    string        `json:"spec_id,omitzero"`
-	SpecName  string        `json:"spec_name,omitzero"`
-	SpecNo    string        `json:"spec_no,omitzero"`
-	Status    *int64        `json:"status,omitzero"`
-	StockNum  types.Decimal `json:"stock_num,omitzero"`
+	// 货品ID，平台货品ID, 不传默认为空
+	GoodsID string `json:"goods_id,omitzero"`
+	// 货品名称，平台货品名称, 不传默认为空
+	GoodsName string `json:"goods_name,omitzero"`
+	// 平台货品编号, 不传默认为空
+	GoodsNo string `json:"goods_no,omitzero"`
+	// 图片url, 不传默认为空
+	PicURL string `json:"pic_url,omitzero"`
+	// 平台售价，不传默认为0
+	Price types.Decimal `json:"price,omitzero"`
+	// 规格ID，平台规格ID, 不传默认为空
+	SpecID string `json:"spec_id,omitzero"`
+	// 规格名称，平台规格名称, 不传默认为空
+	SpecName string `json:"spec_name,omitzero"`
+	// 平台规格编码, 不传默认为空
+	SpecNo string `json:"spec_no,omitzero"`
+	// 状态，0：删除1：在架2：下架不传默认1
+	Status *int64 `json:"status,omitzero"`
+	// 库存数量，不传默认为0
+	StockNum types.Decimal `json:"stock_num,omitzero"`
 }
 
 type ApiGoodsUploadRequest struct {
+	// 平台货品明细，平台货品数据
 	GoodsList []ApiGoodsUploadRequestGoodsListItem `json:"goods_list,omitzero"`
-	ShopNo    string                               `json:"shop_no"`
+	// 店铺编号
+	ShopNo string `json:"shop_no"`
 }
 
 type ApiGoodsUploadData struct {
+	// 平台货品主键id字段，推送成功时返回平台货品主键id字段
 	RecIds []types.Int64 `json:"rec_ids"`
-	Status types.Int64   `json:"status"`
+	// 状态，响应成功则返回0
+	Status types.Int64 `json:"status"`
 }
 
 type ApiGoodsUploadResponse = types.Response[ApiGoodsUploadData]
 
 // ApiGoodsUpload 平台货品推送 (goods.ApiGoods.upload)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=goods.ApiGoods.upload
 func (s *Service) ApiGoodsUpload(ctx context.Context, request ApiGoodsUploadRequest) (*ApiGoodsUploadResponse, error) {
 	return api.Call[ApiGoodsUploadData](ctx, s.client, "goods.ApiGoods.upload", nil, request)
 }

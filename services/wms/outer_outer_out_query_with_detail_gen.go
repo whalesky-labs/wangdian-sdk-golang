@@ -10,64 +10,110 @@ import (
 )
 
 type OuterOuterOutQueryWithDetailRequest struct {
-	EndTime     string `json:"end_time"`
+	// 结束时间，上同开始时间
+	EndTime string `json:"end_time"`
+	// 物流单号
 	LogisticsNo string `json:"logistics_no,omitzero"`
-	OrderType   *int64 `json:"order_type,omitzero"`
-	OuterOutNo  string `json:"outer_out_no"`
-	StartTime   string `json:"start_time"`
-	Status      string `json:"status,omitzero"`
-	TimeType    *int64 `json:"time_type,omitzero"`
+	// 出库类型0，调整出库2，调拨出库4，盘点出库14，采购退货出库
+	OrderType *int64 `json:"order_type,omitzero"`
+	// 出库单号
+	OuterOutNo string `json:"outer_out_no"`
+	// 开始时间，起始时间，若无出库单编号，则为必填
+	StartTime string `json:"start_time"`
+	// 状态，用逗号分隔开数字的字符串，状态码10，已取消20，编辑中30，待审核40，待结算50，已完成
+	Status string `json:"status,omitzero"`
+	// 时间类型，时间判断的类型，1为建单时间，2为修改时间，默认为建单时间
+	TimeType *int64 `json:"time_type,omitzero"`
+	// 仓库编号，出库仓库编号
 	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type OuterOuterOutQueryWithDetailDataOrderItemDetailListItem struct {
-	AuxUnitName  types.Text    `json:"aux_unit_name"`
-	Barcode      types.Text    `json:"barcode"`
-	BaseUnitName types.Text    `json:"base_unit_name"`
-	BatchNo      types.Text    `json:"batch_no"`
-	Defect       types.Bool    `json:"defect"`
-	ExpireDate   types.Text    `json:"expire_date"`
-	GoodsName    types.Text    `json:"goods_name"`
-	GoodsNo      types.Text    `json:"goods_no"`
-	GoodsType    types.Int64   `json:"goods_type"`
-	Num          types.Decimal `json:"num,omitzero"`
-	Num2         types.Decimal `json:"num2,omitzero"`
-	RecID        types.Int64   `json:"rec_id"`
-	Remark       types.Text    `json:"remark"`
-	SpecCode     types.Text    `json:"spec_code"`
-	SpecName     types.Text    `json:"spec_name"`
-	SpecNo       types.Text    `json:"spec_no"`
-	UnitRatio    types.Decimal `json:"unit_ratio,omitzero"`
+	// 辅助单位
+	AuxUnitName types.Text `json:"aux_unit_name"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 单位
+	BaseUnitName types.Text `json:"base_unit_name"`
+	// 批次号
+	BatchNo types.Text `json:"batch_no"`
+	// 是否残次品，true：残次品false：正品
+	Defect types.Bool `json:"defect"`
+	// 有效期，格式：yyyy-MM-dd HH:mm:ss
+	ExpireDate types.Text `json:"expire_date"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编码
+	GoodsNo types.Text `json:"goods_no"`
+	// 货品类别，0: 其他1: 销售货品2: 原料3: 包材4: 周转材料5: 虚拟产品6: 固定字长8: 入库装箱9: 周期送货品
+	GoodsType types.Int64 `json:"goods_type"`
+	// 出库数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 辅助数量
+	Num2 types.Decimal `json:"num2,omitzero"`
+	// 调整出库单明细 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 换算系数
+	UnitRatio types.Decimal `json:"unit_ratio,omitzero"`
 }
 
 type OuterOuterOutQueryWithDetailDataOrderItem struct {
-	Created        types.Text                                                `json:"created"`
-	CreatorName    types.Text                                                `json:"creator_name"`
-	DetailList     []OuterOuterOutQueryWithDetailDataOrderItemDetailListItem `json:"detail_list"`
-	GoodsCount     types.Decimal                                             `json:"goods_count,omitzero"`
-	GoodsTypeCount types.Int64                                               `json:"goods_type_count"`
-	LogisticsName  types.Text                                                `json:"logistics_name"`
-	LogisticsNo    types.Text                                                `json:"logistics_no"`
-	Modified       types.Text                                                `json:"modified"`
-	OuterOutNo     types.Text                                                `json:"outer_out_no"`
-	Reason         types.Text                                                `json:"reason"`
-	RecID          types.Int64                                               `json:"rec_id"`
-	Remark         types.Text                                                `json:"remark"`
-	SrcOrderNo     types.Text                                                `json:"src_order_no"`
-	SrcOrderType   types.Int64                                               `json:"src_order_type"`
-	Status         types.Int64                                               `json:"status"`
-	WarehouseName  types.Text                                                `json:"warehouse_name"`
-	WarehouseNo    types.Text                                                `json:"warehouse_no"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 建单人
+	CreatorName types.Text `json:"creator_name"`
+	// 出库单明细信息
+	DetailList []OuterOuterOutQueryWithDetailDataOrderItemDetailListItem `json:"detail_list"`
+	// 货品数量
+	GoodsCount types.Decimal `json:"goods_count,omitzero"`
+	// 货品种类数
+	GoodsTypeCount types.Int64 `json:"goods_type_count"`
+	// 物流公司名称
+	LogisticsName types.Text `json:"logistics_name"`
+	// 物流单号
+	LogisticsNo types.Text `json:"logistics_no"`
+	// 最后修改时间
+	Modified types.Text `json:"modified"`
+	// 出库单号
+	OuterOutNo types.Text `json:"outer_out_no"`
+	// 出库原因
+	Reason types.Text `json:"reason"`
+	// 调整出库单 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 出库单源单号
+	SrcOrderNo types.Text `json:"src_order_no"`
+	// 出库单源单据类型，0，调整出库2，调拨出库4，盘点出库14，采购退货出库
+	SrcOrderType types.Int64 `json:"src_order_type"`
+	// 出库单状态，10，已取消20，编辑中30，待审核40，待结算50，已完成
+	Status types.Int64 `json:"status"`
+	// 仓库名称，出库的仓库名称
+	WarehouseName types.Text `json:"warehouse_name"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type OuterOuterOutQueryWithDetailData struct {
-	Order      []OuterOuterOutQueryWithDetailDataOrderItem `json:"order"`
-	TotalCount types.Int64                                 `json:"total_count"`
+	// 调整出库单数据
+	Order []OuterOuterOutQueryWithDetailDataOrderItem `json:"order"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type OuterOuterOutQueryWithDetailResponse = types.Response[OuterOuterOutQueryWithDetailData]
 
 // OuterOuterOutQueryWithDetail 外仓调整出库单查询 (wms.outer.OuterOut.queryWithDetail)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.outer.OuterOut.queryWithDetail
 func (s *Service) OuterOuterOutQueryWithDetail(ctx context.Context, request OuterOuterOutQueryWithDetailRequest, pager types.Pager) (*OuterOuterOutQueryWithDetailResponse, error) {
 	return api.Call[OuterOuterOutQueryWithDetailData](ctx, s.client, "wms.outer.OuterOut.queryWithDetail", &pager, request)
 }

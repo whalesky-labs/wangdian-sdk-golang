@@ -10,57 +10,96 @@ import (
 )
 
 type PurchaseReturnCreateOrderRequestOrderInfo struct {
-	CheckFailCancel   *int64        `json:"check_fail_cancel,omitzero"`
-	Contact           string        `json:"contact,omitzero"`
-	ForceCheckAddress *int64        `json:"force_check_address,omitzero"`
-	LogisticsNo       string        `json:"logistics_no,omitzero"`
-	OtherFee          types.Decimal `json:"other_fee,omitzero"`
-	OuterNo           string        `json:"outer_no"`
-	PostFee           types.Decimal `json:"post_fee,omitzero"`
-	Prop1             string        `json:"prop1,omitzero"`
-	Prop2             string        `json:"prop2,omitzero"`
-	ProviderNo        string        `json:"provider_no"`
-	ReceiveAddress    string        `json:"receive_address,omitzero"`
-	ReceiveCity       string        `json:"receive_city,omitzero"`
-	ReceiveDistrict   string        `json:"receive_district,omitzero"`
-	ReceiveProvince   string        `json:"receive_province,omitzero"`
-	RefPurchaseNos    []string      `json:"ref_purchase_nos,omitzero"`
-	Remark            string        `json:"remark,omitzero"`
-	StockValidateMode *int64        `json:"stock_validate_mode,omitzero"`
-	Telno             string        `json:"telno,omitzero"`
-	WarehouseNo       string        `json:"warehouse_no"`
+	// 审核失败是否取消单据，0：不取消1：审核失败后取消默认0
+	CheckFailCancel *int64 `json:"check_fail_cancel,omitzero"`
+	// 联系人（若未传该参数，使用供应商默认的联系人）
+	Contact string `json:"contact,omitzero"`
+	// 是否强制校验地址，0否 （默认值）1是 （没传省市区编码， 按照address解析编码， 解析失败会报错）
+	ForceCheckAddress *int64 `json:"force_check_address,omitzero"`
+	// 物流公司编号，ERP内维护的采购业务类型的物流公司编号
+	LogisticsNo string `json:"logistics_no,omitzero"`
+	// 其他费用
+	OtherFee types.Decimal `json:"other_fee,omitzero"`
+	// 外部单号（创建成功后作为系统退货单号）
+	OuterNo string `json:"outer_no"`
+	// 邮费
+	PostFee types.Decimal `json:"post_fee,omitzero"`
+	// 自定义属性1
+	Prop1 string `json:"prop1,omitzero"`
+	// 自定义属性2
+	Prop2 string `json:"prop2,omitzero"`
+	// 供应商编号
+	ProviderNo string `json:"provider_no"`
+	// 收件地址（当省份、城市、区域、地址字段皆为空时，默认使用供应商的省市区及地址信息）
+	ReceiveAddress string `json:"receive_address,omitzero"`
+	// 市编码，可以查看城市代码表（当省份、城市、区域、地址字段皆为空时，默认使用供应商的省市区及地址信息）
+	ReceiveCity string `json:"receive_city,omitzero"`
+	// 区编码，可以查看城市代码表（当省份、城市、区域、地址字段皆为空时，默认使用供应商的省市区及地址信息）
+	ReceiveDistrict string `json:"receive_district,omitzero"`
+	// 省编码，可以查看城市代码表，（当省份、城市、区域、地址字段皆为空时，默认使用供应商的省市区及地址信息）
+	ReceiveProvince string `json:"receive_province,omitzero"`
+	// 引用的采购单号，采购单状态要大于已审核
+	RefPurchaseNos []string `json:"ref_purchase_nos,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 创建时校验库存，0创建校验库存1审核校验库存，默认12创建单据默认按最大可用库存创建单据
+	StockValidateMode *int64 `json:"stock_validate_mode,omitzero"`
+	// 联系电话（若未传该参数，使用供应商默认的电话）
+	Telno string `json:"telno,omitzero"`
+	// 仓库编码
+	WarehouseNo string `json:"warehouse_no"`
 }
 
 type PurchaseReturnCreateOrderRequestDetailListItem struct {
-	BatchNo    string        `json:"batch_no,omitzero"`
-	Defect     *bool         `json:"defect,omitzero"`
-	Discount   types.Decimal `json:"discount,omitzero"`
-	ExpireDate string        `json:"expire_date,omitzero"`
-	Num        types.Decimal `json:"num"`
-	Price      types.Decimal `json:"price,omitzero"`
-	Prop1      string        `json:"prop1,omitzero"`
-	Prop2      string        `json:"prop2,omitzero"`
-	Remark     string        `json:"remark,omitzero"`
-	SpecNo     string        `json:"spec_no"`
-	TaxPrice   types.Decimal `json:"tax_price,omitzero"`
-	TaxRate    types.Decimal `json:"tax_rate,omitzero"`
-	UnitName   string        `json:"unit_name,omitzero"`
+	// 批次号
+	BatchNo string `json:"batch_no,omitzero"`
+	// 是否残次品true:残次品false:正品
+	Defect *bool `json:"defect,omitzero"`
+	// 折扣字段，默认值为1，1代表原价，无折扣；假设需要折扣为一折时，可将字段值传为0.1，同理，折扣为5折时，传值0.5；折扣为八折时，传值0.8，以此类推
+	Discount types.Decimal `json:"discount,omitzero"`
+	// 有效期：样例:2020-04-20 00:00:00
+	ExpireDate string `json:"expire_date,omitzero"`
+	// 退货数量
+	Num types.Decimal `json:"num"`
+	// 单价，不传为默认值0
+	Price types.Decimal `json:"price,omitzero"`
+	// 采购退货明细自定义属性1
+	Prop1 string `json:"prop1,omitzero"`
+	// 采购退货明细自定义属性2
+	Prop2 string `json:"prop2,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
+	// 税后金额
+	TaxPrice types.Decimal `json:"tax_price,omitzero"`
+	// 税率，不传默认值0
+	TaxRate types.Decimal `json:"tax_rate,omitzero"`
+	// 基本单位，退货单位（辅助单位）
+	UnitName string `json:"unit_name,omitzero"`
 }
 
 type PurchaseReturnCreateOrderRequest struct {
-	OrderInfo  PurchaseReturnCreateOrderRequestOrderInfo
+	// 采购退货单单据信息
+	OrderInfo PurchaseReturnCreateOrderRequestOrderInfo
+	// 采购退货单明细信息
 	DetailList []PurchaseReturnCreateOrderRequestDetailListItem
-	IsCheck    bool
+	// 是否审核
+	IsCheck bool
 }
 
 type PurchaseReturnCreateOrderData struct {
-	Message types.Text  `json:"message"`
-	Status  types.Int64 `json:"status"`
+	// 返回信息，如果创建/修改成功message内容为OK,否则为错误信息
+	Message types.Text `json:"message"`
+	// 状态码，0：操作全部成功20：审核失败
+	Status types.Int64 `json:"status"`
 }
 
 type PurchaseReturnCreateOrderResponse = types.Response[PurchaseReturnCreateOrderData]
 
 // PurchaseReturnCreateOrder 采购退货单新建 (purchase.PurchaseReturn.createOrder)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=purchase.PurchaseReturn.createOrder
 func (s *Service) PurchaseReturnCreateOrder(ctx context.Context, request PurchaseReturnCreateOrderRequest) (*PurchaseReturnCreateOrderResponse, error) {
 	return api.Call[PurchaseReturnCreateOrderData](ctx, s.client, "purchase.PurchaseReturn.createOrder", nil, request.OrderInfo, request.DetailList, request.IsCheck)
 }

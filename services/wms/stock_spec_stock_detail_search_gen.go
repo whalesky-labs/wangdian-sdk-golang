@@ -10,30 +10,45 @@ import (
 )
 
 type StockSpecStockDetailSearchRequest struct {
-	StockSpecID     int64  `json:"stock_spec_id"`
+	// 主键 ID，库存管理主键 ID 取值来源：配合库存查询接口使用，库存查询接口返回的rec_id作为该接口的入参
+	StockSpecID int64 `json:"stock_spec_id"`
+	// 主键 ID（批量），库存管理主键 ID,多个用逗号隔开 例："1,2,3,4,5" 取值来源：配合库存查询接口使用，库存查询接口返回的rec_id作为该接口的入参
 	StockSpecIDList string `json:"stock_spec_id_list"`
 }
 
 type StockSpecStockDetailSearchDataDetailListItem struct {
-	BatchNo        types.Text    `json:"batch_no"`
-	ExpireDate     types.Text    `json:"expire_date"`
-	PositionNo     types.Text    `json:"position_no"`
-	ProductionDate types.Text    `json:"production_date"`
-	ReserveNum     types.Decimal `json:"reserve_num,omitzero"`
-	StockNum       types.Decimal `json:"stock_num,omitzero"`
-	StockSpecID    types.Int64   `json:"stock_spec_id"`
-	WarehouseNo    types.Text    `json:"warehouse_no"`
-	ZoneNo         types.Text    `json:"zone_no"`
+	// 批次编号
+	BatchNo types.Text `json:"batch_no"`
+	// 有效期
+	ExpireDate types.Text `json:"expire_date"`
+	// 货位
+	PositionNo types.Text `json:"position_no"`
+	// 生产日期
+	ProductionDate types.Text `json:"production_date"`
+	// 占用库存量
+	ReserveNum types.Decimal `json:"reserve_num,omitzero"`
+	// 库存量
+	StockNum types.Decimal `json:"stock_num,omitzero"`
+	// 库存管理主键 ID
+	StockSpecID types.Int64 `json:"stock_spec_id"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
+	// 货区
+	ZoneNo types.Text `json:"zone_no"`
 }
 
 type StockSpecStockDetailSearchData struct {
+	// 数据节点
 	DetailList []StockSpecStockDetailSearchDataDetailListItem `json:"detail_list"`
-	TotalCount types.Int64                                    `json:"total_count"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockSpecStockDetailSearchResponse = types.Response[StockSpecStockDetailSearchData]
 
 // StockSpecStockDetailSearch 库存明细查询 (wms.StockSpec.stockDetailSearch)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.StockSpec.stockDetailSearch
 func (s *Service) StockSpecStockDetailSearch(ctx context.Context, request StockSpecStockDetailSearchRequest) (*StockSpecStockDetailSearchResponse, error) {
 	return api.Call[StockSpecStockDetailSearchData](ctx, s.client, "wms.StockSpec.stockDetailSearch", nil, request)
 }

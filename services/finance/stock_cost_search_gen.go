@@ -10,31 +10,47 @@ import (
 )
 
 type StockCostSearchRequest struct {
-	EndTime     string `json:"end_time"`
-	SpecNos     string `json:"spec_nos,omitzero"`
-	StartTime   string `json:"start_time"`
+	// 结束时间，结束修改时间，上同开始时间
+	EndTime string `json:"end_time"`
+	// 商家编码，多个商家编码使用英文逗号分隔
+	SpecNos string `json:"spec_nos,omitzero"`
+	// 开始时间，起始修改时间，若无仓库编号或商家编码，则为必填
+	StartTime string `json:"start_time"`
+	// 仓库编码，仓库编号
 	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type StockCostSearchDataDetailListItem struct {
-	AvgCost     types.Decimal `json:"avg_cost,omitzero"`
-	Created     types.Text    `json:"created"`
-	Defect      types.Bool    `json:"defect"`
-	Modified    types.Text    `json:"modified"`
+	// 实际成本
+	AvgCost types.Decimal `json:"avg_cost,omitzero"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 是否残次品, false: 非残次品; true: 残次品
+	Defect types.Bool `json:"defect"`
+	// 最后修改时间
+	Modified types.Text `json:"modified"`
+	// 计划成本
 	PlannedCost types.Decimal `json:"planned_cost,omitzero"`
-	Remark      types.Text    `json:"remark"`
-	SpecNo      types.Text    `json:"spec_no"`
-	WarehouseNo types.Text    `json:"warehouse_no"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type StockCostSearchData struct {
+	// 成本数据
 	DetailList []StockCostSearchDataDetailListItem `json:"detail_list"`
-	TotalCount types.Int64                         `json:"total_count"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockCostSearchResponse = types.Response[StockCostSearchData]
 
 // StockCostSearch 存货成本查询 (finance.StockCost.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=finance.StockCost.search
 func (s *Service) StockCostSearch(ctx context.Context, request StockCostSearchRequest, pager types.Pager) (*StockCostSearchResponse, error) {
 	return api.Call[StockCostSearchData](ctx, s.client, "finance.StockCost.search", &pager, request)
 }

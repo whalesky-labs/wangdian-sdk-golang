@@ -10,79 +10,140 @@ import (
 )
 
 type JitJitRefundSearchRequest struct {
-	EndTime     string `json:"end_time,omitzero"`
+	// 结束时间, yyyy-MM-dd HH:mm:ss格式
+	EndTime string `json:"end_time,omitzero"`
+	// 平台退货单号
 	JitRefundNo string `json:"jit_refund_no,omitzero"`
-	StartTime   string `json:"start_time,omitzero"`
+	// 开始时间，起始时间, yyyy-MM-dd HH:mm:ss格式
+	StartTime string `json:"start_time,omitzero"`
 }
 
 type JitJitRefundSearchDataOrderListItemDetailListItem struct {
-	Barcode       types.Text    `json:"barcode"`
-	BoxNo         types.Text    `json:"box_no"`
-	Created       types.Text    `json:"created"`
-	GoodsID       types.Int64   `json:"goods_id"`
-	GoodsName     types.Text    `json:"goods_name"`
-	GoodsNo       types.Text    `json:"goods_no"`
-	IsCheckBox    types.Text    `json:"is_check_box"`
-	JitEfundNo    types.Text    `json:"jit_efund_no"`
-	JitRefundNo   types.Text    `json:"jit_refund_no"`
-	MerchantNo    types.Text    `json:"merchant_no"`
-	Modified      types.Text    `json:"modified"`
-	Num           types.Decimal `json:"num,omitzero"`
-	PlatGoodsName types.Text    `json:"plat_goods_name"`
-	PlatSpecNum   types.Text    `json:"plat_spec_num"`
-	PoNo          types.Text    `json:"po_no"`
-	Price         types.Decimal `json:"price,omitzero"`
-	RecID         types.Int64   `json:"rec_id"`
-	Remark        types.Text    `json:"remark"`
-	ReturnReason  types.Text    `json:"return_reason"`
-	SpecCode      types.Text    `json:"spec_code"`
-	SpecID        types.Int64   `json:"spec_id"`
-	SpecName      types.Text    `json:"spec_name"`
-	SpecNo        types.Text    `json:"spec_no"`
-	StockinNum    types.Decimal `json:"stockin_num,omitzero"`
-	SuiteID       types.Int64   `json:"suite_id"`
-	SuiteNo       types.Text    `json:"suite_no"`
-	SuiteNum      types.Decimal `json:"suite_num,omitzero"`
-	TaxPrice      types.Decimal `json:"tax_price,omitzero"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 唯品会箱号
+	BoxNo types.Text `json:"box_no"`
+	// 创建时间，格式: yyyy-MM-dd HH:mm:ss
+	Created types.Text `json:"created"`
+	// 货品 ID
+	GoodsID types.Int64 `json:"goods_id"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 是否验箱
+	IsCheckBox types.Text `json:"is_check_box"`
+	// 平台退货单号
+	JitEfundNo types.Text `json:"jit_efund_no"`
+	// 平台退货单号
+	JitRefundNo types.Text `json:"jit_refund_no"`
+	// 商家编码
+	MerchantNo types.Text `json:"merchant_no"`
+	// 最后修改时间，格式: yyyy-MM-dd HH:mm:ss
+	Modified types.Text `json:"modified"`
+	// 退货数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 平台货品名称
+	PlatGoodsName types.Text `json:"plat_goods_name"`
+	// 平台规格数量
+	PlatSpecNum types.Text `json:"plat_spec_num"`
+	// PO编号
+	PoNo types.Text `json:"po_no"`
+	// 价格
+	Price types.Decimal `json:"price,omitzero"`
+	// 退货明细 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 退货原因
+	ReturnReason types.Text `json:"return_reason"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 单品 ID
+	SpecID types.Int64 `json:"spec_id"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 平台货品编码
+	SpecNo types.Text `json:"spec_no"`
+	// 入库数量
+	StockinNum types.Decimal `json:"stockin_num,omitzero"`
+	// 组合装 ID
+	SuiteID types.Int64 `json:"suite_id"`
+	// 组合装编码
+	SuiteNo types.Text `json:"suite_no"`
+	// 组合装数量
+	SuiteNum types.Decimal `json:"suite_num,omitzero"`
+	// 税后价
+	TaxPrice types.Decimal `json:"tax_price,omitzero"`
 }
 
 type JitJitRefundSearchDataOrderListItem struct {
-	Address       types.Text                                          `json:"address"`
-	City          types.Text                                          `json:"city"`
-	Country       types.Text                                          `json:"country"`
-	Created       types.Text                                          `json:"created"`
-	DetailList    []JitJitRefundSearchDataOrderListItemDetailListItem `json:"detail_list"`
-	GoodsCount    types.Decimal                                       `json:"goods_count,omitzero"`
-	GoodsType     types.Int64                                         `json:"goods_type"`
-	JitRefundNo   types.Text                                          `json:"jit_refund_no"`
-	JitWarehouse  types.Text                                          `json:"jit_warehouse"`
-	Mobile        types.Text                                          `json:"mobile"`
-	Modified      types.Text                                          `json:"modified"`
-	PayType       types.Text                                          `json:"pay_type"`
-	RecID         types.Int64                                         `json:"rec_id"`
-	Receiver      types.Text                                          `json:"receiver"`
-	RefundNo      types.Text                                          `json:"refund_no"`
-	RefundType    types.Text                                          `json:"refund_type"`
-	Region        types.Text                                          `json:"region"`
-	SelfReference types.Text                                          `json:"self_reference"`
-	ShopID        types.Int64                                         `json:"shop_id"`
-	ShopNo        types.Text                                          `json:"shop_no"`
-	State         types.Text                                          `json:"state"`
-	Status        types.Int64                                         `json:"status"`
-	Telephone     types.Text                                          `json:"telephone"`
-	Town          types.Text                                          `json:"town"`
-	WarehouseID   types.Text                                          `json:"warehouse_id"`
-	WarehouseNo   types.Text                                          `json:"warehouse_no"`
+	// 收件人地址
+	Address types.Text `json:"address"`
+	// 收件人城市
+	City types.Text `json:"city"`
+	// 收件人国家
+	Country types.Text `json:"country"`
+	// 创建时间，格式: yyyy-MM-dd HH:mm:ss
+	Created types.Text `json:"created"`
+	// 退货单明细列表
+	DetailList []JitJitRefundSearchDataOrderListItemDetailListItem `json:"detail_list"`
+	// 货品数量
+	GoodsCount types.Decimal `json:"goods_count,omitzero"`
+	// 货品种类
+	GoodsType types.Int64 `json:"goods_type"`
+	// 平台退货单号
+	JitRefundNo types.Text `json:"jit_refund_no"`
+	// 唯品会出库仓库编号
+	JitWarehouse types.Text `json:"jit_warehouse"`
+	// 收件人手机
+	Mobile types.Text `json:"mobile"`
+	// 最后修改时间，格式: yyyy-MM-dd HH:mm:ss
+	Modified types.Text `json:"modified"`
+	// 退款方式
+	PayType types.Text `json:"pay_type"`
+	// 退货单唯一键
+	RecID types.Int64 `json:"rec_id"`
+	// 收件人姓名
+	Receiver types.Text `json:"receiver"`
+	// 退货单号
+	RefundNo types.Text `json:"refund_no"`
+	// 退货类型
+	RefundType types.Text `json:"refund_type"`
+	// 收件人区县
+	Region types.Text `json:"region"`
+	// 送货方式
+	SelfReference types.Text `json:"self_reference"`
+	// 店铺主键 ID
+	ShopID types.Int64 `json:"shop_id"`
+	// 店铺编号
+	ShopNo types.Text `json:"shop_no"`
+	// 收件人省份
+	State types.Text `json:"state"`
+	// 状态5：已取消10：待递交20：递交失败25：待审核30：已审核33：待推送35：已推送40：部分入库50：已完成
+	Status types.Int64 `json:"status"`
+	// 收件人电话
+	Telephone types.Text `json:"telephone"`
+	// 收件人街道
+	Town types.Text `json:"town"`
+	// 收货仓仓库 ID（奇门自定义接口不返回）
+	WarehouseID types.Text `json:"warehouse_id"`
+	// 收货仓仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type JitJitRefundSearchData struct {
-	OrderList  []JitJitRefundSearchDataOrderListItem `json:"order_list"`
-	TotalCount types.Int64                           `json:"total_count"`
+	// 单据数据，JIT退货单相关数据
+	OrderList []JitJitRefundSearchDataOrderListItem `json:"order_list"`
+	// 总数，查询条件总数单据
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type JitJitRefundSearchResponse = types.Response[JitJitRefundSearchData]
 
 // JitJitRefundSearch JIT退货单查询 (sales.jit.JitRefund.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=sales.jit.JitRefund.search
 func (s *Service) JitJitRefundSearch(ctx context.Context, request JitJitRefundSearchRequest, pager types.Pager) (*JitJitRefundSearchResponse, error) {
 	return api.Call[JitJitRefundSearchData](ctx, s.client, "sales.jit.JitRefund.search", &pager, request)
 }

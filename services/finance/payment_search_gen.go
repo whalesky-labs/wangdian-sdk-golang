@@ -10,56 +10,94 @@ import (
 )
 
 type PaymentSearchRequest struct {
-	EndTime   string `json:"end_time"`
+	// 结束时间，上同开始时间
+	EndTime string `json:"end_time"`
+	// 开始时间，yyyy-MM-dd HH:mm:ss格式
 	StartTime string `json:"start_time"`
-	Status    *int64 `json:"status,omitzero"`
-	TimeType  *int64 `json:"time_type,omitzero"`
-	Type      *int64 `json:"type,omitzero"`
+	// 收付单状态，10: 编辑中 20: 待审核 30: 已审核 40: 已取消
+	Status *int64 `json:"status,omitzero"`
+	// 时间类型，1: 创建时间 2: 最后修改时间 默认1
+	TimeType *int64 `json:"time_type,omitzero"`
+	// 收付单类型，1: 收款 2: 付款 3: 其它收款 4: 其他付款
+	Type *int64 `json:"type,omitzero"`
 }
 
 type PaymentSearchDataOrderItemDetailListItem struct {
-	Amount         types.Decimal `json:"amount,omitzero"`
-	FeeType        types.Int64   `json:"fee_type"`
-	OperateType    types.Text    `json:"operate_type"`
-	PaymentOrderID types.Int64   `json:"payment_order_id"`
-	RecID          types.Int64   `json:"rec_id"`
-	ShopID         types.Int64   `json:"shop_id"`
-	ShopName       types.Text    `json:"shop_name"`
-	SrcOrderNo     types.Text    `json:"src_order_no"`
-	SrcOrderType   types.Int64   `json:"src_order_type"`
+	// 金额
+	Amount types.Decimal `json:"amount,omitzero"`
+	// 费用类型，1:货款 2:运费 3:税款 4:材料成本差异 5:其他费用
+	FeeType types.Int64 `json:"fee_type"`
+	// 审核类型
+	OperateType types.Text `json:"operate_type"`
+	// 收付单唯一 ID，对应主节点的收付单唯一ID（rec_id）字段
+	PaymentOrderID types.Int64 `json:"payment_order_id"`
+	// 明细主键ID，收款单明细行唯一主键ID
+	RecID types.Int64 `json:"rec_id"`
+	// 店铺ID，店铺主键ID
+	ShopID types.Int64 `json:"shop_id"`
+	// 店铺名称，非销售订单下返回空字符串
+	ShopName types.Text `json:"shop_name"`
+	// 业务单号
+	SrcOrderNo types.Text `json:"src_order_no"`
+	// 业务类型，1: 销售订单4: 盘点单5: 生产单10: 采购单12: 销售退货14: 采购退货20: 其它入库21: 其它出库23: 入库调整单24: 出库调整单
+	SrcOrderType types.Int64 `json:"src_order_type"`
 }
 
 type PaymentSearchDataOrderItem struct {
-	AccountID   types.Text                                 `json:"account_id"`
-	AccountNo   types.Text                                 `json:"account_no"`
-	Amount      types.Decimal                              `json:"amount,omitzero"`
-	CheckTime   types.Text                                 `json:"check_time"`
-	Created     types.Text                                 `json:"created"`
-	DetailList  []PaymentSearchDataOrderItemDetailListItem `json:"detail_list"`
-	Modified    types.Text                                 `json:"modified"`
-	ObjectName  types.Text                                 `json:"object_name"`
-	ObjectNo    types.Text                                 `json:"object_no"`
-	PayNo       types.Text                                 `json:"pay_no"`
-	PaymentNo   types.Text                                 `json:"payment_no"`
-	RecID       types.Int64                                `json:"rec_id"`
-	ReceiptID   types.Text                                 `json:"receipt_id"`
-	ReceiptName types.Text                                 `json:"receipt_name"`
-	Remark      types.Text                                 `json:"remark"`
-	Status      types.Int64                                `json:"status"`
-	TellerID    types.Text                                 `json:"teller_id"`
-	TellerName  types.Text                                 `json:"teller_name"`
-	Type        types.Int64                                `json:"type"`
-	UseAmount   types.Decimal                              `json:"use_amount,omitzero"`
+	// 收款账户 ID
+	AccountID types.Text `json:"account_id"`
+	// 账号
+	AccountNo types.Text `json:"account_no"`
+	// 金额
+	Amount types.Decimal `json:"amount,omitzero"`
+	// 审核时间
+	CheckTime types.Text `json:"check_time"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 明细列表
+	DetailList []PaymentSearchDataOrderItemDetailListItem `json:"detail_list"`
+	// 最后修改时间
+	Modified types.Text `json:"modified"`
+	// 往来名称
+	ObjectName types.Text `json:"object_name"`
+	// 往来对象编号
+	ObjectNo types.Text `json:"object_no"`
+	// 支付单号
+	PayNo types.Text `json:"pay_no"`
+	// 收付单号
+	PaymentNo types.Text `json:"payment_no"`
+	// 收付单唯一 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 收款单 ID
+	ReceiptID types.Text `json:"receipt_id"`
+	// 收支项目
+	ReceiptName types.Text `json:"receipt_name"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 状态，10: 编辑中 20: 待审核 30: 已审核 40: 已取消
+	Status types.Int64 `json:"status"`
+	// 收银员 ID
+	TellerID types.Text `json:"teller_id"`
+	// 业务员
+	TellerName types.Text `json:"teller_name"`
+	// 类型，1: 收款2: 付款 3: 其它收款 4: 其他付款
+	Type types.Int64 `json:"type"`
+	// 使用预收付款金额
+	UseAmount types.Decimal `json:"use_amount,omitzero"`
 }
 
 type PaymentSearchData struct {
-	Order      []PaymentSearchDataOrderItem `json:"order"`
-	TotalCount types.Int64                  `json:"total_count"`
+	// 单据信息
+	Order []PaymentSearchDataOrderItem `json:"order"`
+	// 总数，查询单据总条数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type PaymentSearchResponse = types.Response[PaymentSearchData]
 
 // PaymentSearch 收付款单查询 (finance.Payment.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=finance.Payment.search
 func (s *Service) PaymentSearch(ctx context.Context, request PaymentSearchRequest, pager types.Pager) (*PaymentSearchResponse, error) {
 	return api.Call[PaymentSearchData](ctx, s.client, "finance.Payment.search", &pager, request)
 }

@@ -10,40 +10,65 @@ import (
 )
 
 type StockinProcessCreateOrderRequestGoodsListItem struct {
-	BatchNo        string        `json:"batch_no,omitzero"`
-	Defect         *bool         `json:"defect,omitzero"`
-	ExpireDate     string        `json:"expire_date,omitzero"`
-	Num            types.Decimal `json:"num"`
-	PositionNo     string        `json:"position_no,omitzero"`
-	ProductionDate string        `json:"production_date,omitzero"`
-	Remark         string        `json:"remark,omitzero"`
-	SpecNo         string        `json:"spec_no"`
+	// 批次号，批次必须已存在且未停用，接口不会自动新建批次
+	BatchNo string `json:"batch_no,omitzero"`
+	// 是否残次品，默认 false（正品） true：残次品false：正品
+	Defect *bool `json:"defect,omitzero"`
+	// 有效期
+	ExpireDate string `json:"expire_date,omitzero"`
+	// 入库数量，基本单位数量，
+	Num types.Decimal `json:"num"`
+	// 货位编号，入库货位，
+	PositionNo string `json:"position_no,omitzero"`
+	// 生产日期yyyy-MM-dd（也接受 yyyy-MM-dd HH:mm:ss）
+	ProductionDate string `json:"production_date,omitzero"`
+	// 明细备注
+	Remark string `json:"remark,omitzero"`
+	// 商家编码，单品商家编码，
+	SpecNo string `json:"spec_no"`
 }
 
 type StockinProcessCreateOrderRequest struct {
-	FlagName      string                                          `json:"flag_name,omitzero"`
-	GoodsList     []StockinProcessCreateOrderRequestGoodsListItem `json:"goods_list,omitzero"`
-	GoodsType     *int64                                          `json:"goods_type,omitzero"`
-	IsCheck       *bool                                           `json:"is_check,omitzero"`
-	LogisticsCode string                                          `json:"logistics_code,omitzero"`
-	LogisticsNo   string                                          `json:"logistics_no,omitzero"`
-	OuterNo       string                                          `json:"outer_no,omitzero"`
-	ProcessNo     string                                          `json:"process_no"`
-	Remark        string                                          `json:"remark,omitzero"`
-	WarehouseNo   string                                          `json:"warehouse_no,omitzero"`
+	// 标记名称，入库单标记名称
+	FlagName string `json:"flag_name,omitzero"`
+	// 货品明细
+	GoodsList []StockinProcessCreateOrderRequestGoodsListItem `json:"goods_list,omitzero"`
+	// 入库类型，0：原料入库；1：成品入库。默认 1
+	GoodsType *int64 `json:"goods_type,omitzero"`
+	// 是否审核，默认 false。false： 编辑中；true：已审核
+	IsCheck *bool `json:"is_check,omitzero"`
+	// 物流公司编码，系统物流公司编码，且该物流公司的业务类型必须为「其它」
+	LogisticsCode string `json:"logistics_code,omitzero"`
+	// 物流单号
+	LogisticsNo string `json:"logistics_no,omitzero"`
+	// 外部单号，传入后作为入库单号
+	OuterNo string `json:"outer_no,omitzero"`
+	// 生产单号
+	ProcessNo string `json:"process_no"`
+	// 备注，单据备注
+	Remark string `json:"remark,omitzero"`
+	// 仓库编码，传值必须等于生产单入货仓库编码
+	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type StockinProcessCreateOrderData struct {
-	Message       types.Text  `json:"message"`
-	Status        types.Int64 `json:"status"`
-	StockinID     types.Int64 `json:"stockin_id"`
-	StockinNo     types.Text  `json:"stockin_no"`
+	// 接口内消息
+	Message types.Text `json:"message"`
+	// 接口内状态
+	Status types.Int64 `json:"status"`
+	// 入库单ID
+	StockinID types.Int64 `json:"stockin_id"`
+	// 入库单号
+	StockinNo types.Text `json:"stockin_no"`
+	// 入库单状态
 	StockinStatus types.Int64 `json:"stockin_status"`
 }
 
 type StockinProcessCreateOrderResponse = types.Response[StockinProcessCreateOrderData]
 
 // StockinProcessCreateOrder 生产入库单创建 (wms.stockin.Process.createOrder)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockin.Process.createOrder
 func (s *Service) StockinProcessCreateOrder(ctx context.Context, request StockinProcessCreateOrderRequest) (*StockinProcessCreateOrderResponse, error) {
 	return api.Call[StockinProcessCreateOrderData](ctx, s.client, "wms.stockin.Process.createOrder", nil, request)
 }

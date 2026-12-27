@@ -10,37 +10,53 @@ import (
 )
 
 type StockinBaseUploadSNRequestParams struct {
-	OrderType int64  `json:"order_type"`
+	// 单据类型，2：调拨入库6：生产成品入库20：其他入库
+	OrderType int64 `json:"order_type"`
+	// 入库单号
 	StockinNo string `json:"stockin_no"`
 }
 
 type StockinBaseUploadSNRequestDetailListItemSNNewListItem struct {
-	SNNo      string `json:"sn_no"`
+	// 序列号
+	SNNo string `json:"sn_no"`
+	// 序列号集合码
 	SNSuiteNo string `json:"sn_suite_no"`
 }
 
 type StockinBaseUploadSNRequestDetailListItem struct {
-	BatchNo        string                                                  `json:"batch_no,omitzero"`
-	Defect         *bool                                                   `json:"defect,omitzero"`
-	ExpireDate     string                                                  `json:"expire_date,omitzero"`
-	ProductionDate string                                                  `json:"production_date,omitzero"`
-	SNList         []string                                                `json:"sn_list,omitzero"`
-	SNNewList      []StockinBaseUploadSNRequestDetailListItemSNNewListItem `json:"sn_new_list,omitzero"`
-	SpecNo         string                                                  `json:"spec_no"`
+	// 批次编号
+	BatchNo string `json:"batch_no,omitzero"`
+	// 是否残次品，默认false
+	Defect *bool `json:"defect,omitzero"`
+	// 有效期
+	ExpireDate string `json:"expire_date,omitzero"`
+	// 生产日期
+	ProductionDate string `json:"production_date,omitzero"`
+	// sn列表
+	SNList []string `json:"sn_list,omitzero"`
+	// sn新列表sn_list和sn_new_list中有一个必传，同时传sn_list优先级高于sn_new_list
+	SNNewList []StockinBaseUploadSNRequestDetailListItemSNNewListItem `json:"sn_new_list,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
 }
 
 type StockinBaseUploadSNRequest struct {
-	Params     StockinBaseUploadSNRequestParams
+	// 单据信息
+	Params StockinBaseUploadSNRequestParams
+	// 明细信息
 	DetailList []StockinBaseUploadSNRequestDetailListItem
 }
 
 type StockinBaseUploadSNData struct {
+	// 返回信息，此字段为方便后续响应内容调整所添加，不可以作为接口响应成功的标志
 	Message types.Text `json:"message"`
 }
 
 type StockinBaseUploadSNResponse = types.Response[StockinBaseUploadSNData]
 
 // StockinBaseUploadSN 入库SN明细推送 (wms.stockin.Base.uploadSN)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockin.Base.uploadSN
 func (s *Service) StockinBaseUploadSN(ctx context.Context, request StockinBaseUploadSNRequest) (*StockinBaseUploadSNResponse, error) {
 	return api.Call[StockinBaseUploadSNData](ctx, s.client, "wms.stockin.Base.uploadSN", nil, request.Params, request.DetailList)
 }

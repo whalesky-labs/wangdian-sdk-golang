@@ -10,50 +10,82 @@ import (
 )
 
 type StockotherInPushRequestOrder struct {
-	CreatorName   string `json:"creator_name,omitzero"`
-	FlagName      string `json:"flag_name,omitzero"`
-	IsCheck       *bool  `json:"is_check,omitzero"`
+	// 制单人 (员工昵称)，如果制单人不存在默认为接口appkey
+	CreatorName string `json:"creator_name,omitzero"`
+	// 标记名称
+	FlagName string `json:"flag_name,omitzero"`
+	// 是否审核，审核传入true,不传默认false,传入false则创建的业务单为待审核状态
+	IsCheck *bool `json:"is_check,omitzero"`
+	// 物流公司编号，ERP系统内自行维护的物流公司的编号
 	LogisticsCode string `json:"logistics_code,omitzero"`
-	LogisticsNo   string `json:"logistics_no,omitzero"`
-	OuterNo       string `json:"outer_no,omitzero"`
-	Prop1         string `json:"prop1,omitzero"`
-	Prop2         string `json:"prop2,omitzero"`
-	Prop3         string `json:"prop3,omitzero"`
-	Prop4         string `json:"prop4,omitzero"`
-	Prop5         string `json:"prop5,omitzero"`
-	Prop6         string `json:"prop6,omitzero"`
-	Reason        string `json:"reason,omitzero"`
-	Remark        string `json:"remark,omitzero"`
-	WarehouseNo   string `json:"warehouse_no"`
+	// 物流单号
+	LogisticsNo string `json:"logistics_no,omitzero"`
+	// 外部单号，传入外部单号则使用外部单号作为系统内业务单号
+	OuterNo string `json:"outer_no,omitzero"`
+	// 其它入库业务单属性1，其他入库业务单属性1
+	Prop1 string `json:"prop1,omitzero"`
+	// 其它入库业务单属性2，其他入库业务单属性2
+	Prop2 string `json:"prop2,omitzero"`
+	// 其它入库业务单属性3，其他入库业务单属性3
+	Prop3 string `json:"prop3,omitzero"`
+	// 其它入库业务单属性4，其他入库业务单属性4
+	Prop4 string `json:"prop4,omitzero"`
+	// 其它入库业务单属性5，其他入库业务单属性5
+	Prop5 string `json:"prop5,omitzero"`
+	// 其它入库业务单属性6，其他入库业务单属性6
+	Prop6 string `json:"prop6,omitzero"`
+	// 入库原因 (ERP 系统预设的入库原因标识。需在「设置 → 基本设置 → 原因列表」中提前维护，传入对应值)
+	Reason string `json:"reason,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 仓库编号
+	WarehouseNo string `json:"warehouse_no"`
 }
 
 type StockotherInPushRequestOrderDetailsItem struct {
-	AuxUnitName    string        `json:"aux_unit_name,omitzero"`
-	BatchNo        string        `json:"batch_no,omitzero"`
-	Defect         *bool         `json:"defect,omitzero"`
-	ExpireDate     string        `json:"expire_date,omitzero"`
-	Num            types.Decimal `json:"num"`
-	PositionNo     string        `json:"position_no,omitzero"`
-	Price          types.Decimal `json:"price,omitzero"`
-	ProductionDate string        `json:"production_date,omitzero"`
-	Remark         string        `json:"remark,omitzero"`
-	SpecNo         string        `json:"spec_no"`
+	// 辅助单位，基本单位取值：优先取单品，单品无则取货品基本单位，辅助单位需要和基本单位有匹配关系
+	AuxUnitName string `json:"aux_unit_name,omitzero"`
+	// 批次，支持传入并创建ERP内不存在的批次信息
+	BatchNo string `json:"batch_no,omitzero"`
+	// 是否残次品，默认false
+	Defect *bool `json:"defect,omitzero"`
+	// 有效期
+	ExpireDate string `json:"expire_date,omitzero"`
+	// 数量
+	Num types.Decimal `json:"num"`
+	// 货位
+	PositionNo string `json:"position_no,omitzero"`
+	// 入库价
+	Price types.Decimal `json:"price,omitzero"`
+	// 生产日期yyyy-MM-dd例： 2024-09-01
+	ProductionDate string `json:"production_date,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
 }
 
 type StockotherInPushRequest struct {
-	Order        StockotherInPushRequestOrder
+	// 单据数据
+	Order StockotherInPushRequestOrder
+	// 单据明细
 	OrderDetails []StockotherInPushRequestOrderDetailsItem
 }
 
 type StockotherInPushData struct {
-	Message types.Text  `json:"message"`
-	OuterNo types.Text  `json:"outer_no"`
-	Status  types.Int64 `json:"status"`
+	// 返回信息，status = 0时,返回创建成功的单号;否则返回错误信息
+	Message types.Text `json:"message"`
+	// 单号，单据是在旺店通系统上创建成功，仅下发wms失败时返回业务单号
+	OuterNo types.Text `json:"outer_no"`
+	// 状态码，0：表示操作全部成功20：审核失败
+	Status types.Int64 `json:"status"`
 }
 
 type StockotherInPushResponse = types.Response[StockotherInPushData]
 
 // StockotherInPush 其它入库业务单创建 (wms.stockother.In.push)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockother.In.push
 func (s *Service) StockotherInPush(ctx context.Context, request StockotherInPushRequest) (*StockotherInPushResponse, error) {
 	return api.Call[StockotherInPushData](ctx, s.client, "wms.stockother.In.push", nil, request.Order, request.OrderDetails)
 }

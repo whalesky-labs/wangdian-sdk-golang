@@ -10,104 +10,187 @@ import (
 )
 
 type RefundRawRefundSearchHistoryRequest struct {
-	DetailMask  *int64 `json:"detail_mask,omitzero"`
-	EndTime     string `json:"end_time"`
+	// 明细掩码，0：不返回原始退款单优惠1：返回原始退款单优惠默认0
+	DetailMask *int64 `json:"detail_mask,omitzero"`
+	// 结束时间
+	EndTime string `json:"end_time"`
+	// 物流单号
 	LogisticsNo string `json:"logistics_no,omitzero"`
-	Oid         string `json:"oid,omitzero"`
-	PlatformID  *int64 `json:"platform_id,omitzero"`
-	RefundNo    string `json:"refund_no,omitzero"`
-	ShopNo      string `json:"shop_no,omitzero"`
-	StartTime   string `json:"start_time"`
-	Tid         string `json:"tid,omitzero"`
-	TimeType    int64  `json:"time_type"`
+	// 原始子单号
+	Oid string `json:"oid,omitzero"`
+	// 平台 ID
+	PlatformID *int64 `json:"platform_id,omitzero"`
+	// 原始退单号
+	RefundNo string `json:"refund_no,omitzero"`
+	// 店铺编号
+	ShopNo string `json:"shop_no,omitzero"`
+	// 开始时间
+	StartTime string `json:"start_time"`
+	// 原始单号
+	Tid string `json:"tid,omitzero"`
+	// 时间条件类型，1：修改时间2：退款时间不传按照修改时间获取数据
+	TimeType int64 `json:"time_type"`
 }
 
 type RefundRawRefundSearchHistoryDataOrderItemDetailListItem struct {
-	CreatedDate  types.Text    `json:"created_date"`
-	GoodsID      types.Text    `json:"goods_id"`
-	GoodsName    types.Text    `json:"goods_name"`
-	GoodsNo      types.Text    `json:"goods_no"`
-	ModifiedDate types.Text    `json:"modified_date"`
-	Num          types.Decimal `json:"num,omitzero"`
-	Oid          types.Text    `json:"oid"`
-	PlatformID   types.Int64   `json:"platform_id"`
-	Price        types.Decimal `json:"price,omitzero"`
-	RefundID     types.Int64   `json:"refund_id"`
-	RefundNo     types.Text    `json:"refund_no"`
-	RefundTime   types.Text    `json:"refund_time"`
-	Remark       types.Text    `json:"remark"`
-	SpecID       types.Text    `json:"spec_id"`
-	SpecName     types.Text    `json:"spec_name"`
-	SpecNo       types.Text    `json:"spec_no"`
-	Status       types.Int64   `json:"status"`
-	Tid          types.Text    `json:"tid"`
-	TotalAmount  types.Decimal `json:"total_amount,omitzero"`
-	Type         types.Int64   `json:"type"`
+	// 创建时间
+	CreatedDate types.Text `json:"created_date"`
+	// 平台货品 ID
+	GoodsID types.Text `json:"goods_id"`
+	// 平台货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 平台货品编码
+	GoodsNo types.Text `json:"goods_no"`
+	// 最后修改时间
+	ModifiedDate types.Text `json:"modified_date"`
+	// 数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 原始子单号
+	Oid types.Text `json:"oid"`
+	// 平台 ID
+	PlatformID types.Int64 `json:"platform_id"`
+	// 单价
+	Price types.Decimal `json:"price,omitzero"`
+	// 主单id或明细主键 ID
+	RefundID types.Int64 `json:"refund_id"`
+	// 原始退款单号
+	RefundNo types.Text `json:"refund_no"`
+	// 退货时间
+	RefundTime types.Text `json:"refund_time"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 平台规格 ID
+	SpecID types.Text `json:"spec_id"`
+	// 平台规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 平台规格编码
+	SpecNo types.Text `json:"spec_no"`
+	// 平台状态，1：取消退款2：已申请退款3：已同意4：待收货5：退款成功
+	Status types.Int64 `json:"status"`
+	// 原始单号
+	Tid types.Text `json:"tid"`
+	// 总金额
+	TotalAmount types.Decimal `json:"total_amount,omitzero"`
+	// 类型0：该明细取自原始退款单明细1：该明细取自原始退款单主单
+	Type types.Int64 `json:"type"`
 }
 
 type RefundRawRefundSearchHistoryDataOrderItemDiscountListItem struct {
-	Amount   types.Decimal `json:"amount,omitzero"`
-	Name     types.Text    `json:"name"`
-	Oid      types.Text    `json:"oid"`
-	RefundNo types.Text    `json:"refund_no"`
-	Tid      types.Text    `json:"tid"`
+	// 金额
+	Amount types.Decimal `json:"amount,omitzero"`
+	// 优惠名称
+	Name types.Text `json:"name"`
+	// 原始子单号
+	Oid types.Text `json:"oid"`
+	// 原始退款单号
+	RefundNo types.Text `json:"refund_no"`
+	// 原始单号
+	Tid types.Text `json:"tid"`
 }
 
 type RefundRawRefundSearchHistoryDataOrderItem struct {
-	ActualRefundAmount  types.Decimal                                               `json:"actual_refund_amount,omitzero"`
-	BuyerNick           types.Text                                                  `json:"buyer_nick"`
-	Created             types.Text                                                  `json:"created"`
-	CurrentPhaseTimeout types.Text                                                  `json:"current_phase_timeout"`
-	DetailList          []RefundRawRefundSearchHistoryDataOrderItemDetailListItem   `json:"detail_list"`
-	DiscountList        []RefundRawRefundSearchHistoryDataOrderItemDiscountListItem `json:"discount_list"`
-	GoodsID             types.Text                                                  `json:"goods_id"`
-	GoodsNo             types.Text                                                  `json:"goods_no"`
-	IsAftersale         types.Bool                                                  `json:"is_aftersale"`
-	IsExternal          types.Int64                                                 `json:"is_external"`
-	IsReject            types.Int64                                                 `json:"is_reject"`
-	LogisticsName       types.Text                                                  `json:"logistics_name"`
-	LogisticsNo         types.Text                                                  `json:"logistics_no"`
-	Modified            types.Text                                                  `json:"modified"`
-	ModifyFlag          types.Int64                                                 `json:"modify_flag"`
-	Num                 types.Decimal                                               `json:"num,omitzero"`
-	Oid                 types.Text                                                  `json:"oid"`
-	PayAccount          types.Text                                                  `json:"pay_account"`
-	PayNo               types.Text                                                  `json:"pay_no"`
-	PlatformID          types.Int64                                                 `json:"platform_id"`
-	Price               types.Decimal                                               `json:"price,omitzero"`
-	ProcessStatus       types.Int64                                                 `json:"process_status"`
-	Reason              types.Text                                                  `json:"reason"`
-	ReasonID            types.Int64                                                 `json:"reason_id"`
-	RefundAmount        types.Decimal                                               `json:"refund_amount,omitzero"`
-	RefundID            types.Int64                                                 `json:"refund_id"`
-	RefundNo            types.Text                                                  `json:"refund_no"`
-	RefundTime          types.Text                                                  `json:"refund_time"`
-	RefundVersion       types.Text                                                  `json:"refund_version"`
-	Remark              types.Text                                                  `json:"remark"`
-	ShopID              types.Int64                                                 `json:"shop_id"`
-	ShopName            types.Text                                                  `json:"shop_name"`
-	ShopNo              types.Text                                                  `json:"shop_no"`
-	ShopPlatformID      types.Int64                                                 `json:"shop_platform_id"`
-	SpecID              types.Text                                                  `json:"spec_id"`
-	SpecNo              types.Text                                                  `json:"spec_no"`
-	Status              types.Int64                                                 `json:"status"`
-	SubPlatformID       types.Int64                                                 `json:"sub_platform_id"`
-	SwapOrderID         types.Text                                                  `json:"swap_order_id"`
-	Tag                 types.Int64                                                 `json:"tag"`
-	Tid                 types.Text                                                  `json:"tid"`
-	Title               types.Text                                                  `json:"title"`
-	TotalAmount         types.Decimal                                               `json:"total_amount,omitzero"`
-	Type                types.Int64                                                 `json:"type"`
+	// 实际退款金额
+	ActualRefundAmount types.Decimal `json:"actual_refund_amount,omitzero"`
+	// 网名（仅自有平台及线下平台返回，其他平台均不返回）
+	BuyerNick types.Text `json:"buyer_nick"`
+	// 创建时间, yyyy-MM-dd HH:mm:ss格式
+	Created types.Text `json:"created"`
+	// 退款成功时间
+	CurrentPhaseTimeout types.Text `json:"current_phase_timeout"`
+	// 原始退款单明细
+	DetailList []RefundRawRefundSearchHistoryDataOrderItemDetailListItem `json:"detail_list"`
+	// 原始退款单优惠明细
+	DiscountList []RefundRawRefundSearchHistoryDataOrderItemDiscountListItem `json:"discount_list"`
+	// 平台货品 ID
+	GoodsID types.Text `json:"goods_id"`
+	// 平台货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 是否售后退款单
+	IsAftersale types.Bool `json:"is_aftersale"`
+	// 外部退款单，未经ERP处理过的订单
+	IsExternal types.Int64 `json:"is_external"`
+	// 是否拒收0：否1：是
+	IsReject types.Int64 `json:"is_reject"`
+	// 物流公司名称
+	LogisticsName types.Text `json:"logistics_name"`
+	// 物流单号
+	LogisticsNo types.Text `json:"logistics_no"`
+	// 最后修改时间, yyyy-MM-dd HH:mm:ss格式
+	Modified types.Text `json:"modified"`
+	// 修改掩码1：状态2：金额16：类型
+	ModifyFlag types.Int64 `json:"modify_flag"`
+	// 数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 原始子单号
+	Oid types.Text `json:"oid"`
+	// 支付账号（仅自有平台及线下平台返回，其他平台均不返回）
+	PayAccount types.Text `json:"pay_account"`
+	// 支付单号
+	PayNo types.Text `json:"pay_no"`
+	// 平台 ID
+	PlatformID types.Int64 `json:"platform_id"`
+	// 单价
+	Price types.Decimal `json:"price,omitzero"`
+	// 处理状态，0：待递交15：已递交20：递交失败40：已处理
+	ProcessStatus types.Int64 `json:"process_status"`
+	// 退款原因
+	Reason types.Text `json:"reason"`
+	// 退款原因关键字映射对应 ID
+	ReasonID types.Int64 `json:"reason_id"`
+	// 申请退款金额
+	RefundAmount types.Decimal `json:"refund_amount,omitzero"`
+	// 原始退款单唯一 ID
+	RefundID types.Int64 `json:"refund_id"`
+	// 原始退款单号
+	RefundNo types.Text `json:"refund_no"`
+	// 退款时间，申请退款时间, yyyy-MM-dd HH:mm:ss格式
+	RefundTime types.Text `json:"refund_time"`
+	// 退款版本
+	RefundVersion types.Text `json:"refund_version"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 店铺 ID
+	ShopID types.Int64 `json:"shop_id"`
+	// 店铺名称
+	ShopName types.Text `json:"shop_name"`
+	// 店铺编号
+	ShopNo types.Text `json:"shop_no"`
+	// 店铺平台 ID
+	ShopPlatformID types.Int64 `json:"shop_platform_id"`
+	// 平台规格 ID
+	SpecID types.Text `json:"spec_id"`
+	// 平台规格编号
+	SpecNo types.Text `json:"spec_no"`
+	// 平台状态，1：取消退款2：申请退款3：等待退货4：等待收货5：退款成功7：卖家拒绝退款
+	Status types.Int64 `json:"status"`
+	// 子平台 ID
+	SubPlatformID types.Int64 `json:"sub_platform_id"`
+	// 换货单 ID
+	SwapOrderID types.Text `json:"swap_order_id"`
+	// 标签
+	Tag types.Int64 `json:"tag"`
+	// 原始单号
+	Tid types.Text `json:"tid"`
+	// 标题
+	Title types.Text `json:"title"`
+	// 退款货品总价格
+	TotalAmount types.Decimal `json:"total_amount,omitzero"`
+	// 类型，1：售前退款2：退货3：换货4：退款不退货
+	Type types.Int64 `json:"type"`
 }
 
 type RefundRawRefundSearchHistoryData struct {
-	Order      []RefundRawRefundSearchHistoryDataOrderItem `json:"order"`
-	TotalCount types.Int64                                 `json:"total_count"`
+	// 单据数据
+	Order []RefundRawRefundSearchHistoryDataOrderItem `json:"order"`
+	// 数据总条数，单据数据总条数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type RefundRawRefundSearchHistoryResponse = types.Response[RefundRawRefundSearchHistoryData]
 
 // RefundRawRefundSearchHistory 历史原始退款单查询 (aftersales.refund.RawRefund.searchHistory)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=aftersales.refund.RawRefund.searchHistory
 func (s *Service) RefundRawRefundSearchHistory(ctx context.Context, request RefundRawRefundSearchHistoryRequest, pager types.Pager) (*RefundRawRefundSearchHistoryResponse, error) {
 	return api.Call[RefundRawRefundSearchHistoryData](ctx, s.client, "aftersales.refund.RawRefund.searchHistory", &pager, request)
 }

@@ -10,26 +10,37 @@ import (
 )
 
 type StrategyVirtualWarehouseReserveExtractAddRequestOrderInfo struct {
-	OrderNo   int64 `json:"order_no"`
+	// 单号
+	OrderNo int64 `json:"order_no"`
+	// 单据类型2：调拨单4：盘点单14：采购退货21：其他出库业务单
 	OrderType int64 `json:"order_type"`
 }
 
 type StrategyVirtualWarehouseReserveExtractAddRequestDetailItem struct {
-	Num              types.Decimal `json:"num,omitzero"`
-	Priority         int64         `json:"priority"`
-	SpecNo           string        `json:"spec_no"`
-	ToVirwarehouseNo string        `json:"to_virwarehouse_no,omitzero"`
-	VirWarehouseNo   string        `json:"vir_warehouse_no"`
+	// 出库数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 释放优先级
+	Priority int64 `json:"priority"`
+	// 商家编码，平台规格编码，不传默认为空
+	SpecNo string `json:"spec_no"`
+	// 入库虚拟仓
+	ToVirwarehouseNo string `json:"to_virwarehouse_no,omitzero"`
+	// 虚拟仓编码
+	VirWarehouseNo string `json:"vir_warehouse_no"`
 }
 
 type StrategyVirtualWarehouseReserveExtractAddRequest struct {
+	// 策略信息
 	OrderInfo StrategyVirtualWarehouseReserveExtractAddRequestOrderInfo
-	Detail    []StrategyVirtualWarehouseReserveExtractAddRequestDetailItem
+	// 策略明细信息
+	Detail []StrategyVirtualWarehouseReserveExtractAddRequestDetailItem
 }
 
 type StrategyVirtualWarehouseReserveExtractAddResponse = types.Response[types.Raw]
 
 // StrategyVirtualWarehouseReserveExtractAdd 虚拟仓库存释放策略新建 (setting.strategy.VirtualWarehouse.reserveExtractAdd)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.strategy.VirtualWarehouse.reserveExtractAdd
 func (s *Service) StrategyVirtualWarehouseReserveExtractAdd(ctx context.Context, request StrategyVirtualWarehouseReserveExtractAddRequest) (*StrategyVirtualWarehouseReserveExtractAddResponse, error) {
 	return api.Call[types.Raw](ctx, s.client, "setting.strategy.VirtualWarehouse.reserveExtractAdd", nil, request.OrderInfo, request.Detail)
 }

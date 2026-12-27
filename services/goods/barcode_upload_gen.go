@@ -10,30 +10,42 @@ import (
 )
 
 type BarcodeUploadRequestBarcodeInfoListItem struct {
-	Barcode    string `json:"barcode,omitzero"`
+	// 条码
+	Barcode string `json:"barcode,omitzero"`
+	// 商家编码，单品/组合装商家编码
 	MerchantNo string `json:"merchant_no"`
-	Num        *int64 `json:"num,omitzero"`
+	// 数量，默认1
+	Num *int64 `json:"num,omitzero"`
+	// 原条码，仅更新操作有效
 	OldBarcode string `json:"old_barcode,omitzero"`
-	Type       *int64 `json:"type,omitzero"`
+	// 操作类型，1：新增2：更新默认1
+	Type *int64 `json:"type,omitzero"`
 }
 
 type BarcodeUploadRequest struct {
+	// 业务请求参数
 	BarcodeInfoList []BarcodeUploadRequestBarcodeInfoListItem
 }
 
 type BarcodeUploadDataErrorListItem struct {
-	Barcode    types.Text `json:"barcode"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 商家编码
 	MerchantNo types.Text `json:"merchant_no"`
-	Message    types.Text `json:"message"`
+	// 异常信息
+	Message types.Text `json:"message"`
 }
 
 type BarcodeUploadData struct {
+	// 异常信息，操作全部成功时列表为空
 	ErrorList []BarcodeUploadDataErrorListItem `json:"error_list"`
 }
 
 type BarcodeUploadResponse = types.Response[BarcodeUploadData]
 
 // BarcodeUpload 条码上传 (goods.Barcode.upload)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=goods.Barcode.upload
 func (s *Service) BarcodeUpload(ctx context.Context, request BarcodeUploadRequest) (*BarcodeUploadResponse, error) {
 	return api.Call[BarcodeUploadData](ctx, s.client, "goods.Barcode.upload", nil, request.BarcodeInfoList)
 }

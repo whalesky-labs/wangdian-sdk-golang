@@ -10,24 +10,36 @@ import (
 )
 
 type StockoutSalesOnceWeighingRequest struct {
+	// 物流单号或者出库单号
 	LogisticsOrTradeNo string
-	PackageBarcode     string
-	Weight             types.Decimal
-	PackagerId         int64
-	OperateTableName   string
-	Force              bool
+	// 包装条码，如果没有, 可传""
+	PackageBarcode string
+	// 重量，包裹重量
+	Weight types.Decimal
+	// 打包员，无打包员则传0
+	PackagerId int64
+	// 打包台名称，无打包台信息, 则传空字符串
+	OperateTableName string
+	// 是否强制称重，默认传false
+	Force bool
 }
 
 type StockoutSalesOnceWeighingData struct {
-	CalcWeight       types.Decimal `json:"calc_weight,omitzero"`
-	LogisticsName    types.Text    `json:"logistics_name"`
-	LogisticsNo      types.Text    `json:"logistics_no"`
-	SysLogisticsName types.Text    `json:"sys_logistics_name"`
+	// 预估重量
+	CalcWeight types.Decimal `json:"calc_weight,omitzero"`
+	// 物流公司名称
+	LogisticsName types.Text `json:"logistics_name"`
+	// 物流单号
+	LogisticsNo types.Text `json:"logistics_no"`
+	// 物流名称(系统中物流名称)
+	SysLogisticsName types.Text `json:"sys_logistics_name"`
 }
 
 type StockoutSalesOnceWeighingResponse = types.Response[StockoutSalesOnceWeighingData]
 
 // StockoutSalesOnceWeighing 重量回传2 (wms.stockout.Sales.onceWeighing)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockout.Sales.onceWeighing
 func (s *Service) StockoutSalesOnceWeighing(ctx context.Context, request StockoutSalesOnceWeighingRequest) (*StockoutSalesOnceWeighingResponse, error) {
 	return api.Call[StockoutSalesOnceWeighingData](ctx, s.client, "wms.stockout.Sales.onceWeighing", nil, request.LogisticsOrTradeNo, request.PackageBarcode, request.Weight, request.PackagerId, request.OperateTableName, request.Force)
 }

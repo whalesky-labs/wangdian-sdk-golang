@@ -10,60 +10,105 @@ import (
 )
 
 type PurchaseOrderCreateOrderRequestPurchaseDetailsItem struct {
-	BatchNo          string        `json:"batch_no,omitzero"`
-	Discount         types.Decimal `json:"discount,omitzero"`
-	ExpireDate       string        `json:"expire_date,omitzero"`
-	Num              int64         `json:"num"`
-	Price            types.Decimal `json:"price,omitzero"`
-	ProductionDate   string        `json:"production_date,omitzero"`
-	Prop1            string        `json:"prop1,omitzero"`
-	Prop2            string        `json:"prop2,omitzero"`
-	Prop3            string        `json:"prop3,omitzero"`
-	Prop4            string        `json:"prop4,omitzero"`
-	PurchaseUnitName string        `json:"purchase_unit_name,omitzero"`
-	Remark           string        `json:"remark,omitzero"`
-	SKUArriveDate    string        `json:"sku_arrive_date,omitzero"`
-	SpecNo           string        `json:"spec_no"`
-	TaxPrice         types.Decimal `json:"tax_price,omitzero"`
-	TaxRate          types.Decimal `json:"tax_rate,omitzero"`
+	// 批次号（如需使用，需要单独开通配置，开启配置的情况下不允许超量入库，开启配置情况下支持创建不存在的批次）
+	BatchNo string `json:"batch_no,omitzero"`
+	// 折扣字段，默认值为1，1代表原价，无折扣；假设需要折扣为一折时，可将字段值传为0.1，同理，折扣为5折时，传值0.5；折扣为八折时，传值0.8，以此类推
+	Discount types.Decimal `json:"discount,omitzero"`
+	// 有效期（如需使用，需要单独开通配置，开启配置的情况下不允许超量入库）
+	ExpireDate string `json:"expire_date,omitzero"`
+	// 采购数量
+	Num int64 `json:"num"`
+	// 税前单价（当接口账户没有采购价字段权限时，price推送值无效，客户端税前单价字段按照供应商货品页面维护的采购价进行引用）
+	Price types.Decimal `json:"price,omitzero"`
+	// 生产日期（如需使用，需要单独开通配置，开启配置的情况下不允许超量入库）
+	ProductionDate string `json:"production_date,omitzero"`
+	// 自定义属性1
+	Prop1 string `json:"prop1,omitzero"`
+	// 自定义属性2
+	Prop2 string `json:"prop2,omitzero"`
+	// 自定义属性3
+	Prop3 string `json:"prop3,omitzero"`
+	// 自定义属性4
+	Prop4 string `json:"prop4,omitzero"`
+	// 采购单位（对应辅助单位）
+	PurchaseUnitName string `json:"purchase_unit_name,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 单品预计到货时间
+	SKUArriveDate string `json:"sku_arrive_date,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
+	// 税后单价（1、需系统配置【采购、采购退货-开单&结算价格计算方式】为【已知税后单价&税率求税前折后单价】时有效 2、当接口账户没有采购价字段权限时，tax_price推送值无效）
+	TaxPrice types.Decimal `json:"tax_price,omitzero"`
+	// 税率（当接口账户没有采购价字段权限时，tax_rate推送值无效）
+	TaxRate types.Decimal `json:"tax_rate,omitzero"`
 }
 
 type PurchaseOrderCreateOrderRequest struct {
-	ApplyNos            string                                               `json:"apply_nos,omitzero"`
-	Contact             string                                               `json:"contact,omitzero"`
-	Created             string                                               `json:"created,omitzero"`
-	ExpectTime          string                                               `json:"expect_time,omitzero"`
-	ExpectWarehouseNo   string                                               `json:"expect_warehouse_no"`
-	FlagName            string                                               `json:"flag_name,omitzero"`
-	IsCheck             *bool                                                `json:"is_check,omitzero"`
-	LogisticsNo         string                                               `json:"logistics_no,omitzero"`
-	OtherFee            types.Decimal                                        `json:"other_fee,omitzero"`
-	PayType             *int64                                               `json:"pay_type,omitzero"`
-	PostFee             types.Decimal                                        `json:"post_fee,omitzero"`
-	PostfeePayType      *int64                                               `json:"postfee_pay_type,omitzero"`
-	Prop1               string                                               `json:"prop1,omitzero"`
-	Prop2               string                                               `json:"prop2,omitzero"`
-	Prop3               string                                               `json:"prop3,omitzero"`
-	Prop4               string                                               `json:"prop4,omitzero"`
-	ProviderNo          string                                               `json:"provider_no"`
-	PurchaseDetails     []PurchaseOrderCreateOrderRequestPurchaseDetailsItem `json:"purchase_details,omitzero"`
-	PurchaseNo          string                                               `json:"purchase_no,omitzero"`
-	PurchaserName       string                                               `json:"purchaser_name"`
-	ReceiveAddress      string                                               `json:"receive_address,omitzero"`
-	ReceiveWarehouseNos string                                               `json:"receive_warehouse_nos"`
-	Remark              string                                               `json:"remark,omitzero"`
-	Telno               string                                               `json:"telno,omitzero"`
+	// 引用的采购申请单编号，采购申请单编号,使用英文逗号隔开
+	ApplyNos string `json:"apply_nos,omitzero"`
+	// 联系人
+	Contact string `json:"contact,omitzero"`
+	// 创建时间
+	Created string `json:"created,omitzero"`
+	// 预计到货时间
+	ExpectTime string `json:"expect_time,omitzero"`
+	// 预计入库仓库编号（不支持分销委外仓）
+	ExpectWarehouseNo string `json:"expect_warehouse_no"`
+	// 标记名称
+	FlagName string `json:"flag_name,omitzero"`
+	// 是否要审核，审核：true不审核：false不传默认为false
+	IsCheck *bool `json:"is_check,omitzero"`
+	// 物流公司编号，ERP内维护的采购业务类型的物流公司编号
+	LogisticsNo string `json:"logistics_no,omitzero"`
+	// 其他费用
+	OtherFee types.Decimal `json:"other_fee,omitzero"`
+	// 付款方式，1:现付 2:到付 3:挂账
+	PayType *int64 `json:"pay_type,omitzero"`
+	// 邮费
+	PostFee types.Decimal `json:"post_fee,omitzero"`
+	// 运费支付方式，0 无 1 现付 2 到付 3 包邮
+	PostfeePayType *int64 `json:"postfee_pay_type,omitzero"`
+	// 采购单自定义属性1
+	Prop1 string `json:"prop1,omitzero"`
+	// 采购单自定义属性2
+	Prop2 string `json:"prop2,omitzero"`
+	// 采购单自定义属性3
+	Prop3 string `json:"prop3,omitzero"`
+	// 采购单自定义属性4
+	Prop4 string `json:"prop4,omitzero"`
+	// 供应商编号
+	ProviderNo string `json:"provider_no"`
+	// 采购单详情
+	PurchaseDetails []PurchaseOrderCreateOrderRequestPurchaseDetailsItem `json:"purchase_details,omitzero"`
+	// 采购单编号
+	PurchaseNo string `json:"purchase_no,omitzero"`
+	// 采购员（员工页面对应"昵称"字段，员工的"工种"需要有"采购员"）
+	PurchaserName string `json:"purchaser_name"`
+	// 收货地址
+	ReceiveAddress string `json:"receive_address,omitzero"`
+	// 收货仓编号（不⽀持分销委外仓，开启系统配置 路径：设置--系统设置--采购设置--采购协同--采购入库支持使用采购预约单入库后，⽀持传⼊多个平台仓编号）
+	ReceiveWarehouseNos string `json:"receive_warehouse_nos"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 电话
+	Telno string `json:"telno,omitzero"`
 }
 
 type PurchaseOrderCreateOrderData struct {
-	Message    types.Text  `json:"message"`
-	PurchaseNo types.Text  `json:"purchase_no"`
-	Status     types.Int64 `json:"status"`
+	// 返回信息，成功返回创建成功的采购单号,否则返回错误信息
+	Message types.Text `json:"message"`
+	// 采购单号，单据是在旺店通系统上创建成功，仅推送wms失败时返回错误信息
+	PurchaseNo types.Text `json:"purchase_no"`
+	// 状态码，0：操作全部成功20：审核失败
+	Status types.Int64 `json:"status"`
 }
 
 type PurchaseOrderCreateOrderResponse = types.Response[PurchaseOrderCreateOrderData]
 
 // PurchaseOrderCreateOrder 采购单新建 (purchase.PurchaseOrder.createOrder)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=purchase.PurchaseOrder.createOrder
 func (s *Service) PurchaseOrderCreateOrder(ctx context.Context, request PurchaseOrderCreateOrderRequest) (*PurchaseOrderCreateOrderResponse, error) {
 	return api.Call[PurchaseOrderCreateOrderData](ctx, s.client, "purchase.PurchaseOrder.createOrder", nil, request)
 }

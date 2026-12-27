@@ -10,50 +10,82 @@ import (
 )
 
 type PurchaseApplySearchRequest struct {
-	EndTime         string `json:"end_time,omitzero"`
+	// 结束时间，格式: yyyy-MM-dd HH:mm:ss
+	EndTime string `json:"end_time,omitzero"`
+	// 采购申请单号 V1.5.1.0版本以上支持
 	PurchaseApplyNo string `json:"purchase_apply_no,omitzero"`
-	StartTime       string `json:"start_time,omitzero"`
+	// 开始时间，格式: yyyy-MM-dd HH:mm:ss
+	StartTime string `json:"start_time,omitzero"`
 }
 
 type PurchaseApplySearchDataOrderListItemDetailListItem struct {
-	BrandName       types.Text    `json:"brand_name"`
-	GoodsName       types.Text    `json:"goods_name"`
-	GoodsNo         types.Text    `json:"goods_no"`
-	Num             types.Decimal `json:"num,omitzero"`
-	ProviderName    types.Text    `json:"provider_name"`
-	ProviderNo      types.Text    `json:"provider_no"`
-	PurchaseApplyNo types.Text    `json:"purchase_apply_no"`
-	RecID           types.Int64   `json:"rec_id"`
-	RefNum          types.Decimal `json:"ref_num,omitzero"`
-	Remark          types.Text    `json:"remark"`
-	SpecName        types.Text    `json:"spec_name"`
-	SpecNo          types.Text    `json:"spec_no"`
-	StockinNum      types.Decimal `json:"stockin_num,omitzero"`
+	// 品牌
+	BrandName types.Text `json:"brand_name"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 申请量
+	Num types.Decimal `json:"num,omitzero"`
+	// 供应商名称（为空时不返回）
+	ProviderName types.Text `json:"provider_name"`
+	// 供应商编号（为空时不返回）
+	ProviderNo types.Text `json:"provider_no"`
+	// 采购申请单号
+	PurchaseApplyNo types.Text `json:"purchase_apply_no"`
+	// 采购申请单ID
+	RecID types.Int64 `json:"rec_id"`
+	// 引用量
+	RefNum types.Decimal `json:"ref_num,omitzero"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 入库量
+	StockinNum types.Decimal `json:"stockin_num,omitzero"`
 }
 
 type PurchaseApplySearchDataOrderListItem struct {
-	ApplyName       types.Text                                           `json:"apply_name"`
-	Created         types.Text                                           `json:"created"`
-	DetailList      []PurchaseApplySearchDataOrderListItemDetailListItem `json:"detail_list"`
-	ExpectedTime    types.Text                                           `json:"expected_time"`
-	Modified        types.Text                                           `json:"modified"`
-	ProviderName    types.Text                                           `json:"provider_name"`
-	ProviderNo      types.Text                                           `json:"provider_no"`
-	PurchaseApplyNo types.Text                                           `json:"purchase_apply_no"`
-	Remark          types.Text                                           `json:"remark"`
-	Status          types.Int64                                          `json:"status"`
-	WarehouseName   types.Text                                           `json:"warehouse_name"`
-	WarehouseNo     types.Text                                           `json:"warehouse_no"`
+	// 申请人
+	ApplyName types.Text `json:"apply_name"`
+	// 创建时间，格式: yyyy-MM-dd HH:mm:ss
+	Created types.Text `json:"created"`
+	// 采购申请单明细
+	DetailList []PurchaseApplySearchDataOrderListItemDetailListItem `json:"detail_list"`
+	// 期望到货时间，格式: yyyy-MM-dd HH:mm:ss
+	ExpectedTime types.Text `json:"expected_time"`
+	// 修改时间，格式: yyyy-MM-dd HH:mm:ss
+	Modified types.Text `json:"modified"`
+	// 供应商名称（为空时不返回）
+	ProviderName types.Text `json:"provider_name"`
+	// 供应商编号（为空时不返回）
+	ProviderNo types.Text `json:"provider_no"`
+	// 采购申请单号
+	PurchaseApplyNo types.Text `json:"purchase_apply_no"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 采购申请单状态5：已取消10：编辑中20：待确认23：待引用25：部分引用30：已引用
+	Status types.Int64 `json:"status"`
+	// 仓库名称
+	WarehouseName types.Text `json:"warehouse_name"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type PurchaseApplySearchData struct {
-	OrderList  []PurchaseApplySearchDataOrderListItem `json:"order_list"`
-	TotalCount types.Int64                            `json:"total_count"`
+	// 单据数据
+	OrderList []PurchaseApplySearchDataOrderListItem `json:"order_list"`
+	// 总条数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type PurchaseApplySearchResponse = types.Response[PurchaseApplySearchData]
 
 // PurchaseApplySearch 采购申请单查询 (purchase.PurchaseApply.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=purchase.PurchaseApply.search
 func (s *Service) PurchaseApplySearch(ctx context.Context, request PurchaseApplySearchRequest, pager types.Pager) (*PurchaseApplySearchResponse, error) {
 	return api.Call[PurchaseApplySearchData](ctx, s.client, "purchase.PurchaseApply.search", &pager, request)
 }

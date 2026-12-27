@@ -10,12 +10,15 @@ import (
 )
 
 type StockinPreStockinCancelRequest struct {
+	// 预入库单号
 	PreStockinNo string
 }
 
 type StockinPreStockinCancelResponse = types.Response[types.Raw]
 
 // StockinPreStockinCancel 退货预入库单取消 (wms.stockin.PreStockin.cancel)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockin.PreStockin.cancel
 func (s *Service) StockinPreStockinCancel(ctx context.Context, request StockinPreStockinCancelRequest) (*StockinPreStockinCancelResponse, error) {
 	return api.Call[types.Raw](ctx, s.client, "wms.stockin.PreStockin.cancel", nil, request.PreStockinNo)
 }

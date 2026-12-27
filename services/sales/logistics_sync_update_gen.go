@@ -10,18 +10,24 @@ import (
 )
 
 type LogisticsSyncUpdateRequestSyncListItem struct {
+	// 错误信息，失败的错误信息，若成功传“”
 	ErrorMsg string `json:"error_msg,omitzero"`
-	Status   int64  `json:"status"`
-	SyncID   int64  `json:"sync_id"`
+	// 同步结果，0: 同步成功、-100: 还需同步，2:同步失败
+	Status int64 `json:"status"`
+	// 物流同步，在物流同步接口获取到的物流同步 ID
+	SyncID int64 `json:"sync_id"`
 }
 
 type LogisticsSyncUpdateRequest struct {
+	// 同步结果列表，同步信息列表
 	SyncList []LogisticsSyncUpdateRequestSyncListItem
 }
 
 type LogisticsSyncUpdateResponse = types.Response[[]types.Text]
 
 // LogisticsSyncUpdate 物流同步状态回传 (sales.LogisticsSync.update)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=sales.LogisticsSync.update
 func (s *Service) LogisticsSyncUpdate(ctx context.Context, request LogisticsSyncUpdateRequest) (*LogisticsSyncUpdateResponse, error) {
 	return api.Call[[]types.Text](ctx, s.client, "sales.LogisticsSync.update", nil, request.SyncList)
 }

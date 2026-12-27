@@ -10,32 +10,46 @@ import (
 )
 
 type StockPdStockSyncByPdRequestPdOrder struct {
-	DefectMode  int64  `json:"defect_mode"`
-	IsPostError *bool  `json:"is_post_error,omitzero"`
-	Remark      string `json:"remark"`
+	// 正残次品处理方式: 0 全部 1 只盘正品 2 只盘残品
+	DefectMode int64 `json:"defect_mode"`
+	// 是否严格模式，0：非严格模式1：严格模式（盘点单中某个单品不存在时会报错，单据创建失败）默认0
+	IsPostError *bool `json:"is_post_error,omitzero"`
+	// 备注，若无可为””
+	Remark string `json:"remark"`
+	// 仓库编号
 	WarehouseNo string `json:"warehouse_no"`
 }
 
 type StockPdStockSyncByPdRequestSpecListItem struct {
-	Defect bool   `json:"defect"`
+	// 残次品，是否为残次品
+	Defect bool `json:"defect"`
+	// 盘点数量（仅支持正数盘点）
 	NewNum string `json:"new_num"`
+	// 备注(盘点录入的备注)
 	Remark string `json:"remark"`
+	// 商家编码
 	SpecNo string `json:"spec_no"`
 }
 
 type StockPdStockSyncByPdRequest struct {
-	PdOrder  StockPdStockSyncByPdRequestPdOrder
+	// 盘点单信息
+	PdOrder StockPdStockSyncByPdRequestPdOrder
+	// 盘点单明细，可以为空
 	SpecList []StockPdStockSyncByPdRequestSpecListItem
 }
 
 type StockPdStockSyncByPdData struct {
-	PdNo       types.Text `json:"pd_no"`
+	// 盘点单号
+	PdNo types.Text `json:"pd_no"`
+	// 有问题的商家编码（跳过的商家编码）
 	SkipSpecNo types.Text `json:"skip_spec_no"`
 }
 
 type StockPdStockSyncByPdResponse = types.Response[StockPdStockSyncByPdData]
 
 // StockPdStockSyncByPd 创建盘点单 (wms.StockPd.stockSyncByPd)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.StockPd.stockSyncByPd
 func (s *Service) StockPdStockSyncByPd(ctx context.Context, request StockPdStockSyncByPdRequest) (*StockPdStockSyncByPdResponse, error) {
 	return api.Call[StockPdStockSyncByPdData](ctx, s.client, "wms.StockPd.stockSyncByPd", nil, request.PdOrder, request.SpecList)
 }

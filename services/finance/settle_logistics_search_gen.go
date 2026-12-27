@@ -10,31 +10,47 @@ import (
 )
 
 type SettleLogisticsSearchRequest struct {
-	EndTime   string `json:"end_time"`
+	// 结束时间，最后修改时间
+	EndTime string `json:"end_time"`
+	// 开始时间，最后修改时间
 	StartTime string `json:"start_time"`
-	Status    *int64 `json:"status,omitzero"`
+	// 状态，0:待分配1:已分配2:已完成4:回收失败5:待回收6:已回收8:手工作废
+	Status *int64 `json:"status,omitzero"`
 }
 
 type SettleLogisticsSearchDataDetailListItem struct {
-	Created       types.Text  `json:"created"`
-	EbillAPI      types.Int64 `json:"ebill_api"`
-	LogisticsNo   types.Text  `json:"logistics_no"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 电子面单类型
+	EbillAPI types.Int64 `json:"ebill_api"`
+	// 物流单号
+	LogisticsNo types.Text `json:"logistics_no"`
+	// 物流类型，见物流代码表
 	LogisticsType types.Int64 `json:"logistics_type"`
-	Modified      types.Text  `json:"modified"`
-	RecID         types.Int64 `json:"rec_id"`
-	Satus         types.Int64 `json:"satus"`
-	Status        types.Text  `json:"status"`
-	TradeNo       types.Text  `json:"trade_no"`
+	// 最后修改时间
+	Modified types.Text `json:"modified"`
+	// 电子面单号唯一 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 状态，0:待分配1:已分配2:已完成4:回收失败5:待回收6:已回收8:手工作废
+	Satus types.Int64 `json:"satus"`
+	// 状态
+	Status types.Text `json:"status"`
+	// 订单编号
+	TradeNo types.Text `json:"trade_no"`
 }
 
 type SettleLogisticsSearchData struct {
+	// 数据节点
 	DetailList []SettleLogisticsSearchDataDetailListItem `json:"detail_list"`
-	TotalCount types.Int64                               `json:"total_count"`
+	// 总条数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type SettleLogisticsSearchResponse = types.Response[SettleLogisticsSearchData]
 
 // SettleLogisticsSearch 电子面单号查询 (finance.settle.Logistics.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=finance.settle.Logistics.search
 func (s *Service) SettleLogisticsSearch(ctx context.Context, request SettleLogisticsSearchRequest, pager types.Pager) (*SettleLogisticsSearchResponse, error) {
 	return api.Call[SettleLogisticsSearchData](ctx, s.client, "finance.settle.Logistics.search", &pager, request)
 }

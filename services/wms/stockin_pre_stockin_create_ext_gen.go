@@ -10,33 +10,51 @@ import (
 )
 
 type StockinPreStockinCreateExtRequestStockinOrder struct {
-	CustomerName     string `json:"customer_name,omitzero"`
+	// 客户姓名
+	CustomerName string `json:"customer_name,omitzero"`
+	// 客户网名
 	CustomerNickname string `json:"customer_nickname,omitzero"`
-	CustomerPhone    string `json:"customer_phone,omitzero"`
-	FlagName         string `json:"flag_name,omitzero"`
-	LogisticsNo      string `json:"logistics_no,omitzero"`
-	Prop1            string `json:"prop1,omitzero"`
-	Prop2            string `json:"prop2,omitzero"`
-	Remark           string `json:"remark"`
-	StockinNo        string `json:"stockin_no"`
-	WarehouseNo      string `json:"warehouse_no"`
+	// 客户手机号
+	CustomerPhone string `json:"customer_phone,omitzero"`
+	// 入库标记
+	FlagName string `json:"flag_name,omitzero"`
+	// 寄回物流单号
+	LogisticsNo string `json:"logistics_no,omitzero"`
+	// 自定义属性1
+	Prop1 string `json:"prop1,omitzero"`
+	// 自定义属性2
+	Prop2 string `json:"prop2,omitzero"`
+	// 备注，若无可为””
+	Remark string `json:"remark"`
+	// 入库单号
+	StockinNo string `json:"stockin_no"`
+	// 仓库编号（不支持外部仓储）
+	WarehouseNo string `json:"warehouse_no"`
 }
 
 type StockinPreStockinCreateExtRequestSpecListItem struct {
-	Defect bool   `json:"defect"`
-	Num    int64  `json:"num"`
+	// 残次品，是否为残次品
+	Defect bool `json:"defect"`
+	// 数量，入库数量
+	Num int64 `json:"num"`
+	// 备注
 	Remark string `json:"remark"`
+	// 商家编码
 	SpecNo string `json:"spec_no"`
 }
 
 type StockinPreStockinCreateExtRequest struct {
+	// 入库单信息
 	StockinOrder StockinPreStockinCreateExtRequestStockinOrder
-	SpecList     []StockinPreStockinCreateExtRequestSpecListItem
+	// 入库单明细，不能为为空
+	SpecList []StockinPreStockinCreateExtRequestSpecListItem
 }
 
 type StockinPreStockinCreateExtResponse = types.Response[types.Text]
 
 // StockinPreStockinCreateExt 创建退货预入库 (wms.stockin.PreStockin.createExt)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockin.PreStockin.createExt
 func (s *Service) StockinPreStockinCreateExt(ctx context.Context, request StockinPreStockinCreateExtRequest) (*StockinPreStockinCreateExtResponse, error) {
 	return api.Call[types.Text](ctx, s.client, "wms.stockin.PreStockin.createExt", nil, request.StockinOrder, request.SpecList)
 }

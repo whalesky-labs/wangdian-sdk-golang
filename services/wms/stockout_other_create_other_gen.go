@@ -10,46 +10,77 @@ import (
 )
 
 type StockoutOtherCreateOtherRequestGoodsListItem struct {
-	BatchNo        string        `json:"batch_no,omitzero"`
-	Defect         *bool         `json:"defect,omitzero"`
-	ExpireDate     string        `json:"expire_date,omitzero"`
-	IsEnableSN     *int64        `json:"is_enable_sn,omitzero"`
-	Num            types.Decimal `json:"num"`
-	PositionNo     string        `json:"position_no,omitzero"`
-	ProductionDate string        `json:"production_date,omitzero"`
-	Remark         string        `json:"remark,omitzero"`
-	SNList         string        `json:"sn_list,omitzero"`
-	SpecNo         string        `json:"spec_no"`
+	// 批次号
+	BatchNo string `json:"batch_no,omitzero"`
+	// 是否残次品，是：true否：false
+	Defect *bool `json:"defect,omitzero"`
+	// 有效期
+	ExpireDate string `json:"expire_date,omitzero"`
+	// 是否开启序列号，0：不开启1：开启默认不开启
+	IsEnableSN *int64 `json:"is_enable_sn,omitzero"`
+	// 出库数量
+	Num types.Decimal `json:"num"`
+	// 货位编号
+	PositionNo string `json:"position_no,omitzero"`
+	// 生产日期
+	ProductionDate string `json:"production_date,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 序列号列表
+	SNList string `json:"sn_list,omitzero"`
+	// 单品信息
+	SpecNo string `json:"spec_no"`
 }
 
 type StockoutOtherCreateOtherRequest struct {
-	CreateCheckStock *int64                                         `json:"create_check_stock,omitzero"`
-	GoodsList        []StockoutOtherCreateOtherRequestGoodsListItem `json:"goods_list,omitzero"`
-	IsCheck          *int64                                         `json:"is_check,omitzero"`
-	LogisticsCode    string                                         `json:"logistics_code,omitzero"`
-	LogisticsNo      string                                         `json:"logistics_no,omitzero"`
-	OuterNo          string                                         `json:"outer_no"`
-	PostFee          types.Decimal                                  `json:"post_fee,omitzero"`
-	Prop1            string                                         `json:"prop1,omitzero"`
-	Prop2            string                                         `json:"prop2,omitzero"`
-	Prop3            string                                         `json:"prop3,omitzero"`
-	Prop4            string                                         `json:"prop4,omitzero"`
-	Prop5            string                                         `json:"prop5,omitzero"`
-	Prop6            string                                         `json:"prop6,omitzero"`
-	Reason           string                                         `json:"reason,omitzero"`
-	Remark           string                                         `json:"remark,omitzero"`
-	SrcOrderNo       string                                         `json:"src_order_no,omitzero"`
-	WarehouseNo      string                                         `json:"warehouse_no"`
+	// 校验库存，0创建校验库存，1审核校验库存，默认1
+	CreateCheckStock *int64 `json:"create_check_stock,omitzero"`
+	// 货品详情
+	GoodsList []StockoutOtherCreateOtherRequestGoodsListItem `json:"goods_list,omitzero"`
+	// 创建后的单据状态，0：待审核1：已审核2：未确认默认0
+	IsCheck *int64 `json:"is_check,omitzero"`
+	// 物流编号（系统物流编号）且该物流公司的业务类型必须为「其它」
+	LogisticsCode string `json:"logistics_code,omitzero"`
+	// 物流单号
+	LogisticsNo string `json:"logistics_no,omitzero"`
+	// 外部单号（创建成功后作为系统出库单号）
+	OuterNo string `json:"outer_no"`
+	// 邮费
+	PostFee types.Decimal `json:"post_fee,omitzero"`
+	// 业务单自定义属性1
+	Prop1 string `json:"prop1,omitzero"`
+	// 业务单自定义属性2
+	Prop2 string `json:"prop2,omitzero"`
+	// 业务单自定义属性3
+	Prop3 string `json:"prop3,omitzero"`
+	// 业务单自定义属性4
+	Prop4 string `json:"prop4,omitzero"`
+	// 业务单自定义属性5
+	Prop5 string `json:"prop5,omitzero"`
+	// 业务单自定义属性6
+	Prop6 string `json:"prop6,omitzero"`
+	// 出库原因（ERP 系统预设的出库原因标识。需在「设置 → 基本设置 → 原因列表」中提前维护，传入对应值）
+	Reason string `json:"reason,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 业务单号，当不传入业务单号的情况下，自动创建业务单并关联
+	SrcOrderNo string `json:"src_order_no,omitzero"`
+	// 仓库编号
+	WarehouseNo string `json:"warehouse_no"`
 }
 
 type StockoutOtherCreateOtherData struct {
-	Message types.Text  `json:"message"`
-	Status  types.Int64 `json:"status"`
+	// 返回信息，如果创建/修改成功message内容为出库单号,否则为错误信息
+	Message types.Text `json:"message"`
+	// 状态码，0：表示操作全部成功20：审核失败
+	Status types.Int64 `json:"status"`
 }
 
 type StockoutOtherCreateOtherResponse = types.Response[StockoutOtherCreateOtherData]
 
 // StockoutOtherCreateOther 其它出库单新建 (wms.stockout.Other.createOther)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockout.Other.createOther
 func (s *Service) StockoutOtherCreateOther(ctx context.Context, request StockoutOtherCreateOtherRequest) (*StockoutOtherCreateOtherResponse, error) {
 	return api.Call[StockoutOtherCreateOtherData](ctx, s.client, "wms.stockout.Other.createOther", nil, request)
 }

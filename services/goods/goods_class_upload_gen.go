@@ -10,18 +10,24 @@ import (
 )
 
 type GoodsClassUploadRequest struct {
-	ClassName       string `json:"class_name"`
-	IsLeaf          bool   `json:"is_leaf"`
+	// 分类名称
+	ClassName string `json:"class_name"`
+	// 是否叶子节点，true:不允许有子节点，创建为分类false:允许有子节点，创建为分组
+	IsLeaf bool `json:"is_leaf"`
+	// 父分类名称，默认情况下创建为一级分类
 	ParentClassName string `json:"parent_class_name,omitzero"`
 }
 
 type GoodsClassUploadData struct {
+	// 分类 ID
 	ClassID types.Int64 `json:"class_id"`
 }
 
 type GoodsClassUploadResponse = types.Response[GoodsClassUploadData]
 
 // GoodsClassUpload 新建分类 (goods.GoodsClass.upload)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=goods.GoodsClass.upload
 func (s *Service) GoodsClassUpload(ctx context.Context, request GoodsClassUploadRequest) (*GoodsClassUploadResponse, error) {
 	return api.Call[GoodsClassUploadData](ctx, s.client, "goods.GoodsClass.upload", nil, request)
 }

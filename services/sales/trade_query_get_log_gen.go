@@ -10,22 +10,29 @@ import (
 )
 
 type TradeQueryGetLogRequest struct {
+	// 订单编号
 	TradeNo string `json:"trade_no"`
 }
 
 type TradeQueryGetLogDataDetailListItem struct {
-	Created   types.Text  `json:"created"`
-	Shortname types.Text  `json:"shortname"`
-	Type      types.Int64 `json:"type"`
+	// 创建时间，yyyy-MM-dd HH:mm:ss格式
+	Created types.Text `json:"created"`
+	// 员工昵称
+	Shortname types.Text `json:"shortname"`
+	// 操作类型
+	Type types.Int64 `json:"type"`
 }
 
 type TradeQueryGetLogData struct {
+	// 数据节点
 	DetailList []TradeQueryGetLogDataDetailListItem `json:"detail_list"`
 }
 
 type TradeQueryGetLogResponse = types.Response[TradeQueryGetLogData]
 
 // TradeQueryGetLog 订单日志查询 (sales.TradeQuery.getLog)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=sales.TradeQuery.getLog
 func (s *Service) TradeQueryGetLog(ctx context.Context, request TradeQueryGetLogRequest) (*TradeQueryGetLogResponse, error) {
 	return api.Call[TradeQueryGetLogData](ctx, s.client, "sales.TradeQuery.getLog", nil, request)
 }

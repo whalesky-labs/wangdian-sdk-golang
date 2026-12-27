@@ -10,54 +10,93 @@ import (
 )
 
 type ShopQueryShopRequest struct {
+	// 平台 ID
 	PlatformID *int64 `json:"platform_id,omitzero"`
-	ShopNo     string `json:"shop_no,omitzero"`
+	// 店铺编号
+	ShopNo string `json:"shop_no,omitzero"`
 }
 
 type ShopQueryShopDataDetailsItem struct {
-	AccountID               types.Text  `json:"account_id"`
-	AccountNick             types.Text  `json:"account_nick"`
-	Address                 types.Text  `json:"address"`
-	AuthState               types.Int64 `json:"auth_state"`
-	AuthTime                types.Text  `json:"auth_time"`
-	City                    types.Text  `json:"city"`
-	CityID                  types.Int64 `json:"city_id"`
-	Contact                 types.Text  `json:"contact"`
-	Created                 types.Text  `json:"created"`
+	// 平台的主键（平台店铺授权时平台有推送对应值则返回，不推送则返回空字符串）
+	AccountID types.Text `json:"account_id"`
+	// 平台账号
+	AccountNick types.Text `json:"account_nick"`
+	// 地址
+	Address types.Text `json:"address"`
+	// 授权状态0：未授权1：已授权2：授权失效3：授权停用
+	AuthState types.Int64 `json:"auth_state"`
+	// 授权时间
+	AuthTime types.Text `json:"auth_time"`
+	// 城市
+	City types.Text `json:"city"`
+	// 城市ID
+	CityID types.Int64 `json:"city_id"`
+	// 联系人
+	Contact types.Text `json:"contact"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 物流同步延迟小时数
 	DelayLogisticsSyncHours types.Int64 `json:"delay_logistics_sync_hours"`
-	District                types.Text  `json:"district"`
-	DistrictID              types.Int64 `json:"district_id"`
-	Email                   types.Text  `json:"email"`
-	ExpireTime              types.Text  `json:"expire_time"`
-	GroupID                 types.Text  `json:"group_id"`
-	IsDisabled              types.Bool  `json:"is_disabled"`
-	IsPush                  types.Int64 `json:"is_push"`
-	IsUndownloadTrade       types.Bool  `json:"is_undownload_trade"`
-	Mobile                  types.Text  `json:"mobile"`
-	Modified                types.Text  `json:"modified"`
-	PayAuthState            types.Int64 `json:"pay_auth_state"`
-	PlatformID              types.Int64 `json:"platform_id"`
-	Province                types.Text  `json:"province"`
-	ProvinceID              types.Int64 `json:"province_id"`
-	ReExpireTime            types.Text  `json:"re_expire_time"`
-	Remark                  types.Text  `json:"remark"`
-	ShopID                  types.Int64 `json:"shop_id"`
-	ShopName                types.Text  `json:"shop_name"`
-	ShopNo                  types.Text  `json:"shop_no"`
-	SubPlatformID           types.Int64 `json:"sub_platform_id"`
-	Telno                   types.Text  `json:"telno"`
-	Website                 types.Text  `json:"website"`
-	Zip                     types.Text  `json:"zip"`
+	// 区县
+	District types.Text `json:"district"`
+	// 区县ID
+	DistrictID types.Int64 `json:"district_id"`
+	// 邮箱
+	Email types.Text `json:"email"`
+	// session过期时间，客户端授权到期时间
+	ExpireTime types.Text `json:"expire_time"`
+	// 分组
+	GroupID types.Text `json:"group_id"`
+	// 停用，true:停用 false:未停用
+	IsDisabled types.Bool `json:"is_disabled"`
+	// 是否启用推送，0:否1:是
+	IsPush types.Int64 `json:"is_push"`
+	// 是否禁止自动抓取订单
+	IsUndownloadTrade types.Bool `json:"is_undownload_trade"`
+	// 手机
+	Mobile types.Text `json:"mobile"`
+	// 修改时间
+	Modified types.Text `json:"modified"`
+	// 支付宝授权状态，0:未授权1:已授权2:失效3:停用
+	PayAuthState types.Int64 `json:"pay_auth_state"`
+	// 平台 ID
+	PlatformID types.Int64 `json:"platform_id"`
+	// 省份
+	Province types.Text `json:"province"`
+	// 省份ID
+	ProvinceID types.Int64 `json:"province_id"`
+	// refresh_token过期时间
+	ReExpireTime types.Text `json:"re_expire_time"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 店铺 ID，店铺唯一键
+	ShopID types.Int64 `json:"shop_id"`
+	// 店铺名称
+	ShopName types.Text `json:"shop_name"`
+	// 店铺编号
+	ShopNo types.Text `json:"shop_no"`
+	// 子平台 ID
+	SubPlatformID types.Int64 `json:"sub_platform_id"`
+	// 电话
+	Telno types.Text `json:"telno"`
+	// 网址
+	Website types.Text `json:"website"`
+	// 邮编
+	Zip types.Text `json:"zip"`
 }
 
 type ShopQueryShopData struct {
-	Details    []ShopQueryShopDataDetailsItem `json:"details"`
-	TotalCount types.Int64                    `json:"total_count"`
+	// 查询结果
+	Details []ShopQueryShopDataDetailsItem `json:"details"`
+	// 总条数，结果总数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type ShopQueryShopResponse = types.Response[ShopQueryShopData]
 
 // ShopQueryShop 店铺查询 (setting.Shop.queryShop)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.Shop.queryShop
 func (s *Service) ShopQueryShop(ctx context.Context, request ShopQueryShopRequest, pager types.Pager) (*ShopQueryShopResponse, error) {
 	return api.Call[ShopQueryShopData](ctx, s.client, "setting.Shop.queryShop", &pager, request)
 }

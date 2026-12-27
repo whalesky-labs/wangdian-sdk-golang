@@ -10,32 +10,49 @@ import (
 )
 
 type StockinBaseSearchSNRequest struct {
-	EndTime   string `json:"end_time"`
+	// 结束时间，入库SN记录创建的时间yyyy-MM-dd HH:mm:ss格式
+	EndTime string `json:"end_time"`
+	// 开始时间，入库SN记录创建的时间yyyy-MM-dd HH:mm:ss格式
 	StartTime string `json:"start_time"`
+	// 入库单号
 	StockinNo string `json:"stockin_no,omitzero"`
 }
 
 type StockinBaseSearchSNDataDetailListItem struct {
-	Created         types.Text  `json:"created"`
-	Defect          types.Bool  `json:"defect"`
-	RecID           types.Int64 `json:"rec_id"`
-	SecondSN        types.Text  `json:"second_sn"`
-	SN              types.Text  `json:"sn"`
-	SpecID          types.Int64 `json:"spec_id"`
-	SpecNo          types.Text  `json:"spec_no"`
+	// 创建时间，入库SN记录创建的时间，yyyy-MM-dd HH:mm:ss格式
+	Created types.Text `json:"created"`
+	// 是否残次品，入库单明细记录的正残品属性
+	Defect types.Bool `json:"defect"`
+	// 入库sn记录 ID，不是sn的 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 辅助序列号
+	SecondSN types.Text `json:"second_sn"`
+	// 序列号
+	SN types.Text `json:"sn"`
+	// 单品 ID
+	SpecID types.Int64 `json:"spec_id"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 入库单明细 ID
 	StockinDetailID types.Int64 `json:"stockin_detail_id"`
-	StockinID       types.Int64 `json:"stockin_id"`
-	StockinNo       types.Text  `json:"stockin_no"`
+	// 入库单 ID
+	StockinID types.Int64 `json:"stockin_id"`
+	// 入库单号
+	StockinNo types.Text `json:"stockin_no"`
 }
 
 type StockinBaseSearchSNData struct {
+	// 数据节点
 	DetailList []StockinBaseSearchSNDataDetailListItem `json:"detail_list"`
-	TotalCount types.Int64                             `json:"total_count"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockinBaseSearchSNResponse = types.Response[StockinBaseSearchSNData]
 
 // StockinBaseSearchSN 入库SN查询 (wms.stockin.Base.searchSN)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockin.Base.searchSN
 func (s *Service) StockinBaseSearchSN(ctx context.Context, request StockinBaseSearchSNRequest, pager types.Pager) (*StockinBaseSearchSNResponse, error) {
 	return api.Call[StockinBaseSearchSNData](ctx, s.client, "wms.stockin.Base.searchSN", &pager, request)
 }

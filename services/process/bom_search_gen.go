@@ -10,75 +10,129 @@ import (
 )
 
 type BOMSearchRequest struct {
-	BOMNo          string `json:"bom_no,omitzero"`
-	EndTime        string `json:"end_time,omitzero"`
+	// 物料清单编号为空时，时间条件必填
+	BOMNo string `json:"bom_no,omitzero"`
+	// 结束时间，物料清单最后修改时间
+	EndTime string `json:"end_time,omitzero"`
+	// 原料商家编码
 	MaterialSpecNo string `json:"material_spec_no,omitzero"`
-	ProductSpecNo  string `json:"product_spec_no,omitzero"`
-	ShowDisabled   *bool  `json:"show_disabled,omitzero"`
-	StartTime      string `json:"start_time,omitzero"`
+	// 成品商家编码
+	ProductSpecNo string `json:"product_spec_no,omitzero"`
+	// 是否展示已停用清单，是：true否：false默认false
+	ShowDisabled *bool `json:"show_disabled,omitzero"`
+	// 开始时间，物料清单最后修改时间
+	StartTime string `json:"start_time,omitzero"`
 }
 
 type BOMSearchDataOrderListItemMaterialListItem struct {
-	AllCost     types.Decimal `json:"all_cost,omitzero"`
-	Barcode     types.Text    `json:"barcode"`
-	BOMDetailID types.Int64   `json:"bom_detail_id"`
-	BOMID       types.Int64   `json:"bom_id"`
-	Cost        types.Decimal `json:"cost,omitzero"`
-	GoodsName   types.Text    `json:"goods_name"`
-	GoodsNo     types.Text    `json:"goods_no"`
-	IsMaster    types.Bool    `json:"is_master"`
-	IsProduct   types.Bool    `json:"is_product"`
-	Num         types.Decimal `json:"num,omitzero"`
-	Remark      types.Text    `json:"remark"`
+	// 总成本
+	AllCost types.Decimal `json:"all_cost,omitzero"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 物料清单明细唯一键
+	BOMDetailID types.Int64 `json:"bom_detail_id"`
+	// 物料清单唯一键
+	BOMID types.Int64 `json:"bom_id"`
+	// 成本价
+	Cost types.Decimal `json:"cost,omitzero"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 是否为主物料清单，是否主物料清单是：true否：false
+	IsMaster types.Bool `json:"is_master"`
+	// 是否成品是：true否：false
+	IsProduct types.Bool `json:"is_product"`
+	// 数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 零售价，单品零售价
 	RetailPrice types.Decimal `json:"retail_price,omitzero"`
-	SNType      types.Int64   `json:"sn_type"`
-	SpecCode    types.Text    `json:"spec_code"`
-	SpecName    types.Text    `json:"spec_name"`
-	SpecNo      types.Text    `json:"spec_no"`
+	// sn类型，0：未启用1：强sn2：弱sn
+	SNType types.Int64 `json:"sn_type"`
+	// 规格编码
+	SpecCode types.Text `json:"spec_code"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
 }
 
 type BOMSearchDataOrderListItemProductListItem struct {
-	AllCost     types.Decimal `json:"all_cost,omitzero"`
-	Barcode     types.Text    `json:"barcode"`
-	BOMDetailID types.Int64   `json:"bom_detail_id"`
-	BOMID       types.Int64   `json:"bom_id"`
-	Cost        types.Decimal `json:"cost,omitzero"`
-	GoodsName   types.Text    `json:"goods_name"`
-	GoodsNo     types.Text    `json:"goods_no"`
-	IsMaster    types.Bool    `json:"is_master"`
-	IsProduct   types.Bool    `json:"is_product"`
-	Num         types.Decimal `json:"num,omitzero"`
-	Remark      types.Text    `json:"remark"`
+	// 总成本
+	AllCost types.Decimal `json:"all_cost,omitzero"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 物料清单明细唯一键
+	BOMDetailID types.Int64 `json:"bom_detail_id"`
+	// 物料清单唯一键
+	BOMID types.Int64 `json:"bom_id"`
+	// 成本价
+	Cost types.Decimal `json:"cost,omitzero"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 是否为主物料清单，是否主物料清单是：true否：false
+	IsMaster types.Bool `json:"is_master"`
+	// 是否成品是：true否：false
+	IsProduct types.Bool `json:"is_product"`
+	// 数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 零售价，单品零售价
 	RetailPrice types.Decimal `json:"retail_price,omitzero"`
-	SNType      types.Int64   `json:"sn_type"`
-	SpecCode    types.Text    `json:"spec_code"`
-	SpecName    types.Text    `json:"spec_name"`
-	SpecNo      types.Text    `json:"spec_no"`
+	// sn类型，0：未启用1：强sn2：弱sn
+	SNType types.Int64 `json:"sn_type"`
+	// 规格编码
+	SpecCode types.Text `json:"spec_code"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
 }
 
 type BOMSearchDataOrderListItem struct {
-	BOMID        types.Int64                                  `json:"bom_id"`
-	BOMName      types.Text                                   `json:"bom_name"`
-	BOMNo        types.Text                                   `json:"bom_no"`
-	Created      types.Text                                   `json:"created"`
-	Fee          types.Decimal                                `json:"fee,omitzero"`
-	IsDisabled   types.Bool                                   `json:"is_disabled"`
+	// 物料清单唯一键
+	BOMID types.Int64 `json:"bom_id"`
+	// 物料清单名称
+	BOMName types.Text `json:"bom_name"`
+	// 物料清单编号
+	BOMNo types.Text `json:"bom_no"`
+	// 创建时间格式: yyyy-MM-dd HH:mm:ss
+	Created types.Text `json:"created"`
+	// 生产费用
+	Fee types.Decimal `json:"fee,omitzero"`
+	// 是否停用是：true否：false
+	IsDisabled types.Bool `json:"is_disabled"`
+	// 原料列表
 	MaterialList []BOMSearchDataOrderListItemMaterialListItem `json:"material_list"`
-	Modified     types.Text                                   `json:"modified"`
-	OperatorID   types.Int64                                  `json:"operator_id"`
-	OperatorName types.Text                                   `json:"operator_name"`
-	ProductList  []BOMSearchDataOrderListItemProductListItem  `json:"product_list"`
-	Remark       types.Text                                   `json:"remark"`
+	// 最后修改时间格式: yyyy-MM-dd HH:mm:ss
+	Modified types.Text `json:"modified"`
+	// 操作人 ID
+	OperatorID types.Int64 `json:"operator_id"`
+	// 操作人
+	OperatorName types.Text `json:"operator_name"`
+	// 成品列表
+	ProductList []BOMSearchDataOrderListItemProductListItem `json:"product_list"`
+	// 备注
+	Remark types.Text `json:"remark"`
 }
 
 type BOMSearchData struct {
-	OrderList  []BOMSearchDataOrderListItem `json:"order_list"`
-	TotalCount types.Int64                  `json:"total_count"`
+	// 数据节点
+	OrderList []BOMSearchDataOrderListItem `json:"order_list"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type BOMSearchResponse = types.Response[BOMSearchData]
 
 // BOMSearch 物料清单查询 (process.Bom.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=process.Bom.search
 func (s *Service) BOMSearch(ctx context.Context, request BOMSearchRequest, pager types.Pager) (*BOMSearchResponse, error) {
 	return api.Call[BOMSearchData](ctx, s.client, "process.Bom.search", &pager, request)
 }

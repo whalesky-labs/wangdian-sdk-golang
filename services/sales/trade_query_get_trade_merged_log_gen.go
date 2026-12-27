@@ -10,26 +10,37 @@ import (
 )
 
 type TradeQueryGetTradeMergedLogRequest struct {
-	EndTime   string `json:"end_time"`
+	// 结束时间，上同开始时间
+	EndTime string `json:"end_time"`
+	// 开始时间，yyyy-MM-dd HH:mm:ss格式
 	StartTime string `json:"start_time"`
 }
 
 type TradeQueryGetTradeMergedLogDataLogListItem struct {
-	Created     types.Text  `json:"created"`
-	MainTradeNo types.Text  `json:"main_trade_no"`
-	RecID       types.Int64 `json:"rec_id"`
-	TradeID     types.Int64 `json:"trade_id"`
-	TradeNo     types.Text  `json:"trade_no"`
+	// 合并时间
+	Created types.Text `json:"created"`
+	// 被合并到的订单号
+	MainTradeNo types.Text `json:"main_trade_no"`
+	// 唯一 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 被合并订单 ID
+	TradeID types.Int64 `json:"trade_id"`
+	// 被合并订单号
+	TradeNo types.Text `json:"trade_no"`
 }
 
 type TradeQueryGetTradeMergedLogData struct {
-	LogList    []TradeQueryGetTradeMergedLogDataLogListItem `json:"log_list"`
-	TotalCount types.Int64                                  `json:"total_count"`
+	// 信息列表
+	LogList []TradeQueryGetTradeMergedLogDataLogListItem `json:"log_list"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type TradeQueryGetTradeMergedLogResponse = types.Response[TradeQueryGetTradeMergedLogData]
 
 // TradeQueryGetTradeMergedLog 被合并订单查询 (sales.TradeQuery.getTradeMergedLog)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=sales.TradeQuery.getTradeMergedLog
 func (s *Service) TradeQueryGetTradeMergedLog(ctx context.Context, request TradeQueryGetTradeMergedLogRequest, pager types.Pager) (*TradeQueryGetTradeMergedLogResponse, error) {
 	return api.Call[TradeQueryGetTradeMergedLogData](ctx, s.client, "sales.TradeQuery.getTradeMergedLog", &pager, request)
 }

@@ -10,39 +10,63 @@ import (
 )
 
 type StockSpecQueryAvailableStockRequest struct {
-	EndTime     string `json:"end_time,omitzero"`
-	GoodsNo     string `json:"goods_no,omitzero"`
-	SpecNo      string `json:"spec_no,omitzero"`
-	StartTime   string `json:"start_time,omitzero"`
+	// 结束时间(最后更新时间)
+	EndTime string `json:"end_time,omitzero"`
+	// 货品编号
+	GoodsNo string `json:"goods_no,omitzero"`
+	// 商家编码，为空时时间段必填
+	SpecNo string `json:"spec_no,omitzero"`
+	// 开始时间(最后更新时间)
+	StartTime string `json:"start_time,omitzero"`
+	// 仓库编号
 	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type StockSpecQueryAvailableStockDataStocksItem struct {
-	Barcode     types.Text    `json:"barcode"`
-	BrandName   types.Text    `json:"brand_name"`
-	ClassName   types.Text    `json:"class_name"`
-	Defect      types.Bool    `json:"defect"`
-	GoodsName   types.Text    `json:"goods_name"`
-	GoodsNo     types.Text    `json:"goods_no"`
-	Num         types.Decimal `json:"num,omitzero"`
-	RecID       types.Int64   `json:"rec_id"`
-	ShortName   types.Text    `json:"short_name"`
-	SpecCode    types.Text    `json:"spec_code"`
-	SpecName    types.Text    `json:"spec_name"`
-	SpecNo      types.Text    `json:"spec_no"`
-	Status      types.Int64   `json:"status"`
-	Type        types.Int64   `json:"type"`
-	WarehouseNo types.Text    `json:"warehouse_no"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 品牌名称
+	BrandName types.Text `json:"brand_name"`
+	// 分类名称
+	ClassName types.Text `json:"class_name"`
+	// 残次品，true：残次品false：正品
+	Defect types.Bool `json:"defect"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 可用库存数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 可用库存主键
+	RecID types.Int64 `json:"rec_id"`
+	// 货品简称
+	ShortName types.Text `json:"short_name"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 状态，0 正常 1缺货 2到货
+	Status types.Int64 `json:"status"`
+	// 类型，0正常 1质检
+	Type types.Int64 `json:"type"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type StockSpecQueryAvailableStockData struct {
-	Stocks     []StockSpecQueryAvailableStockDataStocksItem `json:"stocks"`
-	TotalCount types.Int64                                  `json:"total_count"`
+	// 单据数据，库存信息列表
+	Stocks []StockSpecQueryAvailableStockDataStocksItem `json:"stocks"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockSpecQueryAvailableStockResponse = types.Response[StockSpecQueryAvailableStockData]
 
 // StockSpecQueryAvailableStock 可用库存查询 (wms.StockSpec.queryAvailableStock)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.StockSpec.queryAvailableStock
 func (s *Service) StockSpecQueryAvailableStock(ctx context.Context, request StockSpecQueryAvailableStockRequest, pager types.Pager) (*StockSpecQueryAvailableStockResponse, error) {
 	return api.Call[StockSpecQueryAvailableStockData](ctx, s.client, "wms.StockSpec.queryAvailableStock", &pager, request)
 }

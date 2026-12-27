@@ -10,72 +10,126 @@ import (
 )
 
 type StockInPreOrderSearchRequest struct {
-	EndTime    string `json:"end_time,omitzero"`
+	// 结束时间，最后修改时间 不传入单号的情况下必须传入时间条件, 时间范围最大7天
+	EndTime string `json:"end_time,omitzero"`
+	// 预约单单号
 	PreOrderNo string `json:"pre_order_no,omitzero"`
-	StartTime  string `json:"start_time,omitzero"`
+	// 开始时间，最后修改时间 不传入单号的情况下必须传入时间条件, 时间范围最大7天
+	StartTime string `json:"start_time,omitzero"`
 }
 
 type StockInPreOrderSearchDataOrderListItemDetailListItem struct {
-	AuxNum          types.Decimal `json:"aux_num,omitzero"`
-	Barcode         types.Text    `json:"barcode"`
-	BaseUnitID      types.Text    `json:"base_unit_id"`
-	BaseUnitName    types.Text    `json:"base_unit_name"`
-	BatchID         types.Text    `json:"batch_id"`
-	BatchNo         types.Text    `json:"batch_no"`
-	BrandID         types.Text    `json:"brand_id"`
-	BrandName       types.Text    `json:"brand_name"`
-	ClassID         types.Text    `json:"class_id"`
-	ClassName       types.Text    `json:"class_name"`
-	ExpireDate      types.Text    `json:"expire_date"`
-	GoodsName       types.Text    `json:"goods_name"`
-	GoodsNo         types.Text    `json:"goods_no"`
-	LackNum         types.Decimal `json:"lack_num,omitzero"`
-	Num             types.Decimal `json:"num,omitzero"`
-	PreOrderID      types.Text    `json:"pre_order_id"`
-	ProviderGoodsNo types.Text    `json:"provider_goods_no"`
-	RecID           types.Int64   `json:"rec_id"`
-	SpecName        types.Text    `json:"spec_name"`
-	SpecNo          types.Text    `json:"spec_no"`
-	StockinTime     types.Text    `json:"stockin_time"`
-	UnitID          types.Text    `json:"unit_id"`
-	UnitName        types.Text    `json:"unit_name"`
+	// 辅助数量
+	AuxNum types.Decimal `json:"aux_num,omitzero"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 基本单位 ID
+	BaseUnitID types.Text `json:"base_unit_id"`
+	// 基本单位
+	BaseUnitName types.Text `json:"base_unit_name"`
+	// 批次 ID
+	BatchID types.Text `json:"batch_id"`
+	// 批次号
+	BatchNo types.Text `json:"batch_no"`
+	// 品牌 ID
+	BrandID types.Text `json:"brand_id"`
+	// 品牌名称
+	BrandName types.Text `json:"brand_name"`
+	// 分类 ID
+	ClassID types.Text `json:"class_id"`
+	// 分类名称
+	ClassName types.Text `json:"class_name"`
+	// 有效期
+	ExpireDate types.Text `json:"expire_date"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 预约未到货量
+	LackNum types.Decimal `json:"lack_num,omitzero"`
+	// 数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 预约单 ID
+	PreOrderID types.Text `json:"pre_order_id"`
+	// 供应商货品编号
+	ProviderGoodsNo types.Text `json:"provider_goods_no"`
+	// 预约单明细唯一键
+	RecID types.Int64 `json:"rec_id"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 最后入库时间
+	StockinTime types.Text `json:"stockin_time"`
+	// 辅助单位 ID
+	UnitID types.Text `json:"unit_id"`
+	// 辅助单位名称
+	UnitName types.Text `json:"unit_name"`
 }
 
 type StockInPreOrderSearchDataOrderListItem struct {
-	BusiOrderNo   types.Text                                             `json:"busi_order_no"`
-	BusiOrderType types.Int64                                            `json:"busi_order_type"`
-	CarNumber     types.Text                                             `json:"car_number"`
-	CheckTime     types.Text                                             `json:"check_time"`
-	Created       types.Text                                             `json:"created"`
-	DeliverName   types.Text                                             `json:"deliver_name"`
-	DeliverTime   types.Text                                             `json:"deliver_time"`
-	DetailList    []StockInPreOrderSearchDataOrderListItemDetailListItem `json:"detail_list"`
-	FlagID        types.Text                                             `json:"flag_id"`
-	FlagName      types.Text                                             `json:"flag_name"`
-	FlagTime      types.Text                                             `json:"flag_time"`
-	Modified      types.Text                                             `json:"modified"`
-	PreOrderID    types.Int64                                            `json:"pre_order_id"`
-	PreOrderNo    types.Text                                             `json:"pre_order_no"`
-	ProviderID    types.Text                                             `json:"provider_id"`
-	ProviderName  types.Text                                             `json:"provider_name"`
-	ProviderNo    types.Text                                             `json:"provider_no"`
-	Status        types.Int64                                            `json:"status"`
-	StockinStatus types.Int64                                            `json:"stockin_status"`
-	Telno         types.Text                                             `json:"telno"`
-	WarehouseID   types.Text                                             `json:"warehouse_id"`
-	WarehouseName types.Text                                             `json:"warehouse_name"`
-	WarehouseNo   types.Text                                             `json:"warehouse_no"`
-	WMSStatus     types.Int64                                            `json:"wms_status"`
+	// 业务单号
+	BusiOrderNo types.Text `json:"busi_order_no"`
+	// 业务单类型，1:采购单 2:调拨单 3:其他入库业务单 4:生产单
+	BusiOrderType types.Int64 `json:"busi_order_type"`
+	// 车牌号
+	CarNumber types.Text `json:"car_number"`
+	// 审核时间
+	CheckTime types.Text `json:"check_time"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 派送人员
+	DeliverName types.Text `json:"deliver_name"`
+	// 预计派送时间
+	DeliverTime types.Text `json:"deliver_time"`
+	// 预约单明细
+	DetailList []StockInPreOrderSearchDataOrderListItemDetailListItem `json:"detail_list"`
+	// 标记 ID
+	FlagID types.Text `json:"flag_id"`
+	// 标记名称
+	FlagName types.Text `json:"flag_name"`
+	// 标记名称
+	FlagTime types.Text `json:"flag_time"`
+	// 最后修改时间
+	Modified types.Text `json:"modified"`
+	// 预约单 ID
+	PreOrderID types.Int64 `json:"pre_order_id"`
+	// 预约单号
+	PreOrderNo types.Text `json:"pre_order_no"`
+	// 供应商 ID
+	ProviderID types.Text `json:"provider_id"`
+	// 供应商名称
+	ProviderName types.Text `json:"provider_name"`
+	// 供应商编码
+	ProviderNo types.Text `json:"provider_no"`
+	// 状态，10:已取消 20:待审核 30:已审核 40:已驳回 50:已完成
+	Status types.Int64 `json:"status"`
+	// 入库状态，0:未入库1:部分入库2:已入库3:停止入库4:超量入库5:部分-超量入库
+	StockinStatus types.Int64 `json:"stockin_status"`
+	// 联系电话
+	Telno types.Text `json:"telno"`
+	// 仓库 ID
+	WarehouseID types.Text `json:"warehouse_id"`
+	// 仓库名称
+	WarehouseName types.Text `json:"warehouse_name"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
+	// wms单据状态，0：空1：已到货 2：质检中 3： 质检完成 4： 质检未通过
+	WMSStatus types.Int64 `json:"wms_status"`
 }
 
 type StockInPreOrderSearchData struct {
-	OrderList  []StockInPreOrderSearchDataOrderListItem `json:"order_list"`
-	TotalCount types.Int64                              `json:"total_count"`
+	// 数据节点
+	OrderList []StockInPreOrderSearchDataOrderListItem `json:"order_list"`
+	// 总条数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockInPreOrderSearchResponse = types.Response[StockInPreOrderSearchData]
 
 // StockInPreOrderSearch 预约入库单查询 (purchase.StockInPreOrder.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=purchase.StockInPreOrder.search
 func (s *Service) StockInPreOrderSearch(ctx context.Context, request StockInPreOrderSearchRequest, pager types.Pager) (*StockInPreOrderSearchResponse, error) {
 	return api.Call[StockInPreOrderSearchData](ctx, s.client, "purchase.StockInPreOrder.search", &pager, request)
 }

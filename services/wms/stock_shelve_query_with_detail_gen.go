@@ -10,54 +10,90 @@ import (
 )
 
 type StockShelveQueryWithDetailRequest struct {
-	EndTime     string `json:"end_time,omitzero"`
-	OrderNo     string `json:"order_no,omitzero"`
-	SpecNo      string `json:"spec_no,omitzero"`
-	StartTime   string `json:"start_time,omitzero"`
-	Type        *int64 `json:"type,omitzero"`
+	// 结束时间(最后更新时间)
+	EndTime string `json:"end_time,omitzero"`
+	// 补货单号
+	OrderNo string `json:"order_no,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no,omitzero"`
+	// 开始时间(最后更新时间)
+	StartTime string `json:"start_time,omitzero"`
+	// 类型，0通用，1下架，2上架，3预补
+	Type *int64 `json:"type,omitzero"`
+	// 仓库编号
 	WarehouseNo string `json:"warehouse_no"`
 }
 
 type StockShelveQueryWithDetailDataOrderItemDetailListItem struct {
-	Barcode        types.Text    `json:"barcode"`
-	CartSeat       types.Int64   `json:"cart_seat"`
-	Defect         types.Bool    `json:"defect"`
-	DownNum        types.Decimal `json:"down_num,omitzero"`
-	ExpireDate     types.Text    `json:"expire_date"`
-	FromPositionNo types.Text    `json:"from_position_no"`
-	GoodsName      types.Text    `json:"goods_name"`
-	GoodsNo        types.Text    `json:"goods_no"`
-	OrderID        types.Int64   `json:"order_id"`
-	ShortName      types.Text    `json:"short_name"`
-	SpecCode       types.Text    `json:"spec_code"`
-	SpecID         types.Int64   `json:"spec_id"`
-	SpecName       types.Text    `json:"spec_name"`
-	SpecNo         types.Text    `json:"spec_no"`
-	ToPositionNo   types.Text    `json:"to_position_no"`
-	UpNum          types.Decimal `json:"up_num,omitzero"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 补货车框位
+	CartSeat types.Int64 `json:"cart_seat"`
+	// 是否残品
+	Defect types.Bool `json:"defect"`
+	// 下架数量
+	DownNum types.Decimal `json:"down_num,omitzero"`
+	// 有效期
+	ExpireDate types.Text `json:"expire_date"`
+	// 源货位
+	FromPositionNo types.Text `json:"from_position_no"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 补货单ID
+	OrderID types.Int64 `json:"order_id"`
+	// 简称
+	ShortName types.Text `json:"short_name"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 单品ID
+	SpecID types.Int64 `json:"spec_id"`
+	// 单品名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 目标货位
+	ToPositionNo types.Text `json:"to_position_no"`
+	// 上架数量
+	UpNum types.Decimal `json:"up_num,omitzero"`
 }
 
 type StockShelveQueryWithDetailDataOrderItem struct {
-	Created      types.Text                                              `json:"created"`
-	DetailList   []StockShelveQueryWithDetailDataOrderItemDetailListItem `json:"detail_list"`
-	FromZoneNo   types.Text                                              `json:"from_zone_no"`
-	Modified     types.Text                                              `json:"modified"`
-	OperatorName types.Text                                              `json:"operator_name"`
-	OrderNo      types.Text                                              `json:"order_no"`
-	Status       types.Int64                                             `json:"status"`
-	ToZoneNo     types.Text                                              `json:"to_zone_no"`
-	Type         types.Int64                                             `json:"type"`
-	WarehouseNo  types.Text                                              `json:"warehouse_no"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 补货单明细
+	DetailList []StockShelveQueryWithDetailDataOrderItemDetailListItem `json:"detail_list"`
+	// 目标货区
+	FromZoneNo types.Text `json:"from_zone_no"`
+	// 修改时间
+	Modified types.Text `json:"modified"`
+	// 操作员
+	OperatorName types.Text `json:"operator_name"`
+	// 补货单号
+	OrderNo types.Text `json:"order_no"`
+	// 状态，0已取消 10待审核 20已审核 30已完成
+	Status types.Int64 `json:"status"`
+	// 源货区
+	ToZoneNo types.Text `json:"to_zone_no"`
+	// 类型，0通用，1下架，2上架，3预补
+	Type types.Int64 `json:"type"`
+	// 仓库
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type StockShelveQueryWithDetailData struct {
-	Order      []StockShelveQueryWithDetailDataOrderItem `json:"order"`
-	TotalCount types.Int64                               `json:"total_count"`
+	// 单据数据，库存信息列表
+	Order []StockShelveQueryWithDetailDataOrderItem `json:"order"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockShelveQueryWithDetailResponse = types.Response[StockShelveQueryWithDetailData]
 
 // StockShelveQueryWithDetail 补货单查询 (wms.StockShelve.queryWithDetail)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.StockShelve.queryWithDetail
 func (s *Service) StockShelveQueryWithDetail(ctx context.Context, request StockShelveQueryWithDetailRequest, pager types.Pager) (*StockShelveQueryWithDetailResponse, error) {
 	return api.Call[StockShelveQueryWithDetailData](ctx, s.client, "wms.StockShelve.queryWithDetail", &pager, request)
 }

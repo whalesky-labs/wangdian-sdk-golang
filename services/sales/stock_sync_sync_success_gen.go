@@ -10,32 +10,52 @@ import (
 )
 
 type StockSyncSyncSuccessRequestInfo struct {
-	IsAutoDelisting    bool          `json:"is_auto_delisting"`
-	IsAutoListing      bool          `json:"is_auto_listing"`
-	IsManual           bool          `json:"is_manual"`
-	IsSynSuccess       bool          `json:"is_syn_success"`
-	StockChangeCount   types.Decimal `json:"stock_change_count"`
-	StockSynMask       int64         `json:"stock_syn_mask"`
-	StockSynMax        types.Decimal `json:"stock_syn_max"`
-	StockSynMin        types.Decimal `json:"stock_syn_min"`
-	StockSynOther      string        `json:"stock_syn_other"`
-	StockSynPercent    int64         `json:"stock_syn_percent"`
-	StockSynPlus       types.Decimal `json:"stock_syn_plus"`
-	StockSynRuleID     int64         `json:"stock_syn_rule_id"`
-	StockSynRuleNo     string        `json:"stock_syn_rule_no"`
-	StockSynWarehouses string        `json:"stock_syn_warehouses"`
-	SynResult          string        `json:"syn_result"`
-	SynStock           types.Decimal `json:"syn_stock"`
+	// 是否自动下架
+	IsAutoDelisting bool `json:"is_auto_delisting"`
+	// 是否自动上架
+	IsAutoListing bool `json:"is_auto_listing"`
+	// 是否手动同步
+	IsManual bool `json:"is_manual"`
+	// 是否同步成功
+	IsSynSuccess bool `json:"is_syn_success"`
+	// 库存变化量
+	StockChangeCount types.Decimal `json:"stock_change_count"`
+	// 库存计算方法的掩码
+	StockSynMask int64 `json:"stock_syn_mask"`
+	// 最大同步
+	StockSynMax types.Decimal `json:"stock_syn_max"`
+	// 最小同步库存量
+	StockSynMin types.Decimal `json:"stock_syn_min"`
+	// 同步策略的其他信息
+	StockSynOther string `json:"stock_syn_other"`
+	// 同步百分比
+	StockSynPercent int64 `json:"stock_syn_percent"`
+	// 增加值
+	StockSynPlus types.Decimal `json:"stock_syn_plus"`
+	// 同步规则策略 ID
+	StockSynRuleID int64 `json:"stock_syn_rule_id"`
+	// 同步规则策略编号
+	StockSynRuleNo string `json:"stock_syn_rule_no"`
+	// 库存同步的仓库 ID，多个仓库则用,分隔
+	StockSynWarehouses string `json:"stock_syn_warehouses"`
+	// 同步结果
+	SynResult string `json:"syn_result"`
+	// 同步库存量
+	SynStock types.Decimal `json:"syn_stock"`
 }
 
 type StockSyncSyncSuccessRequest struct {
+	// Api_goodsspec表的rec_id
 	ApiGoodsId int64
-	Info       StockSyncSyncSuccessRequestInfo
+	// 同步成功后要保存的信息
+	Info StockSyncSyncSuccessRequestInfo
 }
 
 type StockSyncSyncSuccessResponse = types.Response[types.Raw]
 
 // StockSyncSyncSuccess 库存同步成功 (sales.StockSync.syncSuccess)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=sales.StockSync.syncSuccess
 func (s *Service) StockSyncSyncSuccess(ctx context.Context, request StockSyncSyncSuccessRequest) (*StockSyncSyncSuccessResponse, error) {
 	return api.Call[types.Raw](ctx, s.client, "sales.StockSync.syncSuccess", nil, request.ApiGoodsId, request.Info)
 }

@@ -10,39 +10,60 @@ import (
 )
 
 type StrategyVirtualWarehouseWarehouseSearchRequest struct {
-	EndTime            string `json:"end_time"`
-	StartTime          string `json:"start_time"`
+	// 结束时间，yyyy-MM-dd HH:mm:ss格式
+	EndTime string `json:"end_time"`
+	// 开始时间，修改时间, yyyy-MM-dd HH:mm:ss格式
+	StartTime string `json:"start_time"`
+	// 虚拟仓编号
 	VirtualWarehouseNo string `json:"virtual_warehouse_no,omitzero"`
-	WarehouseNo        string `json:"warehouse_no,omitzero"`
+	// 实体仓编号
+	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type StrategyVirtualWarehouseWarehouseSearchDataDetailListItemWarehouseListItem struct {
-	IsStartUp          types.Int64 `json:"is_start_up"`
-	SysWarehouseID     types.Int64 `json:"sys_warehouse_id"`
+	// 是否启用，0：未启用 1：已启用
+	IsStartUp types.Int64 `json:"is_start_up"`
+	// 实体仓 ID，实体仓唯一键
+	SysWarehouseID types.Int64 `json:"sys_warehouse_id"`
+	// 虚拟仓 ID，虚拟仓唯一键
 	VirtualWarehouseID types.Int64 `json:"virtual_warehouse_id"`
-	WarehouseNo        types.Text  `json:"warehouse_no"`
+	// 实体仓编号
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type StrategyVirtualWarehouseWarehouseSearchDataDetailListItem struct {
-	Created              types.Text                                                                   `json:"created"`
-	IsDisabled           types.Int64                                                                  `json:"is_disabled"`
-	Modified             types.Text                                                                   `json:"modified"`
-	Remark               types.Text                                                                   `json:"remark"`
-	VirtualWarehouseID   types.Int64                                                                  `json:"virtual_warehouse_id"`
-	VirtualWarehouseName types.Text                                                                   `json:"virtual_warehouse_name"`
-	VirtualWarehouseNo   types.Text                                                                   `json:"virtual_warehouse_no"`
-	WarehouseList        []StrategyVirtualWarehouseWarehouseSearchDataDetailListItemWarehouseListItem `json:"warehouse_list"`
-	WarehouseType        types.Int64                                                                  `json:"warehouse_type"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 停用，0：正常 1：停用
+	IsDisabled types.Int64 `json:"is_disabled"`
+	// 修改时间
+	Modified types.Text `json:"modified"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 虚拟仓 ID，虚拟仓唯一键
+	VirtualWarehouseID types.Int64 `json:"virtual_warehouse_id"`
+	// 虚拟仓名称
+	VirtualWarehouseName types.Text `json:"virtual_warehouse_name"`
+	// 虚拟仓编号
+	VirtualWarehouseNo types.Text `json:"virtual_warehouse_no"`
+	// 实体仓列表
+	WarehouseList []StrategyVirtualWarehouseWarehouseSearchDataDetailListItemWarehouseListItem `json:"warehouse_list"`
+	// 模式，0：普通店铺1：分销模式
+	WarehouseType types.Int64 `json:"warehouse_type"`
 }
 
 type StrategyVirtualWarehouseWarehouseSearchData struct {
+	// 数据，明细数据
 	DetailList []StrategyVirtualWarehouseWarehouseSearchDataDetailListItem `json:"detail_list"`
-	TotalCount types.Int64                                                 `json:"total_count"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StrategyVirtualWarehouseWarehouseSearchResponse = types.Response[StrategyVirtualWarehouseWarehouseSearchData]
 
 // StrategyVirtualWarehouseWarehouseSearch 虚拟仓仓库查询 (setting.strategy.VirtualWarehouse.warehouseSearch)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.strategy.VirtualWarehouse.warehouseSearch
 func (s *Service) StrategyVirtualWarehouseWarehouseSearch(ctx context.Context, request StrategyVirtualWarehouseWarehouseSearchRequest, pager types.Pager) (*StrategyVirtualWarehouseWarehouseSearchResponse, error) {
 	return api.Call[StrategyVirtualWarehouseWarehouseSearchData](ctx, s.client, "setting.strategy.VirtualWarehouse.warehouseSearch", &pager, request)
 }

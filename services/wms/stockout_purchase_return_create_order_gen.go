@@ -10,38 +10,58 @@ import (
 )
 
 type StockoutPurchaseReturnCreateOrderRequestOrderInfo struct {
-	CreateMode    *int64 `json:"create_mode,omitzero"`
+	// 创建模式，默认00：编辑中/未确认1：已提交/待审核2：已审核
+	CreateMode *int64 `json:"create_mode,omitzero"`
+	// 物流编码，系统物流编码
 	LogisticsCode string `json:"logistics_code,omitzero"`
-	Remark        string `json:"remark,omitzero"`
-	ReturnNo      string `json:"return_no"`
-	WarehouseNo   string `json:"warehouse_no"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 采购退货单号
+	ReturnNo string `json:"return_no"`
+	// 仓库编号
+	WarehouseNo string `json:"warehouse_no"`
 }
 
 type StockoutPurchaseReturnCreateOrderRequestDetailListItem struct {
-	BatchNo    string        `json:"batch_no,omitzero"`
-	Defect     *bool         `json:"defect,omitzero"`
-	ExpireDate string        `json:"expire_date,omitzero"`
-	Num        types.Decimal `json:"num"`
-	PositionNo string        `json:"position_no,omitzero"`
-	Remark     string        `json:"remark,omitzero"`
-	SNStrings  string        `json:"sn_strings,omitzero"`
-	SpecNo     string        `json:"spec_no"`
-	UnitName   string        `json:"unit_name,omitzero"`
+	// 批次号
+	BatchNo string `json:"batch_no,omitzero"`
+	// 是否残次品true:残次品false:正品
+	Defect *bool `json:"defect,omitzero"`
+	// 有效期
+	ExpireDate string `json:"expire_date,omitzero"`
+	// 出库数量
+	Num types.Decimal `json:"num"`
+	// 货位编号
+	PositionNo string `json:"position_no,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 序列号信息，多个序列号之间用英文逗号隔开(1.6.0.9版本及以上强序列号产品 ，1.6.1.1版本及以支持弱序列号产品支持推送 create_mode =2 直接入库 )
+	SNStrings string `json:"sn_strings,omitzero"`
+	// 单品信息
+	SpecNo string `json:"spec_no"`
+	// 采购单位
+	UnitName string `json:"unit_name,omitzero"`
 }
 
 type StockoutPurchaseReturnCreateOrderRequest struct {
-	OrderInfo  StockoutPurchaseReturnCreateOrderRequestOrderInfo
+	// 采购退货出库单据信息
+	OrderInfo StockoutPurchaseReturnCreateOrderRequestOrderInfo
+	// 采购退货出库单明细信息
 	DetailList []StockoutPurchaseReturnCreateOrderRequestDetailListItem
 }
 
 type StockoutPurchaseReturnCreateOrderData struct {
-	Message types.Text  `json:"message"`
-	Status  types.Int64 `json:"status"`
+	// 返回信息，如果创建成功message内容为单号,否则为错误信息
+	Message types.Text `json:"message"`
+	// 状态码，0表示成功推送
+	Status types.Int64 `json:"status"`
 }
 
 type StockoutPurchaseReturnCreateOrderResponse = types.Response[StockoutPurchaseReturnCreateOrderData]
 
 // StockoutPurchaseReturnCreateOrder 采购退货出库单创建 (wms.stockout.PurchaseReturn.createOrder)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockout.PurchaseReturn.createOrder
 func (s *Service) StockoutPurchaseReturnCreateOrder(ctx context.Context, request StockoutPurchaseReturnCreateOrderRequest) (*StockoutPurchaseReturnCreateOrderResponse, error) {
 	return api.Call[StockoutPurchaseReturnCreateOrderData](ctx, s.client, "wms.stockout.PurchaseReturn.createOrder", nil, request.OrderInfo, request.DetailList)
 }

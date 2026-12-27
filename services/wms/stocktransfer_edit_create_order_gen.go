@@ -10,51 +10,84 @@ import (
 )
 
 type StocktransferEditCreateOrderRequestOrderInfo struct {
-	Address            string `json:"address,omitzero"`
-	City               string `json:"city,omitzero"`
-	Contact            string `json:"contact,omitzero"`
-	District           string `json:"district,omitzero"`
-	FromWarehouseNo    string `json:"from_warehouse_no"`
-	IsUpdate           string `json:"is_update,omitzero"`
+	// 目标仓地址，不校验是否与系统地址库匹配
+	Address string `json:"address,omitzero"`
+	// 目标仓城市，不校验是否与系统地址库匹配
+	City string `json:"city,omitzero"`
+	// 目标仓联系人
+	Contact string `json:"contact,omitzero"`
+	// 目标仓地区，不校验是否与系统地址库匹配
+	District string `json:"district,omitzero"`
+	// 调出仓库
+	FromWarehouseNo string `json:"from_warehouse_no"`
+	// 是否更新默认 false.false: 新建 true:更新 (待审核/编辑中状态的调拨单，根据outer_no 定位单据 更新调拨单 ，明细节点为全量覆盖更新)
+	IsUpdate string `json:"is_update,omitzero"`
+	// 物流公司编号，设置-基本设置-物流界面查看
 	LogisticsCompanyNo string `json:"logistics_company_no,omitzero"`
-	Mode               int64  `json:"mode"`
-	OuterNo            string `json:"outer_no,omitzero"`
-	Prop1              string `json:"prop1,omitzero"`
-	Prop2              string `json:"prop2,omitzero"`
-	Prop3              string `json:"prop3,omitzero"`
-	Prop4              string `json:"prop4,omitzero"`
-	Province           string `json:"province,omitzero"`
-	Remark             string `json:"remark,omitzero"`
-	Telno              string `json:"telno,omitzero"`
-	ToWarehouseNo      string `json:"to_warehouse_no"`
+	// 调拨类型：0：单品调拨1：货位调拨2：明细调拨5：单品调拨(出+入)6：货位调拨(出+入)7：明细调拨(出+入)分步调拨使用类型：0,1,2；快速调拨使用类型：5,6,7
+	Mode int64 `json:"mode"`
+	// 外部单号，调拨单号（支持不传，不传此参数按照旺店通系统单号生成逻辑在系统生成调拨单号信息）
+	OuterNo string `json:"outer_no,omitzero"`
+	// 自定义属性1，调拨单自定义属性1
+	Prop1 string `json:"prop1,omitzero"`
+	// 自定义属性2，调拨单自定义属性2
+	Prop2 string `json:"prop2,omitzero"`
+	// 自定义属性3，调拨单自定义属性3
+	Prop3 string `json:"prop3,omitzero"`
+	// 自定义属性4，调拨单自定义属性4
+	Prop4 string `json:"prop4,omitzero"`
+	// 目标仓省份，不校验是否与系统地址库匹配
+	Province string `json:"province,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 联系电话
+	Telno string `json:"telno,omitzero"`
+	// 调入仓库
+	ToWarehouseNo string `json:"to_warehouse_no"`
 }
 
 type StocktransferEditCreateOrderRequestDetailListItem struct {
-	BatchNo        string        `json:"batch_no,omitzero"`
-	Defect         *bool         `json:"defect,omitzero"`
-	ExpireDate     string        `json:"expire_date,omitzero"`
-	FromPositionNo string        `json:"from_position_no,omitzero"`
-	Num            types.Decimal `json:"num"`
-	Remark         string        `json:"remark,omitzero"`
-	SpecNo         string        `json:"spec_no"`
-	ToPositionNo   string        `json:"to_position_no,omitzero"`
+	// 批次号，mode=2或者7，才有效
+	BatchNo string `json:"batch_no,omitzero"`
+	// 是否残次品残次品：true正品：false
+	Defect *bool `json:"defect,omitzero"`
+	// 有效期，mode=2或者7，才有效
+	ExpireDate string `json:"expire_date,omitzero"`
+	// 调出货位
+	FromPositionNo string `json:"from_position_no,omitzero"`
+	// 调拨数量，若调拨数量小于可用库存数量会提示报错
+	Num types.Decimal `json:"num"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
+	// 调入货位
+	ToPositionNo string `json:"to_position_no,omitzero"`
 }
 
 type StocktransferEditCreateOrderRequest struct {
-	OrderInfo  StocktransferEditCreateOrderRequestOrderInfo
+	// 调拨单单据信息
+	OrderInfo StocktransferEditCreateOrderRequestOrderInfo
+	// 调拨单明细信息
 	DetailList []StocktransferEditCreateOrderRequestDetailListItem
-	IsCheck    bool
+	// 是否审核审核：true不审核：false
+	IsCheck bool
 }
 
 type StocktransferEditCreateOrderData struct {
-	Message    types.Text  `json:"message"`
-	Status     types.Int64 `json:"status"`
-	TransferNo types.Text  `json:"transfer_no"`
+	// 返回信息，如果创建/修改成功message内容为调拨单号,否则为错误信息
+	Message types.Text `json:"message"`
+	// 状态码，0：操作全部成功20：审核失败
+	Status types.Int64 `json:"status"`
+	// 调拨单号，单据创建成功，审核失败的情况下会返回调拨单号
+	TransferNo types.Text `json:"transfer_no"`
 }
 
 type StocktransferEditCreateOrderResponse = types.Response[StocktransferEditCreateOrderData]
 
 // StocktransferEditCreateOrder 调拨单新建 (wms.stocktransfer.Edit.createOrder)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stocktransfer.Edit.createOrder
 func (s *Service) StocktransferEditCreateOrder(ctx context.Context, request StocktransferEditCreateOrderRequest) (*StocktransferEditCreateOrderResponse, error) {
 	return api.Call[StocktransferEditCreateOrderData](ctx, s.client, "wms.stocktransfer.Edit.createOrder", nil, request.OrderInfo, request.DetailList, request.IsCheck)
 }

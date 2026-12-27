@@ -10,49 +10,83 @@ import (
 )
 
 type WarehouseQueryWarehouseRequest struct {
-	EndTime       string `json:"end_time,omitzero"`
-	HideDelete    *int64 `json:"hide_delete,omitzero"`
-	StartTime     string `json:"start_time,omitzero"`
-	SubType       *int64 `json:"sub_type,omitzero"`
-	Type          *int64 `json:"type,omitzero"`
+	// 结束时间，最后修改时间
+	EndTime string `json:"end_time,omitzero"`
+	// 是否隐藏已停用数据，0:不隐藏; 1:隐藏已删除; 默认隐藏已删除
+	HideDelete *int64 `json:"hide_delete,omitzero"`
+	// 开始时间，最后修改时间
+	StartTime string `json:"start_time,omitzero"`
+	// 子类型
+	SubType *int64 `json:"sub_type,omitzero"`
+	// 类型，1:普通（内部）,2:自流转,3:平台,4:京东沧海.6:抖音云仓,124：跨境 125:代发仓,126:分销委外
+	Type *int64 `json:"type,omitzero"`
+	// 仓库名称
 	WarehouseName string `json:"warehouse_name,omitzero"`
-	WarehouseNo   string `json:"warehouse_no,omitzero"`
+	// 仓库编号
+	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type WarehouseQueryWarehouseDataDetailsItem struct {
-	Address         types.Text  `json:"address"`
-	City            types.Text  `json:"city"`
-	Contact         types.Text  `json:"contact"`
-	Created         types.Text  `json:"created"`
-	District        types.Text  `json:"district"`
-	ExtWarehouseNo  types.Text  `json:"ext_warehouse_no"`
-	IsDisabled      types.Bool  `json:"is_disabled"`
-	Mobile          types.Text  `json:"mobile"`
-	Modified        types.Text  `json:"modified"`
-	Name            types.Text  `json:"name"`
-	Prop1           types.Text  `json:"prop1"`
-	Prop2           types.Text  `json:"prop2"`
-	Province        types.Text  `json:"province"`
-	PurchaseAddress types.Text  `json:"purchase_address"`
-	PurchaseContact types.Text  `json:"purchase_contact"`
-	PurchaseTelno   types.Text  `json:"purchase_telno"`
-	Remark          types.Text  `json:"remark"`
-	SubType         types.Int64 `json:"sub_type"`
-	Telno           types.Text  `json:"telno"`
-	Type            types.Int64 `json:"type"`
-	WarehouseID     types.Int64 `json:"warehouse_id"`
-	WarehouseNo     types.Text  `json:"warehouse_no"`
-	Zip             types.Text  `json:"zip"`
+	// 地址
+	Address types.Text `json:"address"`
+	// 城市
+	City types.Text `json:"city"`
+	// 联系人
+	Contact types.Text `json:"contact"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 区县
+	District types.Text `json:"district"`
+	// 外部编号
+	ExtWarehouseNo types.Text `json:"ext_warehouse_no"`
+	// 停用，false:未停用; true:已停用
+	IsDisabled types.Bool `json:"is_disabled"`
+	// 手机
+	Mobile types.Text `json:"mobile"`
+	// 修改时间
+	Modified types.Text `json:"modified"`
+	// 仓库名称
+	Name types.Text `json:"name"`
+	// 自定义属性1
+	Prop1 types.Text `json:"prop1"`
+	// 自定义属性2
+	Prop2 types.Text `json:"prop2"`
+	// 省份
+	Province types.Text `json:"province"`
+	// 采购联系地址
+	PurchaseAddress types.Text `json:"purchase_address"`
+	// 采购联系人
+	PurchaseContact types.Text `json:"purchase_contact"`
+	// 采购联系电话
+	PurchaseTelno types.Text `json:"purchase_telno"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 子类别
+	SubType types.Int64 `json:"sub_type"`
+	// 固话
+	Telno types.Text `json:"telno"`
+	// 类别，1:普通（内部）,2:自流转,3:平台,4:京东沧海.6:抖音云仓,125:代发仓,126:分销委外
+	Type types.Int64 `json:"type"`
+	// 仓库 ID，仓库唯一键
+	WarehouseID types.Int64 `json:"warehouse_id"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
+	// 邮编
+	Zip types.Text `json:"zip"`
 }
 
 type WarehouseQueryWarehouseData struct {
-	Details    []WarehouseQueryWarehouseDataDetailsItem `json:"details"`
-	TotalCount types.Int64                              `json:"total_count"`
+	// 结果详情
+	Details []WarehouseQueryWarehouseDataDetailsItem `json:"details"`
+	// 结果总数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type WarehouseQueryWarehouseResponse = types.Response[WarehouseQueryWarehouseData]
 
 // WarehouseQueryWarehouse 仓库查询 (setting.Warehouse.queryWarehouse)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.Warehouse.queryWarehouse
 func (s *Service) WarehouseQueryWarehouse(ctx context.Context, request WarehouseQueryWarehouseRequest, pager types.Pager) (*WarehouseQueryWarehouseResponse, error) {
 	return api.Call[WarehouseQueryWarehouseData](ctx, s.client, "setting.Warehouse.queryWarehouse", &pager, request)
 }

@@ -10,12 +10,15 @@ import (
 )
 
 type PurchaseOrderCancelOrderRequest struct {
+	// 采购单号
 	PurchaseNo string
 }
 
 type PurchaseOrderCancelOrderResponse = types.Response[types.Raw]
 
 // PurchaseOrderCancelOrder 采购单取消 (purchase.PurchaseOrder.cancelOrder)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=purchase.PurchaseOrder.cancelOrder
 func (s *Service) PurchaseOrderCancelOrder(ctx context.Context, request PurchaseOrderCancelOrderRequest) (*PurchaseOrderCancelOrderResponse, error) {
 	return api.Call[types.Raw](ctx, s.client, "purchase.PurchaseOrder.cancelOrder", nil, request.PurchaseNo)
 }

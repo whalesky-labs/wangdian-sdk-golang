@@ -10,66 +10,114 @@ import (
 )
 
 type StrategyVirtualWarehouseOrderSearchRequest struct {
-	EndTime            string `json:"end_time"`
-	OrderType          *int64 `json:"order_type,omitzero"`
-	StartTime          string `json:"start_time"`
+	// 结束时间，最后修改时间, yyyy-MM-dd HH:mm:ss格式
+	EndTime string `json:"end_time"`
+	// 单据类型1：锁定入库2：释放出库3：调拨4：采购入库
+	OrderType *int64 `json:"order_type,omitzero"`
+	// 开始时间，最后修改时间, yyyy-MM-dd HH:mm:ss格式
+	StartTime string `json:"start_time"`
+	// 虚拟仓编号
 	VirtualWarehouseNo string `json:"virtual_warehouse_no,omitzero"`
-	WarehouseNo        string `json:"warehouse_no,omitzero"`
+	// 实体仓编号
+	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type StrategyVirtualWarehouseOrderSearchDataOrderItemDetailListItem struct {
-	Created       types.Text    `json:"created"`
-	DetailRemark  types.Text    `json:"detail_remark"`
-	ExpectedNum   types.Decimal `json:"expected_num,omitzero"`
-	FactoryNum    types.Decimal `json:"factory_num,omitzero"`
-	FinalNum      types.Decimal `json:"final_num,omitzero"`
-	GoodsName     types.Text    `json:"goods_name"`
-	GoodsNo       types.Text    `json:"goods_no"`
-	Modified      types.Text    `json:"modified"`
-	Num           types.Decimal `json:"num,omitzero"`
-	OrderID       types.Int64   `json:"order_id"`
-	Price         types.Decimal `json:"price,omitzero"`
-	PurchaseNum   types.Decimal `json:"purchase_num,omitzero"`
-	RecID         types.Int64   `json:"rec_id"`
-	SpecCode      types.Text    `json:"spec_code"`
-	SpecNo        types.Text    `json:"spec_no"`
-	WarehouseID   types.Int64   `json:"warehouse_id"`
-	WarehouseName types.Text    `json:"warehouse_name"`
-	WarehouseNo   types.Text    `json:"warehouse_no"`
+	// 创建时间yyyy-MM-dd HH:mm:ss格式
+	Created types.Text `json:"created"`
+	// 明细备注
+	DetailRemark types.Text `json:"detail_remark"`
+	// 预期数量
+	ExpectedNum types.Decimal `json:"expected_num,omitzero"`
+	// 工厂库存
+	FactoryNum types.Decimal `json:"factory_num,omitzero"`
+	// 实际数量
+	FinalNum types.Decimal `json:"final_num,omitzero"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 最后修改时间yyyy-MM-dd HH:mm:ss格式
+	Modified types.Text `json:"modified"`
+	// 入库数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 虚拟仓单据 ID
+	OrderID types.Int64 `json:"order_id"`
+	// 成本价
+	Price types.Decimal `json:"price,omitzero"`
+	// 采购在途量
+	PurchaseNum types.Decimal `json:"purchase_num,omitzero"`
+	// 明细唯一 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 规格编码
+	SpecCode types.Text `json:"spec_code"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 实体仓 ID
+	WarehouseID types.Int64 `json:"warehouse_id"`
+	// 实体仓名称
+	WarehouseName types.Text `json:"warehouse_name"`
+	// 实体仓编号
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type StrategyVirtualWarehouseOrderSearchDataOrderItem struct {
-	CheckTime            types.Text                                                       `json:"check_time"`
-	CheckedTime          types.Text                                                       `json:"checked_time"`
-	Created              types.Text                                                       `json:"created"`
-	DetailList           []StrategyVirtualWarehouseOrderSearchDataOrderItemDetailListItem `json:"detail_list"`
-	Modified             types.Text                                                       `json:"modified"`
-	Num                  types.Decimal                                                    `json:"num,omitzero"`
-	OrderID              types.Int64                                                      `json:"order_id"`
-	OrderNo              types.Text                                                       `json:"order_no"`
-	OrderStatus          types.Int64                                                      `json:"order_status"`
-	OrderType            types.Int64                                                      `json:"order_type"`
-	PreCheckTime         types.Text                                                       `json:"pre_check_time"`
-	Remark               types.Text                                                       `json:"remark"`
-	Status               types.Int64                                                      `json:"status"`
-	ToVirtualID          types.Int64                                                      `json:"to_virtual_id"`
-	ToVirtualWarehouseNo types.Text                                                       `json:"to_virtual_warehouse_no"`
-	TotalAmount          types.Decimal                                                    `json:"total_amount,omitzero"`
-	TypeNum              types.Decimal                                                    `json:"type_num,omitzero"`
-	VirtualWarehouseID   types.Int64                                                      `json:"virtual_warehouse_id"`
-	VirtualWarehouseNo   types.Text                                                       `json:"virtual_warehouse_no"`
-	WarehouseIDStr       types.Text                                                       `json:"warehouse_id_str"`
-	WarehouseNames       types.Text                                                       `json:"warehouse_names"`
+	// 审核时间yyyy-MM-dd HH:mm:ss格式
+	CheckTime types.Text `json:"check_time"`
+	// 审核时间
+	CheckedTime types.Text `json:"checked_time"`
+	// 创建时间yyyy-MM-dd HH:mm:ss格式
+	Created types.Text `json:"created"`
+	// 明细信息，明细数据
+	DetailList []StrategyVirtualWarehouseOrderSearchDataOrderItemDetailListItem `json:"detail_list"`
+	// 最后修改时间yyyy-MM-dd HH:mm:ss格式
+	Modified types.Text `json:"modified"`
+	// 数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 单据 ID，虚拟仓单据 ID
+	OrderID types.Int64 `json:"order_id"`
+	// 单据编号
+	OrderNo types.Text `json:"order_no"`
+	// 单据状态，10：编辑中20：待审核25：待自动审核30：已审核90：已取消
+	OrderStatus types.Int64 `json:"order_status"`
+	// 单据类型，1：锁定入库2：释放出库3：调拨4：采购入库
+	OrderType types.Int64 `json:"order_type"`
+	// 预审核时间yyyy-MM-dd HH:mm:ss格式
+	PreCheckTime types.Text `json:"pre_check_time"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 状态，1：锁定2：释放
+	Status types.Int64 `json:"status"`
+	// 目标虚拟仓 ID
+	ToVirtualID types.Int64 `json:"to_virtual_id"`
+	// 目标虚拟仓编号，目标虚拟仓仓库编号
+	ToVirtualWarehouseNo types.Text `json:"to_virtual_warehouse_no"`
+	// 总金额
+	TotalAmount types.Decimal `json:"total_amount,omitzero"`
+	// 货品种类
+	TypeNum types.Decimal `json:"type_num,omitzero"`
+	// 虚拟仓 ID
+	VirtualWarehouseID types.Int64 `json:"virtual_warehouse_id"`
+	// 虚拟仓仓库编号
+	VirtualWarehouseNo types.Text `json:"virtual_warehouse_no"`
+	// 实体仓 ID，多个实体仓使用英文逗号分隔
+	WarehouseIDStr types.Text `json:"warehouse_id_str"`
+	// 实体仓名称，多个实体仓使用英文逗号分隔
+	WarehouseNames types.Text `json:"warehouse_names"`
 }
 
 type StrategyVirtualWarehouseOrderSearchData struct {
-	Order      []StrategyVirtualWarehouseOrderSearchDataOrderItem `json:"order"`
-	TotalCount types.Int64                                        `json:"total_count"`
+	// 单据数据
+	Order []StrategyVirtualWarehouseOrderSearchDataOrderItem `json:"order"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StrategyVirtualWarehouseOrderSearchResponse = types.Response[StrategyVirtualWarehouseOrderSearchData]
 
 // StrategyVirtualWarehouseOrderSearch 虚拟仓单据查询 (setting.strategy.VirtualWarehouse.orderSearch)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.strategy.VirtualWarehouse.orderSearch
 func (s *Service) StrategyVirtualWarehouseOrderSearch(ctx context.Context, request StrategyVirtualWarehouseOrderSearchRequest, pager types.Pager) (*StrategyVirtualWarehouseOrderSearchResponse, error) {
 	return api.Call[StrategyVirtualWarehouseOrderSearchData](ctx, s.client, "setting.strategy.VirtualWarehouse.orderSearch", &pager, request)
 }

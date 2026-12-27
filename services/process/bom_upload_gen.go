@@ -10,26 +10,37 @@ import (
 )
 
 type BOMUploadRequestDetailListItem struct {
-	IsProduct *bool         `json:"is_product,omitzero"`
-	Num       types.Decimal `json:"num"`
-	Remark    string        `json:"remark,omitzero"`
-	SpecNo    string        `json:"spec_no"`
+	// 是否成品，默认false
+	IsProduct *bool `json:"is_product,omitzero"`
+	// 数量
+	Num types.Decimal `json:"num"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
 }
 
 type BOMUploadRequest struct {
-	BOMName    string                           `json:"bom_name"`
+	// 物料清单名称
+	BOMName string `json:"bom_name"`
+	// 货品列表
 	DetailList []BOMUploadRequestDetailListItem `json:"detail_list,omitzero"`
-	Fee        types.Decimal                    `json:"fee,omitzero"`
-	Remark     string                           `json:"remark,omitzero"`
+	// 生产费用
+	Fee types.Decimal `json:"fee,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
 }
 
 type BOMUploadData struct {
+	// 状态，响应成功则返回0
 	Status types.Int64 `json:"status"`
 }
 
 type BOMUploadResponse = types.Response[BOMUploadData]
 
 // BOMUpload 物料清单推送 (process.Bom.upload)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=process.Bom.upload
 func (s *Service) BOMUpload(ctx context.Context, request BOMUploadRequest) (*BOMUploadResponse, error) {
 	return api.Call[BOMUploadData](ctx, s.client, "process.Bom.upload", nil, request)
 }

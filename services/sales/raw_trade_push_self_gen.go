@@ -10,109 +10,197 @@ import (
 )
 
 type RawTradePushSelfRequestRawTradeListItem struct {
-	BuyerArea          string        `json:"buyer_area,omitzero"`
-	BuyerEmail         string        `json:"buyer_email,omitzero"`
-	BuyerMessage       string        `json:"buyer_message,omitzero"`
-	BuyerNick          string        `json:"buyer_nick"`
-	CodAmount          types.Decimal `json:"cod_amount,omitzero"`
-	ConsignInterval    *int64        `json:"consign_interval,omitzero"`
-	CustData           string        `json:"cust_data,omitzero"`
-	DeliveryTerm       int64         `json:"delivery_term"`
-	Discount           types.Decimal `json:"discount"`
-	EndTime            string        `json:"end_time"`
-	FenxiaoNick        string        `json:"fenxiao_nick,omitzero"`
-	GoodsCount         types.Decimal `json:"goods_count"`
-	IDCard             string        `json:"id_card,omitzero"`
-	IDCardType         *int64        `json:"id_card_type,omitzero"`
-	InvoiceContent     string        `json:"invoice_content,omitzero"`
-	InvoiceTitle       string        `json:"invoice_title,omitzero"`
-	InvoiceType        *int64        `json:"invoice_type,omitzero"`
-	IsAutoWMS          bool          `json:"is_auto_wms"`
-	IsSealed           *int64        `json:"is_sealed,omitzero"`
-	LogisticsNo        string        `json:"logistics_no,omitzero"`
-	LogisticsType      *int64        `json:"logistics_type,omitzero"`
-	OrderCount         int64         `json:"order_count"`
-	OtherAmount        types.Decimal `json:"other_amount,omitzero"`
-	Paid               types.Decimal `json:"paid,omitzero"`
-	PayAccount         string        `json:"pay_account,omitzero"`
-	PayID              string        `json:"pay_id,omitzero"`
-	PayMethod          int64         `json:"pay_method"`
-	PayStatus          int64         `json:"pay_status"`
-	PayTime            string        `json:"pay_time,omitzero"`
-	PlatformCost       types.Decimal `json:"platform_cost,omitzero"`
-	PostAmount         types.Decimal `json:"post_amount"`
-	ProcessStatus      int64         `json:"process_status"`
-	Receivable         types.Decimal `json:"receivable"`
-	Received           types.Decimal `json:"received,omitzero"`
-	ReceiverAddress    string        `json:"receiver_address"`
-	ReceiverArea       string        `json:"receiver_area"`
-	ReceiverCityNo     *int64        `json:"receiver_city_no,omitzero"`
-	ReceiverDistrictNo *int64        `json:"receiver_district_no,omitzero"`
-	ReceiverMobile     string        `json:"receiver_mobile"`
-	ReceiverName       string        `json:"receiver_name"`
-	ReceiverProvinceNo *int64        `json:"receiver_province_no,omitzero"`
-	ReceiverTelno      string        `json:"receiver_telno,omitzero"`
-	ReceiverZip        string        `json:"receiver_zip,omitzero"`
-	RefundStatus       int64         `json:"refund_status"`
-	Remark             string        `json:"remark,omitzero"`
-	RemarkFlag         *int64        `json:"remark_flag,omitzero"`
-	Tid                string        `json:"tid"`
-	ToDeliverTime      string        `json:"to_deliver_time,omitzero"`
-	TradeStatus        int64         `json:"trade_status"`
-	TradeTime          string        `json:"trade_time"`
-	WarehouseNo        string        `json:"warehouse_no"`
+	// 买家地区
+	BuyerArea string `json:"buyer_area,omitzero"`
+	// 买家邮箱
+	BuyerEmail string `json:"buyer_email,omitzero"`
+	// 买家备注，若无则传‘’
+	BuyerMessage string `json:"buyer_message,omitzero"`
+	// 买家昵称/客户网名，若无则传一个固定值
+	BuyerNick string `json:"buyer_nick"`
+	// 货到付款金额，若delivery_term=2，则为应付金额，否则则为0
+	CodAmount types.Decimal `json:"cod_amount,omitzero"`
+	// 淘宝新增,物流到货时效，单位小时
+	ConsignInterval *int64 `json:"consign_interval,omitzero"`
+	// 物流编号，系统物流编号（设置--基本设置--物流）
+	CustData string `json:"cust_data,omitzero"`
+	// 发货条件，1款到发货 2货到付款(包含部分货到付款)
+	DeliveryTerm int64 `json:"delivery_term"`
+	// 优惠金额
+	Discount types.Decimal `json:"discount"`
+	// 交易结束时间，若无则传null
+	EndTime string `json:"end_time"`
+	// 分销商名称
+	FenxiaoNick string `json:"fenxiao_nick,omitzero"`
+	// 货品总数量，rawTradeOrderList节点下所有“num”数量之和
+	GoodsCount types.Decimal `json:"goods_count"`
+	// 证件号
+	IDCard string `json:"id_card,omitzero"`
+	// 证件类型，0：无1：身份证2：军官证3：护照
+	IDCardType *int64 `json:"id_card_type,omitzero"`
+	// 发票内容，格式：纳税人识别号:*******;地址:*******;开户银行:*******;银行账号:******;联系电话:*****,电子邮箱***** 若无则传‘""
+	InvoiceContent string `json:"invoice_content,omitzero"`
+	// 发票抬头，若无则传‘’
+	InvoiceTitle string `json:"invoice_title,omitzero"`
+	// 发票类别，0：不需要1：普通发票2：增值税普通发票3：增值税专用发票
+	InvoiceType *int64 `json:"invoice_type,omitzero"`
+	// 是否是自流转，true自流转，false 非自流转
+	IsAutoWMS bool `json:"is_auto_wms"`
+	// 是否能合并订单，0：默认3：不允许合并
+	IsSealed *int64 `json:"is_sealed,omitzero"`
+	// 物流单号 is_auto_wms=1自流转模式 支持传入外部发货物流单号
+	LogisticsNo string `json:"logistics_no,omitzero"`
+	// 物流类别
+	LogisticsType *int64 `json:"logistics_type,omitzero"`
+	// 子订单个数，原始单包含的子订单数，rawTradeOrderList节点下所有子单数之和
+	OrderCount int64 `json:"order_count"`
+	// 其他费用
+	OtherAmount types.Decimal `json:"other_amount,omitzero"`
+	// 已支付金额
+	Paid types.Decimal `json:"paid,omitzero"`
+	// 买家支付宝帐号
+	PayAccount string `json:"pay_account,omitzero"`
+	// 平台支付订单ID
+	PayID string `json:"pay_id,omitzero"`
+	// 支付方式，1在线转帐 2现金，3银行转账，4邮局汇款 5预付款 6刷卡 7支付宝 8微信支付
+	PayMethod int64 `json:"pay_method"`
+	// 付款状态，0未付款1部分付款2已付款
+	PayStatus int64 `json:"pay_status"`
+	// 支付时间
+	PayTime string `json:"pay_time,omitzero"`
+	// 平台费用
+	PlatformCost types.Decimal `json:"platform_cost,omitzero"`
+	// 邮费
+	PostAmount types.Decimal `json:"post_amount"`
+	// 处理状态，是否执行自动递交以系统配置为准10: 待递交,20: 已递交，30: 部分发货，40: 已发货，60: 已完成，70: 已取消
+	ProcessStatus int64 `json:"process_status"`
+	// 应收金额，售前退款会变化
+	Receivable types.Decimal `json:"receivable"`
+	// 已收，已从平台收款的金额
+	Received types.Decimal `json:"received,omitzero"`
+	// 地址
+	ReceiverAddress string `json:"receiver_address"`
+	// 省市区
+	ReceiverArea string `json:"receiver_area"`
+	// 市 ID （传省份 ID、市 ID、区id的情况下可以不传receiver_area字段）
+	ReceiverCityNo *int64 `json:"receiver_city_no,omitzero"`
+	// 区 ID （传省份 ID、市 ID、区id的情况下可以不传receiver_area字段）
+	ReceiverDistrictNo *int64 `json:"receiver_district_no,omitzero"`
+	// 收件人手机
+	ReceiverMobile string `json:"receiver_mobile"`
+	// 收件人姓名
+	ReceiverName string `json:"receiver_name"`
+	// 省份 ID（传省份 ID、市 ID、区id的情况下可以不传receiver_area字段）
+	ReceiverProvinceNo *int64 `json:"receiver_province_no,omitzero"`
+	// 收件人电话
+	ReceiverTelno string `json:"receiver_telno,omitzero"`
+	// 收件人邮编，若无则传‘’
+	ReceiverZip string `json:"receiver_zip,omitzero"`
+	// 退款状态，0无退款 1申请退款 2部分退款 3全部退款
+	RefundStatus int64 `json:"refund_status"`
+	// 客服备注
+	Remark string `json:"remark,omitzero"`
+	// 客服备注标记，标旗（1 红、2 黄、3 绿、4 蓝、5 紫、6 橙、7 浅蓝、8 浅粉、9 深绿、10 桃红 无则填0）
+	RemarkFlag *int64 `json:"remark_flag,omitzero"`
+	// 原始单号，指商城、官网等平台的订单编号，ERP称之为原始单号，同一个sid下通过本接口新增订单的tid保证唯一
+	Tid string `json:"tid"`
+	// 买家要求的送货日期
+	ToDeliverTime string `json:"to_deliver_time,omitzero"`
+	// 平台状态，10未确认 20待尾款 30待发货 40部分发货 50已发货 60已签收 70已完成 80已退款 90已关闭(付款前取消)
+	TradeStatus int64 `json:"trade_status"`
+	// 下单时间
+	TradeTime string `json:"trade_time"`
+	// 仓库编号，仅自流转订单填写该仓库编号, 非自流转订单传入空字符串即可
+	WarehouseNo string `json:"warehouse_no"`
 }
 
 type RawTradePushSelfRequestRawTradeOrderListItem struct {
-	AdjustAmount  types.Decimal `json:"adjust_amount"`
-	Cid           string        `json:"cid,omitzero"`
-	Discount      types.Decimal `json:"discount"`
-	GiftType      *int64        `json:"gift_type,omitzero"`
-	GoodsID       string        `json:"goods_id"`
-	GoodsName     string        `json:"goods_name"`
-	GoodsNo       string        `json:"goods_no"`
-	JSON          string        `json:"json"`
-	Num           types.Decimal `json:"num"`
-	Oid           string        `json:"oid"`
-	OrderType     *int64        `json:"order_type,omitzero"`
-	Price         types.Decimal `json:"price"`
-	RefundAmount  types.Decimal `json:"refund_amount"`
-	RefundStatus  int64         `json:"refund_status"`
-	Remark        string        `json:"remark"`
-	ShareAmount   types.Decimal `json:"share_amount,omitzero"`
+	// 手工调整的优惠金额
+	AdjustAmount types.Decimal `json:"adjust_amount"`
+	// 平台类目
+	Cid string `json:"cid,omitzero"`
+	// 优惠，平台折扣, 不包含手工调整和分摊优惠
+	Discount types.Decimal `json:"discount"`
+	// 赠品方式0非赠品1自动赠送2手工赠送4周期购赠送8平台赠送32阶梯满赠 64CRM追加赠送 65 主品
+	GiftType *int64 `json:"gift_type,omitzero"`
+	// 平台货品ID，平台系统货品（SPU）的唯一标识
+	GoodsID string `json:"goods_id"`
+	// 货品名称
+	GoodsName string `json:"goods_name"`
+	// 货品编号
+	GoodsNo string `json:"goods_no"`
+	// json串，若无可传“”
+	JSON string `json:"json"`
+	// 数量
+	Num types.Decimal `json:"num"`
+	// 原始子单号，平台订单货品表主键,子订单唯一标识,同一个sid下通过本接口新增订单的oid（子订单编号）要保证唯一；如果oid重复,ERP生成系统单（递交）时会提示“订单货品数量不一致xxxxxx”
+	Oid string `json:"oid"`
+	// 子单类型，0正常货品 1虚拟货品 2服务（不传默认为0）
+	OrderType *int64 `json:"order_type,omitzero"`
+	// 单价
+	Price types.Decimal `json:"price"`
+	// 退款金额
+	RefundAmount types.Decimal `json:"refund_amount"`
+	// 退款标记，0无退款1取消退款,2已申请退款,3等待退货,4等待收货,5退款成功,6未付款关闭
+	RefundStatus int64 `json:"refund_status"`
+	// 备注
+	Remark string `json:"remark"`
+	// 分摊后总价
+	ShareAmount types.Decimal `json:"share_amount,omitzero"`
+	// 分摊优惠,退款不变
 	ShareDiscount types.Decimal `json:"share_discount"`
-	SpecID        string        `json:"spec_id"`
-	SpecName      string        `json:"spec_name,omitzero"`
-	SpecNo        string        `json:"spec_no"`
-	Status        int64         `json:"status"`
-	Tid           string        `json:"tid"`
-	TotalAmount   types.Decimal `json:"total_amount"`
+	// 平台规格ID，平台系统单品（SKU）的唯一标识
+	SpecID string `json:"spec_id"`
+	// 规格名称
+	SpecName string `json:"spec_name,omitzero"`
+	// 规格编码
+	SpecNo string `json:"spec_no"`
+	// 平台的状态，10未确认 20待尾款 30待发货 40部分发货 50已发货 60已签收 70已完成 80已退款 90已关闭
+	Status int64 `json:"status"`
+	// 原始订单号
+	Tid string `json:"tid"`
+	// 总价格
+	TotalAmount types.Decimal `json:"total_amount"`
 }
 
 type RawTradePushSelfRequestDiscountListItem struct {
+	// 优惠金额
 	Amount types.Decimal `json:"amount,omitzero"`
-	Detail string        `json:"detail,omitzero"`
-	Name   string        `json:"name,omitzero"`
-	Oid    string        `json:"oid"`
-	SN     string        `json:"sn,omitzero"`
-	Tid    string        `json:"tid"`
+	// 优惠详情
+	Detail string `json:"detail,omitzero"`
+	// 优惠名称
+	Name string `json:"name,omitzero"`
+	// 原始子单号
+	Oid string `json:"oid"`
+	// 唯一编码，平台上优惠的唯一标识
+	SN string `json:"sn,omitzero"`
+	// 原始订单号
+	Tid string `json:"tid"`
 }
 
 type RawTradePushSelfRequest struct {
-	ShopNo            string
-	RawTradeList      []RawTradePushSelfRequestRawTradeListItem
+	// 店铺编号(平台类型限自有)如何创建自有平台店铺
+	ShopNo string
+	// 原始单信息信息集合
+	RawTradeList []RawTradePushSelfRequestRawTradeListItem
+	// 原始子单信息集合
 	RawTradeOrderList []RawTradePushSelfRequestRawTradeOrderListItem
-	DiscountList      []RawTradePushSelfRequestDiscountListItem
+	// 优惠信息，不需要优惠明细可不传,优惠明细显示在订单管理界面的优惠明细Tab页
+	DiscountList []RawTradePushSelfRequestDiscountListItem
 }
 
 type RawTradePushSelfData struct {
+	// 更新订单数，返回的为更新订单的数量
 	ChgCount types.Int64 `json:"chg_count"`
+	// 新增订单数，返回的为新增订单的数量
 	NewCount types.Int64 `json:"new_count"`
 }
 
 type RawTradePushSelfResponse = types.Response[RawTradePushSelfData]
 
 // RawTradePushSelf 原始单推送 (sales.RawTrade.pushSelf)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=sales.RawTrade.pushSelf
 func (s *Service) RawTradePushSelf(ctx context.Context, request RawTradePushSelfRequest) (*RawTradePushSelfResponse, error) {
 	args := []any{request.ShopNo, request.RawTradeList, request.RawTradeOrderList}
 	if request.DiscountList != nil {

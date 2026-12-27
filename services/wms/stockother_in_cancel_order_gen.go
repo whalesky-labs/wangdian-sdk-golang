@@ -10,22 +10,29 @@ import (
 )
 
 type StockotherInCancelOrderRequest struct {
+	// 业务单号
 	OrderNoList []string
 }
 
 type StockotherInCancelOrderDataErrorDataItem struct {
-	ErrMsg  types.Text `json:"err_msg"`
+	// 错误原因
+	ErrMsg types.Text `json:"err_msg"`
+	// 单号
 	OrderNo types.Text `json:"order_no"`
 }
 
 type StockotherInCancelOrderData struct {
-	ErrorData   []StockotherInCancelOrderDataErrorDataItem `json:"error_data"`
-	SuccessData []types.Text                               `json:"success_data"`
+	// 失败数据，取消失败的单号和失败原因
+	ErrorData []StockotherInCancelOrderDataErrorDataItem `json:"error_data"`
+	// 成功数据，取消成功的单号
+	SuccessData []types.Text `json:"success_data"`
 }
 
 type StockotherInCancelOrderResponse = types.Response[StockotherInCancelOrderData]
 
 // StockotherInCancelOrder 其它入库业务单据取消 (wms.stockother.In.cancelOrder)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockother.In.cancelOrder
 func (s *Service) StockotherInCancelOrder(ctx context.Context, request StockotherInCancelOrderRequest) (*StockotherInCancelOrderResponse, error) {
 	return api.Call[StockotherInCancelOrderData](ctx, s.client, "wms.stockother.In.cancelOrder", nil, request.OrderNoList)
 }

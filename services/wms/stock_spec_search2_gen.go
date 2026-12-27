@@ -10,147 +10,279 @@ import (
 )
 
 type StockSpecSearch2Request struct {
-	EndTime       string   `json:"end_time,omitzero"`
-	Mask          *int64   `json:"mask,omitzero"`
-	NeedAlarmInfo *int64   `json:"need_alarm_info,omitzero"`
-	SpecNos       []string `json:"spec_nos,omitzero"`
-	StartTime     string   `json:"start_time,omitzero"`
-	Status        string   `json:"status,omitzero"`
-	WarehouseNo   string   `json:"warehouse_no,omitzero"`
+	// 结束时间(最后更新时间), 传入商家编码时可传空值
+	EndTime string `json:"end_time,omitzero"`
+	// 掩码，1: 返回销量统计数据; 2: 返回成本价数据; 3:返回销售统计数据和成本价数据不传默认为0
+	Mask *int64 `json:"mask,omitzero"`
+	// 是否需要警戒相关信息，0：否1：是 （比较影响性能 慎用）不传默认为0
+	NeedAlarmInfo *int64 `json:"need_alarm_info,omitzero"`
+	// 商家编码列表
+	SpecNos []string `json:"spec_nos,omitzero"`
+	// 开始时间(最后更新时间) , 传入商家编码时可传空值
+	StartTime string `json:"start_time,omitzero"`
+	// 状态
+	Status string `json:"status,omitzero"`
+	// 仓库编号
+	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type StockSpecSearch2DataDetailListItem struct {
-	AlarmDays           types.Decimal `json:"alarm_days,omitzero"`
-	AlarmDaysUpper      types.Decimal `json:"alarm_days_upper,omitzero"`
-	AlarmType           types.Int64   `json:"alarm_type"`
-	AuxUnitName         types.Text    `json:"aux_unit_name"`
-	AvailableNum        types.Text    `json:"available_num"`
-	AvailableSendStock  types.Decimal `json:"available_send_stock,omitzero"`
-	Barcode             types.Text    `json:"barcode"`
-	BrandName           types.Text    `json:"brand_name"`
-	BrandNo             types.Text    `json:"brand_no"`
-	ClassName           types.Text    `json:"class_name"`
-	CostPrice           types.Decimal `json:"cost_price,omitzero"`
-	Created             types.Text    `json:"created"`
-	CycleDays           types.Decimal `json:"cycle_days,omitzero"`
-	Defect              types.Bool    `json:"defect"`
-	FlagID              types.Int64   `json:"flag_id"`
-	FlagName            types.Text    `json:"flag_name"`
-	FollowerName        types.Text    `json:"follower_name"`
-	GoodProp1           types.Text    `json:"good_prop1"`
-	GoodProp10          types.Text    `json:"good_prop10"`
-	GoodProp11          types.Text    `json:"good_prop11"`
-	GoodProp12          types.Text    `json:"good_prop12"`
-	GoodProp13          types.Text    `json:"good_prop13"`
-	GoodProp14          types.Text    `json:"good_prop14"`
-	GoodProp15          types.Text    `json:"good_prop15"`
-	GoodProp16          types.Text    `json:"good_prop16"`
-	GoodProp17          types.Text    `json:"good_prop17"`
-	GoodProp18          types.Text    `json:"good_prop18"`
-	GoodProp19          types.Text    `json:"good_prop19"`
-	GoodProp2           types.Text    `json:"good_prop2"`
-	GoodProp20          types.Text    `json:"good_prop20"`
-	GoodProp3           types.Text    `json:"good_prop3"`
-	GoodProp4           types.Text    `json:"good_prop4"`
-	GoodProp5           types.Text    `json:"good_prop5"`
-	GoodProp6           types.Text    `json:"good_prop6"`
-	GoodProp7           types.Text    `json:"good_prop7"`
-	GoodProp8           types.Text    `json:"good_prop8"`
-	GoodProp9           types.Text    `json:"good_prop9"`
-	GoodsName           types.Text    `json:"goods_name"`
-	GoodsNo             types.Text    `json:"goods_no"`
-	ImgURL              types.Text    `json:"img_url"`
-	InspectNum          types.Decimal `json:"inspect_num,omitzero"`
-	LastInoutTime       types.Text    `json:"last_inout_time"`
-	LastPdTime          types.Text    `json:"last_pd_time"`
-	LockNum             types.Decimal `json:"lock_num,omitzero"`
-	Modified            types.Text    `json:"modified"`
-	Num14days           types.Decimal `json:"num_14days,omitzero"`
-	Num180days          types.Decimal `json:"num_180days,omitzero"`
-	Num60days           types.Decimal `json:"num_60days,omitzero"`
-	Num7days            types.Decimal `json:"num_7days,omitzero"`
-	Num90days           types.Decimal `json:"num_90days,omitzero"`
-	NumAll              types.Decimal `json:"num_all,omitzero"`
-	NumMonth            types.Decimal `json:"num_month,omitzero"`
-	NumYesterday        types.Decimal `json:"num_yesterday,omitzero"`
-	OrderNum            types.Decimal `json:"order_num,omitzero"`
-	PartPaidNum         types.Decimal `json:"part_paid_num,omitzero"`
-	PreOrderInNum       types.Text    `json:"pre_order_in_num"`
-	ProcessOnwayNum     types.Decimal `json:"process_onway_num,omitzero"`
-	Prop1               types.Text    `json:"prop1"`
-	Prop10              types.Text    `json:"prop10"`
-	Prop11              types.Text    `json:"prop11"`
-	Prop12              types.Text    `json:"prop12"`
-	Prop13              types.Text    `json:"prop13"`
-	Prop14              types.Text    `json:"prop14"`
-	Prop15              types.Text    `json:"prop15"`
-	Prop16              types.Text    `json:"prop16"`
-	Prop17              types.Text    `json:"prop17"`
-	Prop18              types.Text    `json:"prop18"`
-	Prop19              types.Text    `json:"prop19"`
-	Prop2               types.Text    `json:"prop2"`
-	Prop20              types.Text    `json:"prop20"`
-	Prop3               types.Text    `json:"prop3"`
-	Prop4               types.Text    `json:"prop4"`
-	Prop7               types.Text    `json:"prop7"`
-	Prop8               types.Text    `json:"prop8"`
-	Prop9               types.Text    `json:"prop9"`
-	ProviderName        types.Text    `json:"provider_name"`
-	PurchaseArriveNum   types.Decimal `json:"purchase_arrive_num,omitzero"`
-	PurchaseNum         types.Decimal `json:"purchase_num,omitzero"`
-	RecID               types.Int64   `json:"rec_id"`
-	RefundExchNum       types.Decimal `json:"refund_exch_num,omitzero"`
-	RefundNum           types.Decimal `json:"refund_num,omitzero"`
-	RefundOnwayNum      types.Decimal `json:"refund_onway_num,omitzero"`
-	Remark              types.Text    `json:"remark"`
-	ReturnExchNum       types.Decimal `json:"return_exch_num,omitzero"`
-	ReturnNum           types.Decimal `json:"return_num,omitzero"`
-	ReturnOnwayNum      types.Decimal `json:"return_onway_num,omitzero"`
-	SafeStock           types.Decimal `json:"safe_stock,omitzero"`
-	SafeStockUpper      types.Decimal `json:"safe_stock_upper,omitzero"`
-	SendingNum          types.Decimal `json:"sending_num,omitzero"`
-	ShortName           types.Text    `json:"short_name"`
-	SpecCode            types.Text    `json:"spec_code"`
-	SpecID              types.Int64   `json:"spec_id"`
-	SpecName            types.Text    `json:"spec_name"`
-	SpecNo              types.Text    `json:"spec_no"`
-	Status              types.Int64   `json:"status"`
-	StockNum            types.Decimal `json:"stock_num,omitzero"`
-	SubscribeNum        types.Decimal `json:"subscribe_num,omitzero"`
+	// 警戒天数下限
+	AlarmDays types.Decimal `json:"alarm_days,omitzero"`
+	// 警戒天数上限
+	AlarmDaysUpper types.Decimal `json:"alarm_days_upper,omitzero"`
+	// 警戒类型，0:"使用全局设置",1:"不刷新警戒库存",2:"按销售增长率刷新",3:"按历史平均销量刷新",4:"按历史加权平均销量刷新"
+	AlarmType types.Int64 `json:"alarm_type"`
+	// 辅助单位
+	AuxUnitName types.Text `json:"aux_unit_name"`
+	// 可用库存
+	AvailableNum types.Text `json:"available_num"`
+	// 可发库存
+	AvailableSendStock types.Decimal `json:"available_send_stock,omitzero"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 品牌名称
+	BrandName types.Text `json:"brand_name"`
+	// 品牌编号
+	BrandNo types.Text `json:"brand_no"`
+	// 货品分类
+	ClassName types.Text `json:"class_name"`
+	// 成本价 请求参数：mask（掩码）传为2和3时返回
+	CostPrice types.Decimal `json:"cost_price,omitzero"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 计算周期（天)，计算周期（天）
+	CycleDays types.Decimal `json:"cycle_days,omitzero"`
+	// 残次品，false,正品; true,残品
+	Defect types.Bool `json:"defect"`
+	// 标记 ID
+	FlagID types.Int64 `json:"flag_id"`
+	// 标记名称
+	FlagName types.Text `json:"flag_name"`
+	// 采购负责人
+	FollowerName types.Text `json:"follower_name"`
+	// 货品自定义属性1
+	GoodProp1 types.Text `json:"good_prop1"`
+	// 货品自定义属性10
+	GoodProp10 types.Text `json:"good_prop10"`
+	// 货品自定义属性11
+	GoodProp11 types.Text `json:"good_prop11"`
+	// 货品自定义属性12
+	GoodProp12 types.Text `json:"good_prop12"`
+	// 货品自定义属性13
+	GoodProp13 types.Text `json:"good_prop13"`
+	// 货品自定义属性14
+	GoodProp14 types.Text `json:"good_prop14"`
+	// 货品自定义属性15
+	GoodProp15 types.Text `json:"good_prop15"`
+	// 货品自定义属性16
+	GoodProp16 types.Text `json:"good_prop16"`
+	// 货品自定义属性17
+	GoodProp17 types.Text `json:"good_prop17"`
+	// 货品自定义属性18
+	GoodProp18 types.Text `json:"good_prop18"`
+	// 货品自定义属性19
+	GoodProp19 types.Text `json:"good_prop19"`
+	// 货品自定义属性2
+	GoodProp2 types.Text `json:"good_prop2"`
+	// 货品自定义属性20
+	GoodProp20 types.Text `json:"good_prop20"`
+	// 货品自定义属性3
+	GoodProp3 types.Text `json:"good_prop3"`
+	// 货品自定义属性4
+	GoodProp4 types.Text `json:"good_prop4"`
+	// 货品自定义属性5
+	GoodProp5 types.Text `json:"good_prop5"`
+	// 货品自定义属性6
+	GoodProp6 types.Text `json:"good_prop6"`
+	// 货品自定义属性7
+	GoodProp7 types.Text `json:"good_prop7"`
+	// 货品自定义属性8
+	GoodProp8 types.Text `json:"good_prop8"`
+	// 货品自定义属性9
+	GoodProp9 types.Text `json:"good_prop9"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 图片URL
+	ImgURL types.Text `json:"img_url"`
+	// 已质检库存
+	InspectNum types.Decimal `json:"inspect_num,omitzero"`
+	// 上次出入库时间
+	LastInoutTime types.Text `json:"last_inout_time"`
+	// 上次盘点时间
+	LastPdTime types.Text `json:"last_pd_time"`
+	// 锁定量，库存锁定量
+	LockNum types.Decimal `json:"lock_num,omitzero"`
+	// 修改时间
+	Modified types.Text `json:"modified"`
+	// 14天销量 请求参数：mask（掩码）传为1和3时返回
+	Num14days types.Decimal `json:"num_14days,omitzero"`
+	// 180天销量 请求参数：mask（掩码）传为1和3时返回
+	Num180days types.Decimal `json:"num_180days,omitzero"`
+	// 60天销量 请求参数：mask（掩码）传为1和3时返回
+	Num60days types.Decimal `json:"num_60days,omitzero"`
+	// 7天销量 请求参数：mask（掩码）传为1和3时返回
+	Num7days types.Decimal `json:"num_7days,omitzero"`
+	// 90天销量 请求参数：mask（掩码）传为1和3时返回
+	Num90days types.Decimal `json:"num_90days,omitzero"`
+	// 总销量 请求参数：mask（掩码）传为1和3时返回
+	NumAll types.Decimal `json:"num_all,omitzero"`
+	// 月销量 请求参数：mask（掩码）传为1和3时返回
+	NumMonth types.Decimal `json:"num_month,omitzero"`
+	// 昨日销量 请求参数：mask（掩码）传为1和3时返回
+	NumYesterday types.Decimal `json:"num_yesterday,omitzero"`
+	// 待审核量
+	OrderNum types.Decimal `json:"order_num,omitzero"`
+	// 部分付款库存
+	PartPaidNum types.Decimal `json:"part_paid_num,omitzero"`
+	// 采购预约在途量
+	PreOrderInNum types.Text `json:"pre_order_in_num"`
+	// 生产在途量
+	ProcessOnwayNum types.Decimal `json:"process_onway_num,omitzero"`
+	// 单品自定义属性1
+	Prop1 types.Text `json:"prop1"`
+	// 单品自定义属性10
+	Prop10 types.Text `json:"prop10"`
+	// 单品自定义属性11
+	Prop11 types.Text `json:"prop11"`
+	// 单品自定义属性12
+	Prop12 types.Text `json:"prop12"`
+	// 单品自定义属性13
+	Prop13 types.Text `json:"prop13"`
+	// 单品自定义属性14
+	Prop14 types.Text `json:"prop14"`
+	// 单品自定义属性15
+	Prop15 types.Text `json:"prop15"`
+	// 单品自定义属性16
+	Prop16 types.Text `json:"prop16"`
+	// 单品自定义属性17
+	Prop17 types.Text `json:"prop17"`
+	// 单品自定义属性18
+	Prop18 types.Text `json:"prop18"`
+	// 单品自定义属性19
+	Prop19 types.Text `json:"prop19"`
+	// 单品自定义属性2
+	Prop2 types.Text `json:"prop2"`
+	// 单品自定义属性20
+	Prop20 types.Text `json:"prop20"`
+	// 单品自定义属性3
+	Prop3 types.Text `json:"prop3"`
+	// 单品自定义属性4
+	Prop4 types.Text `json:"prop4"`
+	// 单品自定义属性7
+	Prop7 types.Text `json:"prop7"`
+	// 单品自定义属性8
+	Prop8 types.Text `json:"prop8"`
+	// 单品自定义属性9
+	Prop9 types.Text `json:"prop9"`
+	// 主供应商名称
+	ProviderName types.Text `json:"provider_name"`
+	// 采购到货量
+	PurchaseArriveNum types.Decimal `json:"purchase_arrive_num,omitzero"`
+	// 采购在途量
+	PurchaseNum types.Decimal `json:"purchase_num,omitzero"`
+	// 明细唯一键
+	RecID types.Int64 `json:"rec_id"`
+	// 销售换货在途量(卖家发给买家)
+	RefundExchNum types.Decimal `json:"refund_exch_num,omitzero"`
+	// 销售退货量
+	RefundNum types.Decimal `json:"refund_num,omitzero"`
+	// 销售退货在途量，销售换货在途量(从买家回到卖家)
+	RefundOnwayNum types.Decimal `json:"refund_onway_num,omitzero"`
+	// 库存备注，单品在当前仓库记录的备注
+	Remark types.Text `json:"remark"`
+	// 采购换货量
+	ReturnExchNum types.Decimal `json:"return_exch_num,omitzero"`
+	// 采购退货量
+	ReturnNum types.Decimal `json:"return_num,omitzero"`
+	// 采购换货在途量
+	ReturnOnwayNum types.Decimal `json:"return_onway_num,omitzero"`
+	// 警戒库存下限
+	SafeStock types.Decimal `json:"safe_stock,omitzero"`
+	// 警戒库存上限
+	SafeStockUpper types.Decimal `json:"safe_stock_upper,omitzero"`
+	// 待发货量
+	SendingNum types.Decimal `json:"sending_num,omitzero"`
+	// 货品简称
+	ShortName types.Text `json:"short_name"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 单品 ID，单品唯一键
+	SpecID types.Int64 `json:"spec_id"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 状态，0：未启用1：启用2：停用
+	Status types.Int64 `json:"status"`
+	// 库存量
+	StockNum types.Decimal `json:"stock_num,omitzero"`
+	// 预订单量
+	SubscribeNum types.Decimal `json:"subscribe_num,omitzero"`
+	// 自定义库存1
 	SysUserDefineStock1 types.Decimal `json:"sys_user_define_stock1,omitzero"`
+	// 自定义库存2
 	SysUserDefineStock2 types.Decimal `json:"sys_user_define_stock2,omitzero"`
-	ToOtherInNum        types.Decimal `json:"to_other_in_num,omitzero"`
-	ToOtherOutNum       types.Decimal `json:"to_other_out_num,omitzero"`
-	ToProcessInNum      types.Decimal `json:"to_process_in_num,omitzero"`
-	ToProcessOutNum     types.Decimal `json:"to_process_out_num,omitzero"`
-	ToPurchaseNum       types.Decimal `json:"to_purchase_num,omitzero"`
-	ToTransferNum       types.Decimal `json:"to_transfer_num,omitzero"`
-	TodayNum            types.Decimal `json:"today_num,omitzero"`
-	TradeReserveNum     types.Decimal `json:"trade_reserve_num,omitzero"`
-	TransferNum         types.Decimal `json:"transfer_num,omitzero"`
-	UnitName            types.Text    `json:"unit_name"`
-	UnpayNum            types.Decimal `json:"unpay_num,omitzero"`
-	WaitTransferNum     types.Decimal `json:"wait_transfer_num,omitzero"`
-	WarehouseID         types.Int64   `json:"warehouse_id"`
-	WarehouseName       types.Text    `json:"warehouse_name"`
-	WarehouseNo         types.Text    `json:"warehouse_no"`
-	WarehouseType       types.Int64   `json:"warehouse_type"`
-	Weight              types.Decimal `json:"weight,omitzero"`
-	WMSPreemptyDiff     types.Decimal `json:"wms_preempty_diff,omitzero"`
-	WMSPreemptyStock    types.Decimal `json:"wms_preempty_stock,omitzero"`
-	WMSStockDiff        types.Decimal `json:"wms_stock_diff,omitzero"`
-	WMSSyncStock        types.Decimal `json:"wms_sync_stock,omitzero"`
-	WMSSyncTime         types.Text    `json:"wms_sync_time"`
+	// 其他待入库量
+	ToOtherInNum types.Decimal `json:"to_other_in_num,omitzero"`
+	// 其他待出库量
+	ToOtherOutNum types.Decimal `json:"to_other_out_num,omitzero"`
+	// 生产待入库量
+	ToProcessInNum types.Decimal `json:"to_process_in_num,omitzero"`
+	// 生产待出库量
+	ToProcessOutNum types.Decimal `json:"to_process_out_num,omitzero"`
+	// 待采购量
+	ToPurchaseNum types.Decimal `json:"to_purchase_num,omitzero"`
+	// 待调出量
+	ToTransferNum types.Decimal `json:"to_transfer_num,omitzero"`
+	// 今日销量 请求参数：mask（掩码）传为1和3时返回
+	TodayNum types.Decimal `json:"today_num,omitzero"`
+	// 未发货订单总数
+	TradeReserveNum types.Decimal `json:"trade_reserve_num,omitzero"`
+	// 调拨在途量
+	TransferNum types.Decimal `json:"transfer_num,omitzero"`
+	// 单位
+	UnitName types.Text `json:"unit_name"`
+	// 未付款量
+	UnpayNum types.Decimal `json:"unpay_num,omitzero"`
+	// 待调拨量
+	WaitTransferNum types.Decimal `json:"wait_transfer_num,omitzero"`
+	// 仓库 ID，仓库唯一键
+	WarehouseID types.Int64 `json:"warehouse_id"`
+	// 仓库名称
+	WarehouseName types.Text `json:"warehouse_name"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
+	// 仓库类型0为普通,非0为外部WMS
+	WarehouseType types.Int64 `json:"warehouse_type"`
+	// 重量
+	Weight types.Decimal `json:"weight,omitzero"`
+	// 外部WMS同步时,占用库存差
+	WMSPreemptyDiff types.Decimal `json:"wms_preempty_diff,omitzero"`
+	// 外部WMS同步时占用库存
+	WMSPreemptyStock types.Decimal `json:"wms_preempty_stock,omitzero"`
+	// 库存差异，外部WMS同步时,与系统库存的差
+	WMSStockDiff types.Decimal `json:"wms_stock_diff,omitzero"`
+	// 外部库存，外部WMS同步时库存
+	WMSSyncStock types.Decimal `json:"wms_sync_stock,omitzero"`
+	// 与外部wms同步时间
+	WMSSyncTime types.Text `json:"wms_sync_time"`
 }
 
 type StockSpecSearch2Data struct {
+	// 数据节点
 	DetailList []StockSpecSearch2DataDetailListItem `json:"detail_list"`
-	TotalCount types.Int64                          `json:"total_count"`
+	// 总条数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockSpecSearch2Response = types.Response[StockSpecSearch2Data]
 
 // StockSpecSearch2 库存查询2 (wms.StockSpec.search2)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.StockSpec.search2
 func (s *Service) StockSpecSearch2(ctx context.Context, request StockSpecSearch2Request, pager types.Pager) (*StockSpecSearch2Response, error) {
 	return api.Call[StockSpecSearch2Data](ctx, s.client, "wms.StockSpec.search2", &pager, request)
 }

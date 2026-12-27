@@ -10,37 +10,56 @@ import (
 )
 
 type SettleOtherInUploadRequestOrderInfo struct {
-	FuzzyQuery         *bool         `json:"fuzzy_query,omitzero"`
-	IsCheck            *bool         `json:"is_check,omitzero"`
-	LogisticsCompanyNo string        `json:"logistics_company_no,omitzero"`
-	LogisticsNo        string        `json:"logistics_no,omitzero"`
-	OtherInNo          string        `json:"other_in_no"`
-	PostFee            types.Decimal `json:"post_fee,omitzero"`
-	ProviderNo         string        `json:"provider_no,omitzero"`
-	Remark             string        `json:"remark,omitzero"`
+	// 模糊查询，默认false,业务单号进行模糊查询匹配，匹配数量大于1条时会报错
+	FuzzyQuery *bool `json:"fuzzy_query,omitzero"`
+	// 是否审核，默认false,审核失败情况下单据会创建失败
+	IsCheck *bool `json:"is_check,omitzero"`
+	// 物流公司编号，ERP内手动维护的物流公司编号
+	LogisticsCompanyNo string `json:"logistics_company_no,omitzero"`
+	// 物流单号
+	LogisticsNo string `json:"logistics_no,omitzero"`
+	// 其它入库业务单号
+	OtherInNo string `json:"other_in_no"`
+	// 运费
+	PostFee types.Decimal `json:"post_fee,omitzero"`
+	// 供应商编号，填写供应商的情况下会校验供应商权限
+	ProviderNo string `json:"provider_no,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
 }
 
 type SettleOtherInUploadRequestDetailListItem struct {
-	Defect       *bool         `json:"defect,omitzero"`
-	Price        types.Decimal `json:"price,omitzero"`
-	Remark       string        `json:"remark,omitzero"`
+	// 是否残次品，true:残次品false:正品默认false
+	Defect *bool `json:"defect,omitzero"`
+	// 单价，不传默认为入库单明细的入库价
+	Price types.Decimal `json:"price,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 分摊邮费
 	SharePostFee types.Decimal `json:"share_post_fee,omitzero"`
-	SpecNo       string        `json:"spec_no"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
+	// 入库价，匹配对应入库价的明细，没有则按照商家编码+残次品的维度匹配
 	StockinPrice types.Decimal `json:"stockin_price,omitzero"`
 }
 
 type SettleOtherInUploadRequest struct {
-	OrderInfo  SettleOtherInUploadRequestOrderInfo
+	// 单据信息
+	OrderInfo SettleOtherInUploadRequestOrderInfo
+	// 明细信息
 	DetailList []SettleOtherInUploadRequestDetailListItem
 }
 
 type SettleOtherInUploadData struct {
+	// 结算单号
 	OrderNo types.Text `json:"order_no"`
 }
 
 type SettleOtherInUploadResponse = types.Response[SettleOtherInUploadData]
 
 // SettleOtherInUpload 其它入库业务结算单创建 (finance.settle.OtherIn.upload)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=finance.settle.OtherIn.upload
 func (s *Service) SettleOtherInUpload(ctx context.Context, request SettleOtherInUploadRequest) (*SettleOtherInUploadResponse, error) {
 	return api.Call[SettleOtherInUploadData](ctx, s.client, "finance.settle.OtherIn.upload", nil, request.OrderInfo, request.DetailList)
 }

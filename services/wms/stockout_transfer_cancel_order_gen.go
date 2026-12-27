@@ -10,12 +10,15 @@ import (
 )
 
 type StockoutTransferCancelOrderRequest struct {
+	// 调拨出库单号
 	TransferOutNo string
 }
 
 type StockoutTransferCancelOrderResponse = types.Response[types.Raw]
 
 // StockoutTransferCancelOrder 调拨单出库取消 (wms.stockout.Transfer.cancelOrder)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockout.Transfer.cancelOrder
 func (s *Service) StockoutTransferCancelOrder(ctx context.Context, request StockoutTransferCancelOrderRequest) (*StockoutTransferCancelOrderResponse, error) {
 	return api.Call[types.Raw](ctx, s.client, "wms.stockout.Transfer.cancelOrder", nil, request.TransferOutNo)
 }

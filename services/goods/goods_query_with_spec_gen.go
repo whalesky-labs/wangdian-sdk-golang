@@ -10,153 +10,285 @@ import (
 )
 
 type GoodsQueryWithSpecRequest struct {
-	Barcode     string `json:"barcode,omitzero"`
-	BrandName   string `json:"brand_name,omitzero"`
-	ClassName   string `json:"class_name,omitzero"`
-	EndTime     string `json:"end_time,omitzero"`
-	GoodsNo     string `json:"goods_no,omitzero"`
-	HideDeleted *bool  `json:"hide_deleted,omitzero"`
-	SpecNo      string `json:"spec_no,omitzero"`
-	StartTime   string `json:"start_time,omitzero"`
+	// 条码
+	Barcode string `json:"barcode,omitzero"`
+	// 品牌名称
+	BrandName string `json:"brand_name,omitzero"`
+	// 分类名称
+	ClassName string `json:"class_name,omitzero"`
+	// 结束时间，结束修改时间, 不填默认为当前时间 最大跨度为30天
+	EndTime string `json:"end_time,omitzero"`
+	// 货品编号
+	GoodsNo string `json:"goods_no,omitzero"`
+	// 是否隐藏已删除的货品。，0:返回全部;1:隐藏已删除 默认隐藏
+	HideDeleted *bool `json:"hide_deleted,omitzero"`
+	// 商家编码（如果不传时间，则spec_no和goods_no必须传一个）
+	SpecNo string `json:"spec_no,omitzero"`
+	// 开始时间，起始修改时间 最大跨度为30天
+	StartTime string `json:"start_time,omitzero"`
 }
 
 type GoodsQueryWithSpecDataGoodsListItemSpecListItemBarcodeListItem struct {
-	Barcode  types.Text  `json:"barcode"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 是否主条码1：是0：否·
 	IsMaster types.Int64 `json:"is_master"`
-	Modified types.Text  `json:"modified"`
-	Type     types.Int64 `json:"type"`
+	// 最后修改时间，格式: yyyy-MM-dd HH:mm:ss
+	Modified types.Text `json:"modified"`
+	// 类型，货品类型，这里默认为1
+	Type types.Int64 `json:"type"`
 }
 
 type GoodsQueryWithSpecDataGoodsListItemSpecListItem struct {
-	Barcode          types.Text                                                       `json:"barcode"`
-	BarcodeCount     types.Int64                                                      `json:"barcode_count"`
-	BarcodeList      []GoodsQueryWithSpecDataGoodsListItemSpecListItemBarcodeListItem `json:"barcode_list"`
-	CustomPrice1     types.Decimal                                                    `json:"custom_price1,omitzero"`
-	CustomPrice2     types.Decimal                                                    `json:"custom_price2,omitzero"`
-	Deleted          types.Int64                                                      `json:"deleted"`
-	ExchangeName     types.Text                                                       `json:"exchange_name"`
-	GoodsID          types.Int64                                                      `json:"goods_id"`
-	GoodsLabel       types.Text                                                       `json:"goods_label"`
-	Height           types.Decimal                                                    `json:"height,omitzero"`
-	ImgMoreURL       []types.Text                                                     `json:"img_more_url"`
-	ImgURL           types.Text                                                       `json:"img_url"`
-	IsLowerCost      types.Bool                                                       `json:"is_lower_cost"`
-	IsNotNeedExamine types.Int64                                                      `json:"is_not_need_examine"`
-	IsNotUseAir      types.Int64                                                      `json:"is_not_use_air"`
-	LargeType        types.Int64                                                      `json:"large_type"`
-	Length           types.Decimal                                                    `json:"length,omitzero"`
-	LowestPrice      types.Decimal                                                    `json:"lowest_price,omitzero"`
-	MarketPrice      types.Decimal                                                    `json:"market_price,omitzero"`
-	MaxLimitNum      types.Decimal                                                    `json:"max_limit_num,omitzero"`
-	MemberPrice      types.Decimal                                                    `json:"member_price,omitzero"`
-	PackScore        types.Decimal                                                    `json:"pack_score,omitzero"`
-	PickScore        types.Decimal                                                    `json:"pick_score,omitzero"`
-	Prop1            types.Text                                                       `json:"prop1"`
-	Prop10           types.Text                                                       `json:"prop10"`
-	Prop11           types.Text                                                       `json:"prop11"`
-	Prop12           types.Text                                                       `json:"prop12"`
-	Prop13           types.Text                                                       `json:"prop13"`
-	Prop14           types.Text                                                       `json:"prop14"`
-	Prop15           types.Text                                                       `json:"prop15"`
-	Prop16           types.Text                                                       `json:"prop16"`
-	Prop17           types.Text                                                       `json:"prop17"`
-	Prop18           types.Text                                                       `json:"prop18"`
-	Prop19           types.Text                                                       `json:"prop19"`
-	Prop2            types.Text                                                       `json:"prop2"`
-	Prop20           types.Text                                                       `json:"prop20"`
-	Prop3            types.Text                                                       `json:"prop3"`
-	Prop4            types.Text                                                       `json:"prop4"`
-	Prop5            types.Text                                                       `json:"prop5"`
-	Prop6            types.Text                                                       `json:"prop6"`
-	Prop7            types.Text                                                       `json:"prop7"`
-	Prop8            types.Text                                                       `json:"prop8"`
-	Prop9            types.Text                                                       `json:"prop9"`
-	ReceiveDays      types.Int64                                                      `json:"receive_days"`
-	Remark           types.Text                                                       `json:"remark"`
-	RetailPrice      types.Decimal                                                    `json:"retail_price,omitzero"`
-	SaleScore        types.Decimal                                                    `json:"sale_score,omitzero"`
-	SalesDays        types.Int64                                                      `json:"sales_days"`
-	ScanScore        types.Decimal                                                    `json:"scan_score,omitzero"`
-	SNType           types.Int64                                                      `json:"sn_type"`
-	SpecAuxUnit      types.Int64                                                      `json:"spec_aux_unit"`
-	SpecAuxUnitName  types.Text                                                       `json:"spec_aux_unit_name"`
-	SpecCode         types.Text                                                       `json:"spec_code"`
-	SpecCreated      types.Text                                                       `json:"spec_created"`
-	SpecFlagName     types.Text                                                       `json:"spec_flag_name"`
-	SpecID           types.Int64                                                      `json:"spec_id"`
-	SpecModified     types.Int64                                                      `json:"spec_modified"`
-	SpecName         types.Text                                                       `json:"spec_name"`
-	SpecNo           types.Text                                                       `json:"spec_no"`
-	SpecUnit         types.Int64                                                      `json:"spec_unit"`
-	SpecUnitName     types.Text                                                       `json:"spec_unit_name"`
-	TaxCode          types.Text                                                       `json:"tax_code"`
-	TaxRate          types.Decimal                                                    `json:"tax_rate,omitzero"`
-	ValidityDays     types.Int64                                                      `json:"validity_days"`
-	Weight           types.Decimal                                                    `json:"weight,omitzero"`
-	WholesalePrice   types.Decimal                                                    `json:"wholesale_price,omitzero"`
-	Width            types.Decimal                                                    `json:"width,omitzero"`
-	WMSProcessMask   types.Int64                                                      `json:"wms_process_mask"`
+	// 主条码
+	Barcode types.Text `json:"barcode"`
+	// 条码个数
+	BarcodeCount types.Int64 `json:"barcode_count"`
+	// 条码信息，没有时为空数组
+	BarcodeList []GoodsQueryWithSpecDataGoodsListItemSpecListItemBarcodeListItem `json:"barcode_list"`
+	// 自定义价格1
+	CustomPrice1 types.Decimal `json:"custom_price1,omitzero"`
+	// 自定义价格2
+	CustomPrice2 types.Decimal `json:"custom_price2,omitzero"`
+	// 货品已删除，0代表未删除 大于0代表已删除
+	Deleted types.Int64 `json:"deleted"`
+	// 备注换货货品的换货识别符（无值该字段不返回）
+	ExchangeName types.Text `json:"exchange_name"`
+	// 货品 ID，货品唯一键
+	GoodsID types.Int64 `json:"goods_id"`
+	// 货品标签，多个标签用英文逗号隔开
+	GoodsLabel types.Text `json:"goods_label"`
+	// 高(cm)
+	Height types.Decimal `json:"height,omitzero"`
+	// 更多图片，单品多张图片的 URL 列表（数组）
+	ImgMoreURL []types.Text `json:"img_more_url"`
+	// 图片URL
+	ImgURL types.Text `json:"img_url"`
+	// 允许低于成本价true：是false：否
+	IsLowerCost types.Bool `json:"is_lower_cost"`
+	// 是否出库不验货1：出库不验货0：出库验货
+	IsNotNeedExamine types.Int64 `json:"is_not_need_examine"`
+	// 航空禁运
+	IsNotUseAir types.Int64 `json:"is_not_use_air"`
+	// 拆分，大件类别0、 普通件1、 普通大件（可与非大件一起发）2、 独立大件（不可和小件一起发）3、按箱规拆分 -1、非单发件
+	LargeType types.Int64 `json:"large_type"`
+	// 长(cm)
+	Length types.Decimal `json:"length,omitzero"`
+	// 最低价
+	LowestPrice types.Decimal `json:"lowest_price,omitzero"`
+	// 市场价
+	MarketPrice types.Decimal `json:"market_price,omitzero"`
+	// 备注换货货品的最大限制数量（无值该字段不返回）
+	MaxLimitNum types.Decimal `json:"max_limit_num,omitzero"`
+	// 会员价
+	MemberPrice types.Decimal `json:"member_price,omitzero"`
+	// 打包积分
+	PackScore types.Decimal `json:"pack_score,omitzero"`
+	// 拣货积分
+	PickScore types.Decimal `json:"pick_score,omitzero"`
+	// 自定义属性1
+	Prop1 types.Text `json:"prop1"`
+	// 自定义属性10
+	Prop10 types.Text `json:"prop10"`
+	// 自定义属性11
+	Prop11 types.Text `json:"prop11"`
+	// 自定义属性12
+	Prop12 types.Text `json:"prop12"`
+	// 自定义属性13
+	Prop13 types.Text `json:"prop13"`
+	// 自定义属性14
+	Prop14 types.Text `json:"prop14"`
+	// 自定义属性15
+	Prop15 types.Text `json:"prop15"`
+	// 自定义属性16
+	Prop16 types.Text `json:"prop16"`
+	// 自定义属性17
+	Prop17 types.Text `json:"prop17"`
+	// 自定义属性18
+	Prop18 types.Text `json:"prop18"`
+	// 自定义属性19
+	Prop19 types.Text `json:"prop19"`
+	// 自定义属性2
+	Prop2 types.Text `json:"prop2"`
+	// 自定义属性20
+	Prop20 types.Text `json:"prop20"`
+	// 自定义属性3
+	Prop3 types.Text `json:"prop3"`
+	// 自定义属性4
+	Prop4 types.Text `json:"prop4"`
+	// 自定义属性5
+	Prop5 types.Text `json:"prop5"`
+	// 自定义属性6
+	Prop6 types.Text `json:"prop6"`
+	// 自定义属性7
+	Prop7 types.Text `json:"prop7"`
+	// 自定义属性8
+	Prop8 types.Text `json:"prop8"`
+	// 自定义属性9
+	Prop9 types.Text `json:"prop9"`
+	// 最佳收货天数
+	ReceiveDays types.Int64 `json:"receive_days"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 零售价
+	RetailPrice types.Decimal `json:"retail_price,omitzero"`
+	// 销售积分
+	SaleScore types.Decimal `json:"sale_score,omitzero"`
+	// 最佳销售天数
+	SalesDays types.Int64 `json:"sales_days"`
+	// 验货积分
+	ScanScore types.Decimal `json:"scan_score,omitzero"`
+	// 启用序列号(原is_sn_enable) 0:未启用 1:已启用
+	SNType types.Int64 `json:"sn_type"`
+	// 辅助单位 ID
+	SpecAuxUnit types.Int64 `json:"spec_aux_unit"`
+	// 辅助单位
+	SpecAuxUnitName types.Text `json:"spec_aux_unit_name"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 创建时间, 时间格式 YYYY-MM-DD HH:MM:SS
+	SpecCreated types.Text `json:"spec_created"`
+	// 单品标记名称
+	SpecFlagName types.Text `json:"spec_flag_name"`
+	// 单品 ID，单品唯一键
+	SpecID types.Int64 `json:"spec_id"`
+	// 最后修改时间
+	SpecModified types.Int64 `json:"spec_modified"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 基本单位 ID
+	SpecUnit types.Int64 `json:"spec_unit"`
+	// 基本单位
+	SpecUnitName types.Text `json:"spec_unit_name"`
+	// 税务编码
+	TaxCode types.Text `json:"tax_code"`
+	// 税率 (该字段已在客户端停止维护入口，仅支持历史已配置数据的查询。如需获取最新税率信息，请改用 tax_code 字段。)
+	TaxRate types.Decimal `json:"tax_rate,omitzero"`
+	// 有效期天数
+	ValidityDays types.Int64 `json:"validity_days"`
+	// 重量(kg)
+	Weight types.Decimal `json:"weight,omitzero"`
+	// 批发价
+	WholesalePrice types.Decimal `json:"wholesale_price,omitzero"`
+	// 宽(cm)
+	Width types.Decimal `json:"width,omitzero"`
+	// 仓库流程，默认0：无仓库流程（需要的仓库流程相加）2：无需验货 8：需要质检 16：无需拣货32：无需唯一码64：无需自动打印吊牌128：不计结构256：电子面单不打印512：不计绩效1024：管理克重2048：退货入库不校验
+	WMSProcessMask types.Int64 `json:"wms_process_mask"`
 }
 
 type GoodsQueryWithSpecDataGoodsListItem struct {
-	Alias         types.Text                                        `json:"alias"`
-	AuxUnit       types.Int64                                       `json:"aux_unit"`
-	AuxUnitName   types.Text                                        `json:"aux_unit_name"`
-	BrandID       types.Int64                                       `json:"brand_id"`
-	BrandName     types.Text                                        `json:"brand_name"`
-	BrandNo       types.Text                                        `json:"brand_no"`
-	ClassID       types.Int64                                       `json:"class_id"`
-	ClassName     types.Text                                        `json:"class_name"`
-	Deleted       types.Int64                                       `json:"deleted"`
-	FlagID        types.Int64                                       `json:"flag_id"`
-	FlagName      types.Text                                        `json:"flag_name"`
-	GoodsCreated  types.Text                                        `json:"goods_created"`
-	GoodsID       types.Int64                                       `json:"goods_id"`
-	GoodsModified types.Text                                        `json:"goods_modified"`
-	GoodsName     types.Text                                        `json:"goods_name"`
-	GoodsNo       types.Text                                        `json:"goods_no"`
-	GoodsType     types.Int64                                       `json:"goods_type"`
-	Modified      types.Text                                        `json:"modified"`
-	Origin        types.Text                                        `json:"origin"`
-	Pinyin        types.Text                                        `json:"pinyin"`
-	Prop1         types.Text                                        `json:"prop1"`
-	Prop10        types.Text                                        `json:"prop10"`
-	Prop11        types.Text                                        `json:"prop11"`
-	Prop12        types.Text                                        `json:"prop12"`
-	Prop13        types.Text                                        `json:"prop13"`
-	Prop14        types.Text                                        `json:"prop14"`
-	Prop15        types.Text                                        `json:"prop15"`
-	Prop16        types.Text                                        `json:"prop16"`
-	Prop17        types.Text                                        `json:"prop17"`
-	Prop18        types.Text                                        `json:"prop18"`
-	Prop19        types.Text                                        `json:"prop19"`
-	Prop2         types.Text                                        `json:"prop2"`
-	Prop20        types.Text                                        `json:"prop20"`
-	Prop3         types.Text                                        `json:"prop3"`
-	Prop4         types.Text                                        `json:"prop4"`
-	Prop5         types.Text                                        `json:"prop5"`
-	Prop6         types.Text                                        `json:"prop6"`
-	Prop7         types.Text                                        `json:"prop7"`
-	Prop8         types.Text                                        `json:"prop8"`
-	Prop9         types.Text                                        `json:"prop9"`
-	ProviderName  types.Text                                        `json:"provider_name"`
-	Remark        types.Text                                        `json:"remark"`
-	ShortName     types.Text                                        `json:"short_name"`
-	SpecCount     types.Int64                                       `json:"spec_count"`
-	SpecList      []GoodsQueryWithSpecDataGoodsListItemSpecListItem `json:"spec_list"`
-	Unit          types.Int64                                       `json:"unit"`
-	UnitName      types.Text                                        `json:"unit_name"`
-	WashingLabel  types.Text                                        `json:"washing_label"`
+	// 货品别名
+	Alias types.Text `json:"alias"`
+	// 辅助单位 ID
+	AuxUnit types.Int64 `json:"aux_unit"`
+	// 辅助单位
+	AuxUnitName types.Text `json:"aux_unit_name"`
+	// 品牌 ID
+	BrandID types.Int64 `json:"brand_id"`
+	// 品牌名称
+	BrandName types.Text `json:"brand_name"`
+	// 品牌编号
+	BrandNo types.Text `json:"brand_no"`
+	// 分类ID主键
+	ClassID types.Int64 `json:"class_id"`
+	// 分类名称
+	ClassName types.Text `json:"class_name"`
+	// 货品已删除，0代表未删除 大于0代表已删除
+	Deleted types.Int64 `json:"deleted"`
+	// 标记 ID
+	FlagID types.Int64 `json:"flag_id"`
+	// 标记名称
+	FlagName types.Text `json:"flag_name"`
+	// 创建时间, 时间格式 YYYY-MM-DD HH:MM:SS
+	GoodsCreated types.Text `json:"goods_created"`
+	// 货品 ID，唯一键
+	GoodsID types.Int64 `json:"goods_id"`
+	// 最后修改时间
+	GoodsModified types.Text `json:"goods_modified"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 货品类别0：其它1：销售货品2：原材料3：包装物4：周转材料5：虚拟商品6：固定资产8：分装箱9：周期送货品10：赠品
+	GoodsType types.Int64 `json:"goods_type"`
+	// 最后修改时间，格式：yyyy-MM-dd HH:mm:ss
+	Modified types.Text `json:"modified"`
+	// 产地
+	Origin types.Text `json:"origin"`
+	// 拼音
+	Pinyin types.Text `json:"pinyin"`
+	// 自定义属性1
+	Prop1 types.Text `json:"prop1"`
+	// 自定义属性10
+	Prop10 types.Text `json:"prop10"`
+	// 自定义属性11
+	Prop11 types.Text `json:"prop11"`
+	// 自定义属性12
+	Prop12 types.Text `json:"prop12"`
+	// 自定义属性13
+	Prop13 types.Text `json:"prop13"`
+	// 自定义属性14
+	Prop14 types.Text `json:"prop14"`
+	// 自定义属性15
+	Prop15 types.Text `json:"prop15"`
+	// 自定义属性16
+	Prop16 types.Text `json:"prop16"`
+	// 自定义属性17
+	Prop17 types.Text `json:"prop17"`
+	// 自定义属性18
+	Prop18 types.Text `json:"prop18"`
+	// 自定义属性19
+	Prop19 types.Text `json:"prop19"`
+	// 自定义属性2
+	Prop2 types.Text `json:"prop2"`
+	// 自定义属性20
+	Prop20 types.Text `json:"prop20"`
+	// 自定义属性3
+	Prop3 types.Text `json:"prop3"`
+	// 自定义属性4
+	Prop4 types.Text `json:"prop4"`
+	// 自定义属性5
+	Prop5 types.Text `json:"prop5"`
+	// 自定义属性6
+	Prop6 types.Text `json:"prop6"`
+	// 自定义属性7
+	Prop7 types.Text `json:"prop7"`
+	// 自定义属性8
+	Prop8 types.Text `json:"prop8"`
+	// 自定义属性9
+	Prop9 types.Text `json:"prop9"`
+	// 主供应商
+	ProviderName types.Text `json:"provider_name"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 货品简称
+	ShortName types.Text `json:"short_name"`
+	// 规格数
+	SpecCount types.Int64 `json:"spec_count"`
+	// 单品信息详情
+	SpecList []GoodsQueryWithSpecDataGoodsListItemSpecListItem `json:"spec_list"`
+	// 基本单位 ID
+	Unit types.Int64 `json:"unit"`
+	// 基本单位
+	UnitName types.Text `json:"unit_name"`
+	// 水洗标
+	WashingLabel types.Text `json:"washing_label"`
 }
 
 type GoodsQueryWithSpecData struct {
-	GoodsList  []GoodsQueryWithSpecDataGoodsListItem `json:"goods_list"`
-	TotalCount types.Int64                           `json:"total_count"`
+	// 货品数据
+	GoodsList []GoodsQueryWithSpecDataGoodsListItem `json:"goods_list"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type GoodsQueryWithSpecResponse = types.Response[GoodsQueryWithSpecData]
 
 // GoodsQueryWithSpec 货品档案查询 (goods.Goods.queryWithSpec)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=goods.Goods.queryWithSpec
 func (s *Service) GoodsQueryWithSpec(ctx context.Context, request GoodsQueryWithSpecRequest, pager types.Pager) (*GoodsQueryWithSpecResponse, error) {
 	return api.Call[GoodsQueryWithSpecData](ctx, s.client, "goods.Goods.queryWithSpec", &pager, request)
 }

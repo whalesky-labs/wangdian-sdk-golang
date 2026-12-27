@@ -10,39 +10,57 @@ import (
 )
 
 type StrategyVirtualWarehouseQueryRequest struct {
-	SysWarehouseNo     string `json:"sys_warehouse_no,omitzero"`
+	// 实体仓编号
+	SysWarehouseNo string `json:"sys_warehouse_no,omitzero"`
+	// 虚拟仓编号
 	VirtualWarehouseNo string `json:"virtual_warehouse_no,omitzero"`
 }
 
 type StrategyVirtualWarehouseQueryDataDetailListItemShopListItem struct {
-	ShopID   types.Int64 `json:"shop_id"`
-	ShopName types.Text  `json:"shop_name"`
-	ShopNo   types.Text  `json:"shop_no"`
+	// 店铺 ID，店铺唯一键
+	ShopID types.Int64 `json:"shop_id"`
+	// 店铺名称
+	ShopName types.Text `json:"shop_name"`
+	// 店铺编号
+	ShopNo types.Text `json:"shop_no"`
 }
 
 type StrategyVirtualWarehouseQueryDataDetailListItemSysWarehouseListItem struct {
-	WarehouseID   types.Int64 `json:"warehouse_id"`
-	WarehouseName types.Text  `json:"warehouse_name"`
-	WarehouseNo   types.Text  `json:"warehouse_no"`
+	// 实体仓 ID，实体仓唯一键
+	WarehouseID types.Int64 `json:"warehouse_id"`
+	// 实体仓名称
+	WarehouseName types.Text `json:"warehouse_name"`
+	// 实体仓编号
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type StrategyVirtualWarehouseQueryDataDetailListItem struct {
-	Name               types.Text                                                            `json:"name"`
-	ShopIDList         types.Text                                                            `json:"shop_id_list"`
-	ShopList           []StrategyVirtualWarehouseQueryDataDetailListItemShopListItem         `json:"shop_list"`
-	SysWarehouseList   []StrategyVirtualWarehouseQueryDataDetailListItemSysWarehouseListItem `json:"sys_warehouse_list"`
-	VirtualWarehouseID types.Int64                                                           `json:"virtual_warehouse_id"`
-	VirtualWarehouseNo types.Text                                                            `json:"virtual_warehouse_no"`
+	// 虚拟仓名称
+	Name types.Text `json:"name"`
+	// 店铺 ID 列表
+	ShopIDList types.Text `json:"shop_id_list"`
+	// 店铺列表
+	ShopList []StrategyVirtualWarehouseQueryDataDetailListItemShopListItem `json:"shop_list"`
+	// 实体仓列表
+	SysWarehouseList []StrategyVirtualWarehouseQueryDataDetailListItemSysWarehouseListItem `json:"sys_warehouse_list"`
+	// 虚拟仓 ID，虚拟仓唯一键
+	VirtualWarehouseID types.Int64 `json:"virtual_warehouse_id"`
+	// 虚拟仓编号
+	VirtualWarehouseNo types.Text `json:"virtual_warehouse_no"`
 }
 
 type StrategyVirtualWarehouseQueryData struct {
+	// 数据，明细数据
 	DetailList []StrategyVirtualWarehouseQueryDataDetailListItem `json:"detail_list"`
-	TotalCount types.Int64                                       `json:"total_count"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StrategyVirtualWarehouseQueryResponse = types.Response[StrategyVirtualWarehouseQueryData]
 
 // StrategyVirtualWarehouseQuery 虚拟仓信息查询 (setting.strategy.VirtualWarehouse.query)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.strategy.VirtualWarehouse.query
 func (s *Service) StrategyVirtualWarehouseQuery(ctx context.Context, request StrategyVirtualWarehouseQueryRequest, pager types.Pager) (*StrategyVirtualWarehouseQueryResponse, error) {
 	return api.Call[StrategyVirtualWarehouseQueryData](ctx, s.client, "setting.strategy.VirtualWarehouse.query", &pager, request)
 }

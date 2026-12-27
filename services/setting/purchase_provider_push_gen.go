@@ -10,39 +10,66 @@ import (
 )
 
 type PurchaseProviderPushRequest struct {
-	AccountBank     string `json:"account_bank,omitzero"`
-	AccountBankNo   string `json:"account_bank_no,omitzero"`
-	Address         string `json:"address,omitzero"`
+	// 收款银行
+	AccountBank string `json:"account_bank,omitzero"`
+	// 银行卡号
+	AccountBankNo string `json:"account_bank_no,omitzero"`
+	// 地址
+	Address string `json:"address,omitzero"`
+	// 到货天数
 	ArriveCycleDays *int64 `json:"arrive_cycle_days,omitzero"`
-	City            *int64 `json:"city,omitzero"`
-	CollectName     string `json:"collect_name,omitzero"`
-	Contact         string `json:"contact,omitzero"`
-	District        *int64 `json:"district,omitzero"`
-	Email           string `json:"email,omitzero"`
-	Fax             string `json:"fax,omitzero"`
-	IsDisabled      *int64 `json:"is_disabled,omitzero"`
-	Mobile          string `json:"mobile,omitzero"`
-	ProviderGroup   string `json:"provider_group,omitzero"`
-	ProviderName    string `json:"provider_name"`
-	ProviderNo      string `json:"provider_no"`
-	Province        *int64 `json:"province,omitzero"`
-	Qq              string `json:"qq,omitzero"`
-	Remark          string `json:"remark,omitzero"`
-	Shortname       string `json:"shortname,omitzero"`
-	Telno           string `json:"telno,omitzero"`
-	Wangwang        string `json:"wangwang,omitzero"`
-	Website         string `json:"website,omitzero"`
-	Zip             string `json:"zip,omitzero"`
+	// 城市ID
+	City *int64 `json:"city,omitzero"`
+	// 收款人
+	CollectName string `json:"collect_name,omitzero"`
+	// 联系人
+	Contact string `json:"contact,omitzero"`
+	// 地区ID
+	District *int64 `json:"district,omitzero"`
+	// 邮箱
+	Email string `json:"email,omitzero"`
+	// 传真
+	Fax string `json:"fax,omitzero"`
+	// 是否停用 0:否 1:是 默认为0
+	IsDisabled *int64 `json:"is_disabled,omitzero"`
+	// 手机
+	Mobile string `json:"mobile,omitzero"`
+	// 供应商分组
+	ProviderGroup string `json:"provider_group,omitzero"`
+	// 供应商名称
+	ProviderName string `json:"provider_name"`
+	// 供应商编号
+	ProviderNo string `json:"provider_no"`
+	// 省份ID
+	Province *int64 `json:"province,omitzero"`
+	// QQ 号
+	Qq string `json:"qq,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 跟进人（传值为员工的员工昵称）
+	Shortname string `json:"shortname,omitzero"`
+	// 固话
+	Telno string `json:"telno,omitzero"`
+	// 旺旺
+	Wangwang string `json:"wangwang,omitzero"`
+	// 网址
+	Website string `json:"website,omitzero"`
+	// 邮编
+	Zip string `json:"zip,omitzero"`
 }
 
 type PurchaseProviderPushData struct {
-	Message types.Text  `json:"message"`
-	Status  types.Int64 `json:"status"`
+	// 结果信息
+	Message types.Text `json:"message"`
+	// 状态码，0表示推送成功
+	Status types.Int64 `json:"status"`
 }
 
 type PurchaseProviderPushResponse = types.Response[PurchaseProviderPushData]
 
 // PurchaseProviderPush 供应商信息推送 (setting.PurchaseProvider.push)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.PurchaseProvider.push
 func (s *Service) PurchaseProviderPush(ctx context.Context, request PurchaseProviderPushRequest) (*PurchaseProviderPushResponse, error) {
 	return api.Call[PurchaseProviderPushData](ctx, s.client, "setting.PurchaseProvider.push", nil, request)
 }

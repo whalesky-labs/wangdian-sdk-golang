@@ -10,32 +10,46 @@ import (
 )
 
 type StockinSmartRefundUploadRequestRefundInfo struct {
-	Remark            string `json:"remark"`
+	// 退货备注,无备注可以传空字符串
+	Remark string `json:"remark"`
+	// 退货物流单号
 	ReturnLogisticsNo string `json:"return_logistics_no,omitzero"`
+	// 退货入库仓编号（不支持外部仓库）
 	ReturnWarehouseNo string `json:"return_warehouse_no"`
-	Tid               string `json:"tid"`
+	// 原始单号
+	Tid string `json:"tid"`
 }
 
 type StockinSmartRefundUploadRequestDetailMapListItem struct {
-	Remark     string        `json:"remark"`
-	SpecNo     string        `json:"spec_no"`
+	// 备注,无备注可以传空字符串
+	Remark string `json:"remark"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
+	// 入库数量
 	StockinNum types.Decimal `json:"stockin_num"`
 }
 
 type StockinSmartRefundUploadRequest struct {
-	RefundInfo       StockinSmartRefundUploadRequestRefundInfo
-	DetailMapList    []StockinSmartRefundUploadRequestDetailMapListItem
+	// 退货信息
+	RefundInfo StockinSmartRefundUploadRequestRefundInfo
+	// 退货货品详细信息
+	DetailMapList []StockinSmartRefundUploadRequestDetailMapListItem
+	// 是否允许退货货品数量大于购买数量
 	CreatePreStockin bool
 }
 
 type StockinSmartRefundUploadData struct {
+	// 入库单 ID
 	StockinID types.Int64 `json:"stockin_id"`
-	Type      types.Int64 `json:"type"`
+	// 类型，12：退货入库
+	Type types.Int64 `json:"type"`
 }
 
 type StockinSmartRefundUploadResponse = types.Response[StockinSmartRefundUploadData]
 
 // StockinSmartRefundUpload 快速退货 (wms.stockin.SmartRefund.upload)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockin.SmartRefund.upload
 func (s *Service) StockinSmartRefundUpload(ctx context.Context, request StockinSmartRefundUploadRequest) (*StockinSmartRefundUploadResponse, error) {
 	return api.Call[StockinSmartRefundUploadData](ctx, s.client, "wms.stockin.SmartRefund.upload", nil, request.RefundInfo, request.DetailMapList, request.CreatePreStockin)
 }

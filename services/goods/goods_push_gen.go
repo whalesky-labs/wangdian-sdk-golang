@@ -10,116 +10,217 @@ import (
 )
 
 type GoodsPushRequestGoodsInfo struct {
-	Alias        string `json:"alias,omitzero"`
-	AutoCreateBc *bool  `json:"auto_create_bc,omitzero"`
-	AuxUnitName  string `json:"aux_unit_name,omitzero"`
-	BrandName    string `json:"brand_name,omitzero"`
-	ClassName    string `json:"class_name,omitzero"`
-	FlagName     string `json:"flag_name,omitzero"`
-	GoodsName    string `json:"goods_name"`
-	GoodsNo      string `json:"goods_no"`
-	GoodsType    *int64 `json:"goods_type,omitzero"`
-	Origin       string `json:"origin,omitzero"`
-	Pinyin       string `json:"pinyin"`
-	Prop1        string `json:"prop1,omitzero"`
-	Prop10       string `json:"prop10,omitzero"`
-	Prop11       string `json:"prop11,omitzero"`
-	Prop12       string `json:"prop12,omitzero"`
-	Prop13       string `json:"prop13,omitzero"`
-	Prop14       string `json:"prop14,omitzero"`
-	Prop15       string `json:"prop15,omitzero"`
-	Prop16       string `json:"prop16,omitzero"`
-	Prop17       string `json:"prop17,omitzero"`
-	Prop18       string `json:"prop18,omitzero"`
-	Prop19       string `json:"prop19,omitzero"`
-	Prop2        string `json:"prop2,omitzero"`
-	Prop20       string `json:"prop20,omitzero"`
-	Prop3        string `json:"prop3,omitzero"`
-	Prop4        string `json:"prop4,omitzero"`
-	Prop5        string `json:"prop5,omitzero"`
-	Prop6        string `json:"prop6,omitzero"`
-	Prop7        string `json:"prop7,omitzero"`
-	Prop8        string `json:"prop8,omitzero"`
-	Prop9        string `json:"prop9,omitzero"`
-	Remark       string `json:"remark,omitzero"`
-	ShortName    string `json:"short_name,omitzero"`
-	UnitName     string `json:"unit_name,omitzero"`
+	// 货品别名
+	Alias string `json:"alias,omitzero"`
+	// 是否自动创建品牌和分类，如果品牌,分类不存在,是否自动创建.不填默认为false
+	AutoCreateBc *bool `json:"auto_create_bc,omitzero"`
+	// 辅助单位名称, 不传或为空则默认为’无’
+	AuxUnitName string `json:"aux_unit_name,omitzero"`
+	// 品牌名称, 不传或为空则默认为’无’
+	BrandName string `json:"brand_name,omitzero"`
+	// 分类名称,不传或为空则默认为’无’
+	ClassName string `json:"class_name,omitzero"`
+	// 标记名称，货品标记名称, 不传或为空则默认为’无’
+	FlagName string `json:"flag_name,omitzero"`
+	// 货品名称’
+	GoodsName string `json:"goods_name"`
+	// 货品编号
+	GoodsNo string `json:"goods_no"`
+	// 货品类别，默认0, 0：其它1：销售货品2：原材料3：包装物4：周转材料5：虚拟商品6：固定资产8：分装箱9：周期送货品10：赠品
+	GoodsType *int64 `json:"goods_type,omitzero"`
+	// 产地
+	Origin string `json:"origin,omitzero"`
+	// 拼音
+	Pinyin string `json:"pinyin"`
+	// 货品自定义属性1
+	Prop1 string `json:"prop1,omitzero"`
+	// 货品自定义属性10
+	Prop10 string `json:"prop10,omitzero"`
+	// 货品自定义属性11
+	Prop11 string `json:"prop11,omitzero"`
+	// 货品自定义属性12
+	Prop12 string `json:"prop12,omitzero"`
+	// 货品自定义属性13
+	Prop13 string `json:"prop13,omitzero"`
+	// 货品自定义属性14
+	Prop14 string `json:"prop14,omitzero"`
+	// 货品自定义属性15
+	Prop15 string `json:"prop15,omitzero"`
+	// 货品自定义属性16
+	Prop16 string `json:"prop16,omitzero"`
+	// 货品自定义属性17
+	Prop17 string `json:"prop17,omitzero"`
+	// 货品自定义属性18
+	Prop18 string `json:"prop18,omitzero"`
+	// 货品自定义属性19
+	Prop19 string `json:"prop19,omitzero"`
+	// 货品自定义属性2
+	Prop2 string `json:"prop2,omitzero"`
+	// 货品自定义属性20
+	Prop20 string `json:"prop20,omitzero"`
+	// 货品自定义属性3
+	Prop3 string `json:"prop3,omitzero"`
+	// 货品自定义属性4
+	Prop4 string `json:"prop4,omitzero"`
+	// 货品自定义属性5
+	Prop5 string `json:"prop5,omitzero"`
+	// 货品自定义属性6
+	Prop6 string `json:"prop6,omitzero"`
+	// 货品自定义属性7
+	Prop7 string `json:"prop7,omitzero"`
+	// 货品自定义属性8
+	Prop8 string `json:"prop8,omitzero"`
+	// 货品自定义属性9
+	Prop9 string `json:"prop9,omitzero"`
+	// 备注，货品备注
+	Remark string `json:"remark,omitzero"`
+	// 货品简称
+	ShortName string `json:"short_name,omitzero"`
+	// 基本单位名称, 不传或为空则默认为’无’
+	UnitName string `json:"unit_name,omitzero"`
 }
 
 type GoodsPushRequestSpecInfoListItem struct {
-	AuxUnitName    string        `json:"aux_unit_name,omitzero"`
-	AuxVolume      types.Decimal `json:"aux_volume,omitzero"`
-	Barcode        string        `json:"barcode,omitzero"`
-	ConsignScore   types.Decimal `json:"consign_score,omitzero"`
-	CustomPrice1   types.Decimal `json:"custom_price1,omitzero"`
-	CustomPrice2   types.Decimal `json:"custom_price2,omitzero"`
-	GoodsLabel     string        `json:"goods_label,omitzero"`
-	Height         types.Decimal `json:"height,omitzero"`
-	ImgURL         string        `json:"img_url,omitzero"`
-	InspectScore   types.Decimal `json:"inspect_score,omitzero"`
-	IsLowerCost    *bool         `json:"is_lower_cost,omitzero"`
-	LargeType      *int64        `json:"large_type,omitzero"`
-	Length         types.Decimal `json:"length,omitzero"`
-	LowestPrice    types.Decimal `json:"lowest_price,omitzero"`
-	MarketPrice    types.Decimal `json:"market_price,omitzero"`
-	MemberPrice    types.Decimal `json:"member_price,omitzero"`
-	OperateScore   types.Decimal `json:"operate_score,omitzero"`
-	PackScore      types.Decimal `json:"pack_score,omitzero"`
-	PackingScore   types.Decimal `json:"packing_score,omitzero"`
-	PickScore      types.Decimal `json:"pick_score,omitzero"`
-	Prop1          string        `json:"prop1,omitzero"`
-	Prop10         string        `json:"prop10,omitzero"`
-	Prop11         string        `json:"prop11,omitzero"`
-	Prop12         string        `json:"prop12,omitzero"`
-	Prop13         string        `json:"prop13,omitzero"`
-	Prop14         string        `json:"prop14,omitzero"`
-	Prop15         string        `json:"prop15,omitzero"`
-	Prop16         string        `json:"prop16,omitzero"`
-	Prop17         string        `json:"prop17,omitzero"`
-	Prop18         string        `json:"prop18,omitzero"`
-	Prop19         string        `json:"prop19,omitzero"`
-	Prop2          string        `json:"prop2,omitzero"`
-	Prop20         string        `json:"prop20,omitzero"`
-	Prop3          string        `json:"prop3,omitzero"`
-	Prop4          string        `json:"prop4,omitzero"`
-	Prop5          string        `json:"prop5,omitzero"`
-	Prop6          string        `json:"prop6,omitzero"`
-	Prop7          string        `json:"prop7,omitzero"`
-	Prop8          string        `json:"prop8,omitzero"`
-	Prop9          string        `json:"prop9,omitzero"`
-	ReceiveDays    *int64        `json:"receive_days,omitzero"`
-	Remark         string        `json:"remark,omitzero"`
-	RetailPrice    types.Decimal `json:"retail_price,omitzero"`
-	SaleScore      types.Decimal `json:"sale_score,omitzero"`
-	SalesDays      *int64        `json:"sales_days,omitzero"`
-	ScanScore      types.Decimal `json:"scan_score,omitzero"`
-	ShelveScore    types.Decimal `json:"shelve_score,omitzero"`
-	SNType         *int64        `json:"sn_type,omitzero"`
-	SortScore      types.Decimal `json:"sort_score,omitzero"`
-	SpecCode       string        `json:"spec_code,omitzero"`
-	SpecName       string        `json:"spec_name,omitzero"`
-	SpecNo         string        `json:"spec_no"`
-	StockinScore   types.Decimal `json:"stockin_score,omitzero"`
-	SupplyScore    types.Decimal `json:"supply_score,omitzero"`
-	TaxCode        string        `json:"tax_code,omitzero"`
-	UnitName       string        `json:"unit_name,omitzero"`
-	ValidityDays   *int64        `json:"validity_days,omitzero"`
-	ValidityType   *int64        `json:"validity_type,omitzero"`
-	WeighScore     types.Decimal `json:"weigh_score,omitzero"`
-	Weight         types.Decimal `json:"weight,omitzero"`
+	// 辅助单位名称
+	AuxUnitName string `json:"aux_unit_name,omitzero"`
+	// 辅助箱体积，记录单品按照箱规辅助单位计算出的完整箱规的体积
+	AuxVolume types.Decimal `json:"aux_volume,omitzero"`
+	// 条码
+	Barcode string `json:"barcode,omitzero"`
+	// 发货积分
+	ConsignScore types.Decimal `json:"consign_score,omitzero"`
+	// 自定义价格1
+	CustomPrice1 types.Decimal `json:"custom_price1,omitzero"`
+	// 自定义价格2
+	CustomPrice2 types.Decimal `json:"custom_price2,omitzero"`
+	// 货品标签
+	GoodsLabel string `json:"goods_label,omitzero"`
+	// 高
+	Height types.Decimal `json:"height,omitzero"`
+	// 图片链接
+	ImgURL string `json:"img_url,omitzero"`
+	// 质检积分
+	InspectScore types.Decimal `json:"inspect_score,omitzero"`
+	// 允许低于成本，默认0,0:不允许,1 允许
+	IsLowerCost *bool `json:"is_lower_cost,omitzero"`
+	// 拆分，默认0, 0非大件1普通大件2独立大件（不可和小件一起发) 3按箱规拆分 -1非单发件
+	LargeType *int64 `json:"large_type,omitzero"`
+	// 长
+	Length types.Decimal `json:"length,omitzero"`
+	// 最低价
+	LowestPrice types.Decimal `json:"lowest_price,omitzero"`
+	// 市场价
+	MarketPrice types.Decimal `json:"market_price,omitzero"`
+	// 会员价
+	MemberPrice types.Decimal `json:"member_price,omitzero"`
+	// 操作积分
+	OperateScore types.Decimal `json:"operate_score,omitzero"`
+	// 打包积分
+	PackScore types.Decimal `json:"pack_score,omitzero"`
+	// 分装积分
+	PackingScore types.Decimal `json:"packing_score,omitzero"`
+	// 拣货积分
+	PickScore types.Decimal `json:"pick_score,omitzero"`
+	// 单品自定义属性1
+	Prop1 string `json:"prop1,omitzero"`
+	// 单品自定义属性10
+	Prop10 string `json:"prop10,omitzero"`
+	// 单品自定义属性11
+	Prop11 string `json:"prop11,omitzero"`
+	// 单品自定义属性12
+	Prop12 string `json:"prop12,omitzero"`
+	// 单品自定义属性13
+	Prop13 string `json:"prop13,omitzero"`
+	// 单品自定义属性14
+	Prop14 string `json:"prop14,omitzero"`
+	// 单品自定义属性15
+	Prop15 string `json:"prop15,omitzero"`
+	// 单品自定义属性16
+	Prop16 string `json:"prop16,omitzero"`
+	// 单品自定义属性17
+	Prop17 string `json:"prop17,omitzero"`
+	// 单品自定义属性18
+	Prop18 string `json:"prop18,omitzero"`
+	// 单品自定义属性19
+	Prop19 string `json:"prop19,omitzero"`
+	// 单品自定义属性2
+	Prop2 string `json:"prop2,omitzero"`
+	// 单品自定义属性20
+	Prop20 string `json:"prop20,omitzero"`
+	// 单品自定义属性3
+	Prop3 string `json:"prop3,omitzero"`
+	// 单品自定义属性4
+	Prop4 string `json:"prop4,omitzero"`
+	// 单品自定义属性5
+	Prop5 string `json:"prop5,omitzero"`
+	// 单品自定义属性6
+	Prop6 string `json:"prop6,omitzero"`
+	// 单品自定义属性7
+	Prop7 string `json:"prop7,omitzero"`
+	// 单品自定义属性8
+	Prop8 string `json:"prop8,omitzero"`
+	// 单品自定义属性9
+	Prop9 string `json:"prop9,omitzero"`
+	// 最佳收货天数
+	ReceiveDays *int64 `json:"receive_days,omitzero"`
+	// 单品备注
+	Remark string `json:"remark,omitzero"`
+	// 零售价
+	RetailPrice types.Decimal `json:"retail_price,omitzero"`
+	// 销售积分
+	SaleScore types.Decimal `json:"sale_score,omitzero"`
+	// 最佳销售天数
+	SalesDays *int64 `json:"sales_days,omitzero"`
+	// 扫描积分
+	ScanScore types.Decimal `json:"scan_score,omitzero"`
+	// 上架积分
+	ShelveScore types.Decimal `json:"shelve_score,omitzero"`
+	// 启用序列号，默认0,0不启用序列号 1强序列号 2弱序列号
+	SNType *int64 `json:"sn_type,omitzero"`
+	// 分拣积分
+	SortScore types.Decimal `json:"sort_score,omitzero"`
+	// 规格码
+	SpecCode string `json:"spec_code,omitzero"`
+	// 规格名称
+	SpecName string `json:"spec_name,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
+	// 入库积分
+	StockinScore types.Decimal `json:"stockin_score,omitzero"`
+	// 补货积分
+	SupplyScore types.Decimal `json:"supply_score,omitzero"`
+	// 税务编码
+	TaxCode string `json:"tax_code,omitzero"`
+	// 基本单位名称
+	UnitName string `json:"unit_name,omitzero"`
+	// 有效期天数
+	ValidityDays *int64 `json:"validity_days,omitzero"`
+	// 保质期计算方式0：按天1：按月默认0
+	ValidityType *int64 `json:"validity_type,omitzero"`
+	// 称重积分
+	WeighScore types.Decimal `json:"weigh_score,omitzero"`
+	// 重量
+	Weight types.Decimal `json:"weight,omitzero"`
+	// 批发价
 	WholesalePrice types.Decimal `json:"wholesale_price,omitzero"`
-	Width          types.Decimal `json:"width,omitzero"`
-	WMSProcessMask *int64        `json:"wms_process_mask,omitzero"`
+	// 宽
+	Width types.Decimal `json:"width,omitzero"`
+	// 仓库流程
+	WMSProcessMask *int64 `json:"wms_process_mask,omitzero"`
 }
 
 type GoodsPushRequest struct {
-	GoodsInfo    GoodsPushRequestGoodsInfo
+	// 货品信息
+	GoodsInfo GoodsPushRequestGoodsInfo
+	// 单品信息列表，规格信息列表
 	SpecInfoList []GoodsPushRequestSpecInfoListItem
 }
 
 type GoodsPushResponse = types.Response[types.Int64]
 
 // GoodsPush 货品推送 (goods.Goods.push)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=goods.Goods.push
 func (s *Service) GoodsPush(ctx context.Context, request GoodsPushRequest) (*GoodsPushResponse, error) {
 	return api.Call[types.Int64](ctx, s.client, "goods.Goods.push", nil, request.GoodsInfo, request.SpecInfoList)
 }

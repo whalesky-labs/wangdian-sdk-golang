@@ -10,25 +10,35 @@ import (
 )
 
 type AddressProvinceSearchRequest struct {
-	EndTime   string `json:"end_time,omitzero"`
+	// 结束时间，最后修改时间
+	EndTime string `json:"end_time,omitzero"`
+	// 开始时间，最后修改时间
 	StartTime string `json:"start_time,omitzero"`
 }
 
 type AddressProvinceSearchDataDetailListItem struct {
-	CountryID  types.Int64 `json:"country_id"`
-	Modified   types.Text  `json:"modified"`
-	Name       types.Text  `json:"name"`
+	// 国家 ID
+	CountryID types.Int64 `json:"country_id"`
+	// 最后修改时间，yyyy-MM-dd HH:mm:ss格式
+	Modified types.Text `json:"modified"`
+	// 名称
+	Name types.Text `json:"name"`
+	// 省 ID
 	ProvinceID types.Int64 `json:"province_id"`
 }
 
 type AddressProvinceSearchData struct {
+	// 数据节点
 	DetailList []AddressProvinceSearchDataDetailListItem `json:"detail_list"`
-	TotalCount types.Int64                               `json:"total_count"`
+	// 总条数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type AddressProvinceSearchResponse = types.Response[AddressProvinceSearchData]
 
 // AddressProvinceSearch 地址查询-省 (setting.Address.provinceSearch)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.Address.provinceSearch
 func (s *Service) AddressProvinceSearch(ctx context.Context, request AddressProvinceSearchRequest, pager types.Pager) (*AddressProvinceSearchResponse, error) {
 	return api.Call[AddressProvinceSearchData](ctx, s.client, "setting.Address.provinceSearch", &pager, request)
 }

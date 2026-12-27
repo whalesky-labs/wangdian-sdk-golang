@@ -10,98 +10,178 @@ import (
 )
 
 type StockoutBaseSearchRequest struct {
-	EndTime     string `json:"end_time"`
-	OrderType   *int64 `json:"order_type,omitzero"`
-	SrcOrderNo  string `json:"src_order_no,omitzero"`
-	StartTime   string `json:"start_time"`
-	Status      *int64 `json:"status,omitzero"`
-	StockoutNo  string `json:"stockout_no,omitzero"`
+	// 结束时间，修改时间，时间格式 YYYY-MM-DD HH:MM:SS
+	EndTime string `json:"end_time"`
+	// 单据类型，2：调拨出库4：盘点出库5：生产出库8：正残转换出库9：jit出库14：采购退货21：其它出库24：外仓调整出库34：初始化出库80：借货出库
+	OrderType *int64 `json:"order_type,omitzero"`
+	// 源单号
+	SrcOrderNo string `json:"src_order_no,omitzero"`
+	// 开始时间，修改时间，时间格式 YYYY-MM-DD HH:MM:SS
+	StartTime string `json:"start_time"`
+	// 状态，5：已取消10：待放回48：未确认50：待审核51：缺货53：wms已接单54：获取面单58：档口锁定60：待分配61：排队中63：待补货65：待处理70：待发货73：爆款锁定75：待拣货77：拣货中79：已拣货90：延时发货110：已完成
+	Status *int64 `json:"status,omitzero"`
+	// 出库单号，传入单号可不传时间
+	StockoutNo string `json:"stockout_no,omitzero"`
+	// 仓库编号
 	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type StockoutBaseSearchDataOrderListItemDetailListItem struct {
-	AuxUnitID        types.Int64   `json:"aux_unit_id"`
-	AuxUnitName      types.Text    `json:"aux_unit_name"`
-	BatchID          types.Int64   `json:"batch_id"`
-	BatchNo          types.Text    `json:"batch_no"`
-	BatchRemark      types.Text    `json:"batch_remark"`
-	BrandName        types.Text    `json:"brand_name"`
-	BrandNo          types.Text    `json:"brand_no"`
+	// 辅助单位 ID
+	AuxUnitID types.Int64 `json:"aux_unit_id"`
+	// 辅助单位
+	AuxUnitName types.Text `json:"aux_unit_name"`
+	// 批次 ID
+	BatchID types.Int64 `json:"batch_id"`
+	// 批次号
+	BatchNo types.Text `json:"batch_no"`
+	// 批次备注
+	BatchRemark types.Text `json:"batch_remark"`
+	// 品牌名称
+	BrandName types.Text `json:"brand_name"`
+	// 品牌编号
+	BrandNo types.Text `json:"brand_no"`
+	// 审核时成本
 	CheckedCostPrice types.Decimal `json:"checked_cost_price,omitzero"`
-	Created          types.Text    `json:"created"`
-	Defect           types.Int64   `json:"defect"`
-	ExpireDate       types.Text    `json:"expire_date"`
-	GoodsID          types.Int64   `json:"goods_id"`
-	GoodsName        types.Text    `json:"goods_name"`
-	GoodsNo          types.Text    `json:"goods_no"`
-	GoodsType        types.Int64   `json:"goods_type"`
-	IsPackage        types.Bool    `json:"is_package"`
-	Modified         types.Text    `json:"modified"`
-	Num              types.Decimal `json:"num,omitzero"`
-	PositionID       types.Int64   `json:"position_id"`
-	PositionNo       types.Text    `json:"position_no"`
-	RecID            types.Int64   `json:"rec_id"`
-	Remark           types.Text    `json:"remark"`
-	ScanType         types.Int64   `json:"scan_type"`
-	SpecCode         types.Text    `json:"spec_code"`
-	SpecID           types.Int64   `json:"spec_id"`
-	SpecName         types.Text    `json:"spec_name"`
-	SpecNo           types.Text    `json:"spec_no"`
-	SrcOrderDetailID types.Int64   `json:"src_order_detail_id"`
-	StockoutID       types.Int64   `json:"stockout_id"`
-	Unit             types.Text    `json:"unit"`
-	UnitID           types.Int64   `json:"unit_id"`
-	UnitRatio        types.Decimal `json:"unit_ratio,omitzero"`
-	Weight           types.Decimal `json:"weight,omitzero"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 是否残次品0：正品1：残次品
+	Defect types.Int64 `json:"defect"`
+	// 有效期
+	ExpireDate types.Text `json:"expire_date"`
+	// 货品 ID
+	GoodsID types.Int64 `json:"goods_id"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 货品类型0：其他1：销售货品2：原料3：包材4：周转材料5：虚拟产品6：固定资产8：入库装箱9：周期送货品
+	GoodsType types.Int64 `json:"goods_type"`
+	// 是否包装
+	IsPackage types.Bool `json:"is_package"`
+	// 修改时间
+	Modified types.Text `json:"modified"`
+	// 数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 货位 ID
+	PositionID types.Int64 `json:"position_id"`
+	// 货位编号
+	PositionNo types.Text `json:"position_no"`
+	// 明细rec_id
+	RecID types.Int64 `json:"rec_id"`
+	// 明细备注
+	Remark types.Text `json:"remark"`
+	// 扫描类型，0：未验货5：图片验货
+	ScanType types.Int64 `json:"scan_type"`
+	// 规格编码
+	SpecCode types.Text `json:"spec_code"`
+	// 单品 ID
+	SpecID types.Int64 `json:"spec_id"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 源单明细 ID
+	SrcOrderDetailID types.Int64 `json:"src_order_detail_id"`
+	// 出库单 ID
+	StockoutID types.Int64 `json:"stockout_id"`
+	// 单位名称，优先取单品单位，为空则取货品单位
+	Unit types.Text `json:"unit"`
+	// 单位 ID
+	UnitID types.Int64 `json:"unit_id"`
+	// 单位换算系数
+	UnitRatio types.Decimal `json:"unit_ratio,omitzero"`
+	// 重量
+	Weight types.Decimal `json:"weight,omitzero"`
 }
 
 type StockoutBaseSearchDataOrderListItem struct {
-	CalcPostCost          types.Decimal                                       `json:"calc_post_cost,omitzero"`
-	CalcWeight            types.Decimal                                       `json:"calc_weight,omitzero"`
-	CheckedGoodsTotalCost types.Decimal                                       `json:"checked_goods_total_cost,omitzero"`
-	ConsignStatus         types.Int64                                         `json:"consign_status"`
-	ConsignTime           types.Text                                          `json:"consign_time"`
-	Created               types.Text                                          `json:"created"`
-	CustomType            types.Int64                                         `json:"custom_type"`
-	DetailList            []StockoutBaseSearchDataOrderListItemDetailListItem `json:"detail_list"`
-	ErrorInfo             types.Text                                          `json:"error_info"`
-	GoodsCount            types.Decimal                                       `json:"goods_count,omitzero"`
-	GoodsTypeCount        types.Int64                                         `json:"goods_type_count"`
-	LogisticsCompanyNo    types.Text                                          `json:"logistics_company_no"`
-	LogisticsID           types.Int64                                         `json:"logistics_id"`
-	LogisticsName         types.Text                                          `json:"logistics_name"`
-	LogisticsNo           types.Text                                          `json:"logistics_no"`
-	LogisticsType         types.Int64                                         `json:"logistics_type"`
-	Modified              types.Text                                          `json:"modified"`
-	OperatorID            types.Int64                                         `json:"operator_id"`
-	OperatorName          types.Text                                          `json:"operator_name"`
-	ReceiverCity          types.Int64                                         `json:"receiver_city"`
-	ReceiverCountry       types.Int64                                         `json:"receiver_country"`
-	ReceiverDistrict      types.Int64                                         `json:"receiver_district"`
-	ReceiverProvince      types.Int64                                         `json:"receiver_province"`
-	ReceiverZip           types.Text                                          `json:"receiver_zip"`
-	Remark                types.Text                                          `json:"remark"`
-	SrcOrderID            types.Int64                                         `json:"src_order_id"`
-	SrcOrderNo            types.Text                                          `json:"src_order_no"`
-	SrcOrderType          types.Int64                                         `json:"src_order_type"`
-	Status                types.Int64                                         `json:"status"`
-	StockoutID            types.Int64                                         `json:"stockout_id"`
-	StockoutNo            types.Text                                          `json:"stockout_no"`
-	WarehouseID           types.Int64                                         `json:"warehouse_id"`
-	WarehouseNo           types.Text                                          `json:"warehouse_no"`
-	WarehouseType         types.Int64                                         `json:"warehouse_type"`
-	WeighPostCost         types.Decimal                                       `json:"weigh_post_cost,omitzero"`
-	Weight                types.Decimal                                       `json:"weight,omitzero"`
+	// 预估邮费
+	CalcPostCost types.Decimal `json:"calc_post_cost,omitzero"`
+	// 预估重量
+	CalcWeight types.Decimal `json:"calc_weight,omitzero"`
+	// 审核时总成本
+	CheckedGoodsTotalCost types.Decimal `json:"checked_goods_total_cost,omitzero"`
+	// 发货状态1：已验货2：已称重16：已拣货32：电子面单回传64：已分拣128：配送清单打印4096：订单回告
+	ConsignStatus types.Int64 `json:"consign_status"`
+	// 发货时间
+	ConsignTime types.Text `json:"consign_time"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 其他出库自定义子类别
+	CustomType types.Int64 `json:"custom_type"`
+	// 出库明细
+	DetailList []StockoutBaseSearchDataOrderListItemDetailListItem `json:"detail_list"`
+	// 错误信息
+	ErrorInfo types.Text `json:"error_info"`
+	// 货品数量
+	GoodsCount types.Decimal `json:"goods_count,omitzero"`
+	// 货品种类数量
+	GoodsTypeCount types.Int64 `json:"goods_type_count"`
+	// 物流公司编号
+	LogisticsCompanyNo types.Text `json:"logistics_company_no"`
+	// 物流 ID
+	LogisticsID types.Int64 `json:"logistics_id"`
+	// 物流公司名称
+	LogisticsName types.Text `json:"logistics_name"`
+	// 物流单号
+	LogisticsNo types.Text `json:"logistics_no"`
+	// 物流类型
+	LogisticsType types.Int64 `json:"logistics_type"`
+	// 最后修改时间
+	Modified types.Text `json:"modified"`
+	// 操作员 ID
+	OperatorID types.Int64 `json:"operator_id"`
+	// 操作员
+	OperatorName types.Text `json:"operator_name"`
+	// 收件人城市
+	ReceiverCity types.Int64 `json:"receiver_city"`
+	// 收件人国家
+	ReceiverCountry types.Int64 `json:"receiver_country"`
+	// 收件人区
+	ReceiverDistrict types.Int64 `json:"receiver_district"`
+	// 收件人省
+	ReceiverProvince types.Int64 `json:"receiver_province"`
+	// 收件人邮编
+	ReceiverZip types.Text `json:"receiver_zip"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 源单 ID
+	SrcOrderID types.Int64 `json:"src_order_id"`
+	// 源单单号
+	SrcOrderNo types.Text `json:"src_order_no"`
+	// 单据类型2：调拨出库4：盘点出库5：生产出库8：正残转换出库9：jit出库14：采购退货21：其它出库24：外仓调整出库34：初始化出库80：借货出库
+	SrcOrderType types.Int64 `json:"src_order_type"`
+	// 出库单状态5：已取消10：待放回48：未确认50：待审核51：缺货53：wms已接单54：获取面单58：档口锁定60：待分配61：排队中63：待补货65：待处理70：待发货73：爆款锁定75：待拣货77：拣货中79：已拣货90：延时发货110：已完成
+	Status types.Int64 `json:"status"`
+	// 出库单 ID
+	StockoutID types.Int64 `json:"stockout_id"`
+	// 出库单号
+	StockoutNo types.Text `json:"stockout_no"`
+	// 仓库 ID
+	WarehouseID types.Int64 `json:"warehouse_id"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
+	// 仓库类型1：普通仓2：自流转3：奇门4：京东沧海6：抖音云仓125：代发126：分销
+	WarehouseType types.Int64 `json:"warehouse_type"`
+	// 称重邮资
+	WeighPostCost types.Decimal `json:"weigh_post_cost,omitzero"`
+	// 重量
+	Weight types.Decimal `json:"weight,omitzero"`
 }
 
 type StockoutBaseSearchData struct {
-	OrderList  []StockoutBaseSearchDataOrderListItem `json:"order_list"`
-	TotalCount types.Int64                           `json:"total_count"`
+	// 单据数据，出库单相关数据
+	OrderList []StockoutBaseSearchDataOrderListItem `json:"order_list"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockoutBaseSearchResponse = types.Response[StockoutBaseSearchData]
 
 // StockoutBaseSearch 出库单查询 (wms.stockout.Base.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockout.Base.search
 func (s *Service) StockoutBaseSearch(ctx context.Context, request StockoutBaseSearchRequest, pager types.Pager) (*StockoutBaseSearchResponse, error) {
 	return api.Call[StockoutBaseSearchData](ctx, s.client, "wms.stockout.Base.search", &pager, request)
 }

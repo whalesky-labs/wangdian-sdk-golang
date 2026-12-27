@@ -10,18 +10,24 @@ import (
 )
 
 type PurchaseApplyStopForApiRequest struct {
+	// 采购申请单号
 	ApplyList []string
 }
 
 type PurchaseApplyStopForApiDataItem struct {
-	Error     types.Text  `json:"error"`
+	// 错误信息
+	Error types.Text `json:"error"`
+	// 错误码
 	ErrorCode types.Int64 `json:"error_code"`
-	OrderNo   types.Text  `json:"order_no"`
+	// 采购申请单号
+	OrderNo types.Text `json:"order_no"`
 }
 
 type PurchaseApplyStopForApiResponse = types.Response[[]PurchaseApplyStopForApiDataItem]
 
 // PurchaseApplyStopForApi 采购申请单停止引用 (purchase.PurchaseApply.stopForApi)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=purchase.PurchaseApply.stopForApi
 func (s *Service) PurchaseApplyStopForApi(ctx context.Context, request PurchaseApplyStopForApiRequest) (*PurchaseApplyStopForApiResponse, error) {
 	return api.Call[[]PurchaseApplyStopForApiDataItem](ctx, s.client, "purchase.PurchaseApply.stopForApi", nil, request.ApplyList)
 }

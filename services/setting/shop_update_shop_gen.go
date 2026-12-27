@@ -10,28 +10,44 @@ import (
 )
 
 type ShopUpdateShopRequest struct {
-	Address  string `json:"address,omitzero"`
-	City     *int64 `json:"city,omitzero"`
-	Contact  string `json:"contact,omitzero"`
+	// 地址
+	Address string `json:"address,omitzero"`
+	// 市，代码表参考城市代码表
+	City *int64 `json:"city,omitzero"`
+	// 联系人
+	Contact string `json:"contact,omitzero"`
+	// 区，代码表参考城市代码表
 	District *int64 `json:"district,omitzero"`
-	Email    string `json:"email,omitzero"`
-	Mobile   string `json:"mobile,omitzero"`
+	// 邮箱
+	Email string `json:"email,omitzero"`
+	// 手机
+	Mobile string `json:"mobile,omitzero"`
+	// 省，代码表参考城市代码表
 	Province *int64 `json:"province,omitzero"`
-	Remark   string `json:"remark,omitzero"`
-	ShopNo   string `json:"shop_no"`
-	Telno    string `json:"telno,omitzero"`
-	Website  string `json:"website,omitzero"`
-	Zip      string `json:"zip,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 店铺编号
+	ShopNo string `json:"shop_no"`
+	// 电话
+	Telno string `json:"telno,omitzero"`
+	// 网址
+	Website string `json:"website,omitzero"`
+	// 邮编
+	Zip string `json:"zip,omitzero"`
 }
 
 type ShopUpdateShopData struct {
-	Message types.Text  `json:"message"`
-	Status  types.Int64 `json:"status"`
+	// 查询结果，更新成功返回OK
+	Message types.Text `json:"message"`
+	// 状态码，更新成功返回0
+	Status types.Int64 `json:"status"`
 }
 
 type ShopUpdateShopResponse = types.Response[ShopUpdateShopData]
 
 // ShopUpdateShop 店铺更新 (setting.Shop.updateShop)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.Shop.updateShop
 func (s *Service) ShopUpdateShop(ctx context.Context, request ShopUpdateShopRequest) (*ShopUpdateShopResponse, error) {
 	return api.Call[ShopUpdateShopData](ctx, s.client, "setting.Shop.updateShop", nil, request)
 }

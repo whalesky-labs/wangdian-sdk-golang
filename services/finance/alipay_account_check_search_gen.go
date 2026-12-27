@@ -10,47 +10,79 @@ import (
 )
 
 type AlipayAccountCheckSearchRequest struct {
-	EndTime    string `json:"end_time"`
-	PlatformID int64  `json:"platform_id"`
-	StartTime  string `json:"start_time"`
-	Status     *int64 `json:"status,omitzero"`
-	TimeType   *int64 `json:"time_type,omitzero"`
+	// 结束时间
+	EndTime string `json:"end_time"`
+	// 平台 ID
+	PlatformID int64 `json:"platform_id"`
+	// 开始时间
+	StartTime string `json:"start_time"`
+	// 对账单状态，0：未确认1：部分对账2：对账失败3：对账成功4：设置对账成功
+	Status *int64 `json:"status,omitzero"`
+	// 时间条件类型，1：最后修改时间2：发货时间3：对账时间4：确认收货时间默认1
+	TimeType *int64 `json:"time_type,omitzero"`
 }
 
 type AlipayAccountCheckSearchDataOrderItem struct {
-	AccountCheckNo types.Text    `json:"account_check_no"`
-	CheckRatio     types.Decimal `json:"check_ratio,omitzero"`
-	CheckTime      types.Text    `json:"check_time"`
-	ConfirmTime    types.Text    `json:"confirm_time"`
-	ConsignTime    types.Text    `json:"consign_time"`
-	CostAmount     types.Decimal `json:"cost_amount,omitzero"`
-	Created        types.Text    `json:"created"`
-	Modified       types.Text    `json:"modified"`
-	PayAmount      types.Decimal `json:"pay_amount,omitzero"`
-	PaymentNum     types.Decimal `json:"payment_num,omitzero"`
-	PlatformID     types.Int64   `json:"platform_id"`
-	RecID          types.Int64   `json:"rec_id"`
-	Receivable     types.Decimal `json:"receivable,omitzero"`
-	Received       types.Decimal `json:"received,omitzero"`
-	RefundAmount   types.Decimal `json:"refund_amount,omitzero"`
-	RefundNum      types.Decimal `json:"refund_num,omitzero"`
-	SendAmount     types.Decimal `json:"send_amount,omitzero"`
-	SendNum        types.Decimal `json:"send_num,omitzero"`
-	ShopID         types.Int64   `json:"shop_id"`
-	ShopName       types.Text    `json:"shop_name"`
-	ShopNo         types.Text    `json:"shop_no"`
-	Status         types.Int64   `json:"status"`
-	Tid            types.Text    `json:"tid"`
+	// 对账单号
+	AccountCheckNo types.Text `json:"account_check_no"`
+	// 对账比例
+	CheckRatio types.Decimal `json:"check_ratio,omitzero"`
+	// 对账时间
+	CheckTime types.Text `json:"check_time"`
+	// 确认收货时间
+	ConfirmTime types.Text `json:"confirm_time"`
+	// 发货时间
+	ConsignTime types.Text `json:"consign_time"`
+	// 其他费用
+	CostAmount types.Decimal `json:"cost_amount,omitzero"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 最后修改时间
+	Modified types.Text `json:"modified"`
+	// 收支金额
+	PayAmount types.Decimal `json:"pay_amount,omitzero"`
+	// 账单数量
+	PaymentNum types.Decimal `json:"payment_num,omitzero"`
+	// 平台 ID
+	PlatformID types.Int64 `json:"platform_id"`
+	// 对账单唯一 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 应收金额
+	Receivable types.Decimal `json:"receivable,omitzero"`
+	// 已收金额
+	Received types.Decimal `json:"received,omitzero"`
+	// 退款金额
+	RefundAmount types.Decimal `json:"refund_amount,omitzero"`
+	// 退款数量
+	RefundNum types.Decimal `json:"refund_num,omitzero"`
+	// 发货金额
+	SendAmount types.Decimal `json:"send_amount,omitzero"`
+	// 发货数量
+	SendNum types.Decimal `json:"send_num,omitzero"`
+	// 店铺 ID
+	ShopID types.Int64 `json:"shop_id"`
+	// 店铺名称
+	ShopName types.Text `json:"shop_name"`
+	// 店铺编号
+	ShopNo types.Text `json:"shop_no"`
+	// 对账状态0：未确认1：部分对账2：对账失败3：对账成功4：设置对账成功
+	Status types.Int64 `json:"status"`
+	// 原始单号
+	Tid types.Text `json:"tid"`
 }
 
 type AlipayAccountCheckSearchData struct {
-	Order      []AlipayAccountCheckSearchDataOrderItem `json:"order"`
-	TotalCount types.Int64                             `json:"total_count"`
+	// 明细信息
+	Order []AlipayAccountCheckSearchDataOrderItem `json:"order"`
+	// 总数，查询单据总条数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type AlipayAccountCheckSearchResponse = types.Response[AlipayAccountCheckSearchData]
 
 // AlipayAccountCheckSearch 平台对账单查询 (finance.AlipayAccountCheck.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=finance.AlipayAccountCheck.search
 func (s *Service) AlipayAccountCheckSearch(ctx context.Context, request AlipayAccountCheckSearchRequest, pager types.Pager) (*AlipayAccountCheckSearchResponse, error) {
 	return api.Call[AlipayAccountCheckSearchData](ctx, s.client, "finance.AlipayAccountCheck.search", &pager, request)
 }

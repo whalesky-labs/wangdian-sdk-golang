@@ -10,71 +10,121 @@ import (
 )
 
 type StockPdQueryStockPdInDetailRequest struct {
-	EndTime     string `json:"end_time"`
-	SrcOrderNo  string `json:"src_order_no,omitzero"`
-	StartTime   string `json:"start_time"`
-	Status      string `json:"status,omitzero"`
-	StockinNo   string `json:"stockin_no,omitzero"`
-	TimeType    *int64 `json:"time_type,omitzero"`
+	// 结束时间，上同开始时间
+	EndTime string `json:"end_time"`
+	// 盘点单号
+	SrcOrderNo string `json:"src_order_no,omitzero"`
+	// 开始时间，起始时间，若无入库单号或源单号，则为必填
+	StartTime string `json:"start_time"`
+	// 入库单状态，英文逗号拼接的状态值: 10=已取消20=编辑中30=待审核37=待质检40=质检确认60=待结算70=暂估结算80=已完成
+	Status string `json:"status,omitzero"`
+	// 入库单号
+	StockinNo string `json:"stockin_no,omitzero"`
+	// 时间类型，查询时间限制类型。1:最后修改时间2:审核时间默认1
+	TimeType *int64 `json:"time_type,omitzero"`
+	// 仓库编号
 	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type StockPdQueryStockPdInDetailDataOrderItemDetailListItemSNListItem struct {
+	// 辅助序列号
 	SecondSN types.Text `json:"second_sn"`
-	SN       types.Text `json:"sn"`
+	// 序列号
+	SN types.Text `json:"sn"`
+	// 序列号集合码
 	SNListNo types.Text `json:"sn_list_no"`
 }
 
 type StockPdQueryStockPdInDetailDataOrderItemDetailListItem struct {
-	BatchNo        types.Text                                                         `json:"batch_no"`
-	BrandName      types.Text                                                         `json:"brand_name"`
-	BrandNo        types.Text                                                         `json:"brand_no"`
-	Defect         types.Bool                                                         `json:"defect"`
-	ExpireDate     types.Text                                                         `json:"expire_date"`
-	GoodsCount     types.Decimal                                                      `json:"goods_count,omitzero"`
-	GoodsName      types.Text                                                         `json:"goods_name"`
-	GoodsNo        types.Text                                                         `json:"goods_no"`
-	GoodsUnit      types.Text                                                         `json:"goods_unit"`
-	PositionNo     types.Text                                                         `json:"position_no"`
-	ProductionDate types.Text                                                         `json:"production_date"`
-	Prop2          types.Text                                                         `json:"prop2"`
-	RecID          types.Int64                                                        `json:"rec_id"`
-	Remark         types.Text                                                         `json:"remark"`
-	RightNum       types.Decimal                                                      `json:"right_num,omitzero"`
-	SNList         []StockPdQueryStockPdInDetailDataOrderItemDetailListItemSNListItem `json:"sn_list"`
-	SpecCode       types.Text                                                         `json:"spec_code"`
-	SpecName       types.Text                                                         `json:"spec_name"`
-	SpecNo         types.Text                                                         `json:"spec_no"`
-	StockinID      types.Int64                                                        `json:"stockin_id"`
-	TotalCost      types.Decimal                                                      `json:"total_cost,omitzero"`
+	// 批次号，如果没有则返回空字符串
+	BatchNo types.Text `json:"batch_no"`
+	// 品牌名称
+	BrandName types.Text `json:"brand_name"`
+	// 品牌编号
+	BrandNo types.Text `json:"brand_no"`
+	// 是否残次品，true：残次品false：正品
+	Defect types.Bool `json:"defect"`
+	// 有效期，如果没有则返回空字符串
+	ExpireDate types.Text `json:"expire_date"`
+	// 数量
+	GoodsCount types.Decimal `json:"goods_count,omitzero"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 单位
+	GoodsUnit types.Text `json:"goods_unit"`
+	// 货位编号
+	PositionNo types.Text `json:"position_no"`
+	// 生产日期，如果没有则返回空字符串
+	ProductionDate types.Text `json:"production_date"`
+	// 自定义属性2（货品档案单品自定义属性2）
+	Prop2 types.Text `json:"prop2"`
+	// 明细 ID(主键)
+	RecID types.Int64 `json:"rec_id"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 调整后数量
+	RightNum types.Decimal `json:"right_num,omitzero"`
+	// 序列号信息
+	SNList []StockPdQueryStockPdInDetailDataOrderItemDetailListItemSNListItem `json:"sn_list"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 入库单ID
+	StockinID types.Int64 `json:"stockin_id"`
+	// 成本价(存货成本*数量)
+	TotalCost types.Decimal `json:"total_cost,omitzero"`
 }
 
 type StockPdQueryStockPdInDetailDataOrderItem struct {
-	CheckTime     types.Text                                               `json:"check_time"`
-	CreatedTime   types.Text                                               `json:"created_time"`
-	DetailList    []StockPdQueryStockPdInDetailDataOrderItemDetailListItem `json:"detail_list"`
-	GoodsCount    types.Decimal                                            `json:"goods_count,omitzero"`
-	OperatorName  types.Text                                               `json:"operator_name"`
-	OrderNo       types.Text                                               `json:"order_no"`
-	PdOrderRemark types.Text                                               `json:"pd_order_remark"`
-	Remark        types.Text                                               `json:"remark"`
-	SrcOrderNo    types.Text                                               `json:"src_order_no"`
-	Status        types.Int64                                              `json:"status"`
-	StockinID     types.Int64                                              `json:"stockin_id"`
-	StockinTime   types.Text                                               `json:"stockin_time"`
-	TotalPrice    types.Decimal                                            `json:"total_price,omitzero"`
-	WarehouseName types.Text                                               `json:"warehouse_name"`
-	WarehouseNo   types.Text                                               `json:"warehouse_no"`
+	// 审核时间
+	CheckTime types.Text `json:"check_time"`
+	// 创建时间
+	CreatedTime types.Text `json:"created_time"`
+	// 入库单明细
+	DetailList []StockPdQueryStockPdInDetailDataOrderItemDetailListItem `json:"detail_list"`
+	// 货品总数
+	GoodsCount types.Decimal `json:"goods_count,omitzero"`
+	// 操作人
+	OperatorName types.Text `json:"operator_name"`
+	// 入库单号
+	OrderNo types.Text `json:"order_no"`
+	// 盘点单备注
+	PdOrderRemark types.Text `json:"pd_order_remark"`
+	// 入库单备注
+	Remark types.Text `json:"remark"`
+	// 源单号
+	SrcOrderNo types.Text `json:"src_order_no"`
+	// 入库单状态，状态值:10=已取消20=编辑中30=待审核37=待质检40=质检确认60=待结算70=暂估结算80=已完成
+	Status types.Int64 `json:"status"`
+	// 入库单ID
+	StockinID types.Int64 `json:"stockin_id"`
+	// 最后修改时间
+	StockinTime types.Text `json:"stockin_time"`
+	// 总成本价
+	TotalPrice types.Decimal `json:"total_price,omitzero"`
+	// 仓库名称
+	WarehouseName types.Text `json:"warehouse_name"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type StockPdQueryStockPdInDetailData struct {
-	Order      []StockPdQueryStockPdInDetailDataOrderItem `json:"order"`
-	TotalCount types.Int64                                `json:"total_count"`
+	// 单据数据，入库单相关数据
+	Order []StockPdQueryStockPdInDetailDataOrderItem `json:"order"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockPdQueryStockPdInDetailResponse = types.Response[StockPdQueryStockPdInDetailData]
 
 // StockPdQueryStockPdInDetail 盘点入库单查询 (wms.StockPd.queryStockPdInDetail)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.StockPd.queryStockPdInDetail
 func (s *Service) StockPdQueryStockPdInDetail(ctx context.Context, request StockPdQueryStockPdInDetailRequest, pager types.Pager) (*StockPdQueryStockPdInDetailResponse, error) {
 	return api.Call[StockPdQueryStockPdInDetailData](ctx, s.client, "wms.StockPd.queryStockPdInDetail", &pager, request)
 }

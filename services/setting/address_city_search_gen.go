@@ -10,26 +10,37 @@ import (
 )
 
 type AddressCitySearchRequest struct {
-	EndTime    string `json:"end_time,omitzero"`
+	// 结束时间，最后修改时间
+	EndTime string `json:"end_time,omitzero"`
+	// 省 ID
 	ProvinceID *int64 `json:"province_id,omitzero"`
-	StartTime  string `json:"start_time,omitzero"`
+	// 开始时间，最后修改时间
+	StartTime string `json:"start_time,omitzero"`
 }
 
 type AddressCitySearchDataDetailListItem struct {
-	CityID     types.Int64 `json:"city_id"`
-	Modified   types.Text  `json:"modified"`
-	Name       types.Text  `json:"name"`
+	// 市 ID
+	CityID types.Int64 `json:"city_id"`
+	// 最后修改时间，yyyy-MM-dd HH:mm:ss格式
+	Modified types.Text `json:"modified"`
+	// 名称
+	Name types.Text `json:"name"`
+	// 省 ID
 	ProvinceID types.Int64 `json:"province_id"`
 }
 
 type AddressCitySearchData struct {
+	// 数据节点
 	DetailList []AddressCitySearchDataDetailListItem `json:"detail_list"`
-	TotalCount types.Int64                           `json:"total_count"`
+	// 总条数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type AddressCitySearchResponse = types.Response[AddressCitySearchData]
 
 // AddressCitySearch 地址查询-市 (setting.Address.citySearch)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.Address.citySearch
 func (s *Service) AddressCitySearch(ctx context.Context, request AddressCitySearchRequest, pager types.Pager) (*AddressCitySearchResponse, error) {
 	return api.Call[AddressCitySearchData](ctx, s.client, "setting.Address.citySearch", &pager, request)
 }

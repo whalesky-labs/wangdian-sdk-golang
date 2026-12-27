@@ -10,102 +10,186 @@ import (
 )
 
 type StocktransferManageQueryWithDetailRequest struct {
-	EndTime         string `json:"end_time"`
+	// 结束时间，最后修改时间
+	EndTime string `json:"end_time"`
+	// 源仓库编号
 	FromWarehouseNo string `json:"from_warehouse_no,omitzero"`
-	FuzzyQuery      *bool  `json:"fuzzy_query,omitzero"`
-	StartTime       string `json:"start_time"`
-	Status          string `json:"status,omitzero"`
-	ToWarehouseNo   string `json:"to_warehouse_no,omitzero"`
-	TransferNo      string `json:"transfer_no,omitzero"`
+	// 模糊查询，默认false,业务单号进行模糊查询匹配，匹配数量大于1条时会报错
+	FuzzyQuery *bool `json:"fuzzy_query,omitzero"`
+	// 开始时间，最后修改时间
+	StartTime string `json:"start_time"`
+	// 调拨单状态，10：已取消20：编辑中30：待审核40：已审核50：调拨中80：待结算90：调拨完成多个状态之间使用英文逗号分隔
+	Status string `json:"status,omitzero"`
+	// 目标仓库编号
+	ToWarehouseNo string `json:"to_warehouse_no,omitzero"`
+	// 调拨单号
+	TransferNo string `json:"transfer_no,omitzero"`
 }
 
 type StocktransferManageQueryWithDetailDataOrderItemDetailsListItem struct {
-	AuxNum         types.Decimal `json:"aux_num,omitzero"`
-	AuxUnitName    types.Text    `json:"aux_unit_name"`
-	Barcode        types.Text    `json:"barcode"`
-	BatchID        types.Int64   `json:"batch_id"`
-	BatchNo        types.Text    `json:"batch_no"`
-	BatchRemark    types.Text    `json:"batch_remark"`
-	BrandName      types.Text    `json:"brand_name"`
-	Created        types.Text    `json:"created"`
-	Defect         types.Bool    `json:"defect"`
-	ExpireDate     types.Text    `json:"expire_date"`
-	FromPosition   types.Text    `json:"from_position"`
-	GoodsID        types.Int64   `json:"goods_id"`
-	GoodsNo        types.Text    `json:"goods_no"`
-	InNum          types.Decimal `json:"in_num,omitzero"`
-	InPrice        types.Decimal `json:"in_price,omitzero"`
-	Modified       types.Text    `json:"modified"`
-	Num            types.Decimal `json:"num,omitzero"`
-	OutNum         types.Decimal `json:"out_num,omitzero"`
-	OutPrice       types.Decimal `json:"out_price,omitzero"`
-	ProductionDate types.Text    `json:"production_date"`
-	RecID          types.Int64   `json:"rec_id"`
-	Remark         types.Text    `json:"remark"`
-	SpecCode       types.Text    `json:"spec_code"`
-	SpecID         types.Int64   `json:"spec_id"`
-	SpecName       types.Text    `json:"spec_name"`
-	SpecNo         types.Text    `json:"spec_no"`
-	StockNum       types.Decimal `json:"stock_num,omitzero"`
-	ToPosition     types.Text    `json:"to_position"`
-	TotalInPrice   types.Decimal `json:"total_in_price,omitzero"`
-	TotalOutPrice  types.Decimal `json:"total_out_price,omitzero"`
-	TransferID     types.Int64   `json:"transfer_id"`
-	UnitName       types.Text    `json:"unit_name"`
+	// 辅助数量
+	AuxNum types.Decimal `json:"aux_num,omitzero"`
+	// 辅助单位
+	AuxUnitName types.Text `json:"aux_unit_name"`
+	// 主条码
+	Barcode types.Text `json:"barcode"`
+	// 批次 ID
+	BatchID types.Int64 `json:"batch_id"`
+	// 批次号
+	BatchNo types.Text `json:"batch_no"`
+	// 批次备注
+	BatchRemark types.Text `json:"batch_remark"`
+	// 品牌名称
+	BrandName types.Text `json:"brand_name"`
+	// 创建时间，格式: yyyy-MM-dd HH:mm:ss
+	Created types.Text `json:"created"`
+	// 是否残次品，残次品：true正品：false
+	Defect types.Bool `json:"defect"`
+	// 有效期
+	ExpireDate types.Text `json:"expire_date"`
+	// 出库货位
+	FromPosition types.Text `json:"from_position"`
+	// 货品主键 ID
+	GoodsID types.Int64 `json:"goods_id"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 已入库数量
+	InNum types.Decimal `json:"in_num,omitzero"`
+	// 调入单价
+	InPrice types.Decimal `json:"in_price,omitzero"`
+	// 最后修改时间，格式: yyyy-MM-dd HH:mm:ss
+	Modified types.Text `json:"modified"`
+	// 调拨数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 已出库数量
+	OutNum types.Decimal `json:"out_num,omitzero"`
+	// 调出成本价
+	OutPrice types.Decimal `json:"out_price,omitzero"`
+	// 生产日期
+	ProductionDate types.Text `json:"production_date"`
+	// 明细 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 单品主键 ID
+	SpecID types.Int64 `json:"spec_id"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 库存数量 (显示用,不做依据)
+	StockNum types.Decimal `json:"stock_num,omitzero"`
+	// 入库货位
+	ToPosition types.Text `json:"to_position"`
+	// 调入总金额
+	TotalInPrice types.Decimal `json:"total_in_price,omitzero"`
+	// 调出总成本
+	TotalOutPrice types.Decimal `json:"total_out_price,omitzero"`
+	// 调拨单 ID
+	TransferID types.Int64 `json:"transfer_id"`
+	// 单位
+	UnitName types.Text `json:"unit_name"`
 }
 
 type StocktransferManageQueryWithDetailDataOrderItem struct {
-	Address          types.Text                                                       `json:"address"`
-	CheckTime        types.Text                                                       `json:"check_time"`
-	City             types.Text                                                       `json:"city"`
-	Contact          types.Text                                                       `json:"contact"`
-	Created          types.Text                                                       `json:"created"`
-	CreatedDate      types.Text                                                       `json:"created_date"`
-	CreatorID        types.Int64                                                      `json:"creator_id"`
-	CreatorName      types.Text                                                       `json:"creator_name"`
-	DetailsList      []StocktransferManageQueryWithDetailDataOrderItemDetailsListItem `json:"details_list"`
-	District         types.Text                                                       `json:"district"`
-	FlagID           types.Int64                                                      `json:"flag_id"`
-	FlagName         types.Text                                                       `json:"flag_name"`
-	FromWarehouseID  types.Int64                                                      `json:"from_warehouse_id"`
-	FromWarehouseNo  types.Text                                                       `json:"from_warehouse_no"`
-	GoodsCount       types.Decimal                                                    `json:"goods_count,omitzero"`
-	GoodsInCount     types.Decimal                                                    `json:"goods_in_count,omitzero"`
-	GoodsOutCount    types.Decimal                                                    `json:"goods_out_count,omitzero"`
-	GoodsTypeCount   types.Int64                                                      `json:"goods_type_count"`
-	LogisticsCode    types.Text                                                       `json:"logistics_code"`
-	LogisticsID      types.Int64                                                      `json:"logistics_id"`
-	LogisticsName    types.Text                                                       `json:"logistics_name"`
-	LogisticsNo      types.Text                                                       `json:"logistics_no"`
-	LogisticsType    types.Int64                                                      `json:"logistics_type"`
-	Mode             types.Int64                                                      `json:"mode"`
-	Modified         types.Text                                                       `json:"modified"`
-	ModifiedDate     types.Text                                                       `json:"modified_date"`
-	Prop1            types.Text                                                       `json:"prop1"`
-	Prop2            types.Text                                                       `json:"prop2"`
-	Prop3            types.Text                                                       `json:"prop3"`
-	Prop4            types.Text                                                       `json:"prop4"`
-	Province         types.Text                                                       `json:"province"`
-	Remark           types.Text                                                       `json:"remark"`
-	Status           types.Int64                                                      `json:"status"`
-	StockOutInStatus types.Int64                                                      `json:"stock_out_in_status"`
-	Telno            types.Text                                                       `json:"telno"`
-	ToWarehouseID    types.Int64                                                      `json:"to_warehouse_id"`
-	ToWarehouseNo    types.Text                                                       `json:"to_warehouse_no"`
-	TransferID       types.Int64                                                      `json:"transfer_id"`
-	TransferNo       types.Text                                                       `json:"transfer_no"`
-	WMSInCode        types.Text                                                       `json:"wms_in_code"`
-	WMSOutCode       types.Text                                                       `json:"wms_out_code"`
+	// 目标仓地址
+	Address types.Text `json:"address"`
+	// 审核时间
+	CheckTime types.Text `json:"check_time"`
+	// 目标仓城市
+	City types.Text `json:"city"`
+	// 目标仓联系人
+	Contact types.Text `json:"contact"`
+	// 创建时间（时间戳格式）
+	Created types.Text `json:"created"`
+	// 创建时间（时间格式）
+	CreatedDate types.Text `json:"created_date"`
+	// 创建者ID
+	CreatorID types.Int64 `json:"creator_id"`
+	// 创建者
+	CreatorName types.Text `json:"creator_name"`
+	// 调拨单详情
+	DetailsList []StocktransferManageQueryWithDetailDataOrderItemDetailsListItem `json:"details_list"`
+	// 目标仓区县
+	District types.Text `json:"district"`
+	// 标记ID
+	FlagID types.Int64 `json:"flag_id"`
+	// 标记名称
+	FlagName types.Text `json:"flag_name"`
+	// 调出仓库 ID
+	FromWarehouseID types.Int64 `json:"from_warehouse_id"`
+	// 源仓库编号
+	FromWarehouseNo types.Text `json:"from_warehouse_no"`
+	// 调拨开单量
+	GoodsCount types.Decimal `json:"goods_count,omitzero"`
+	// 已入库总量
+	GoodsInCount types.Decimal `json:"goods_in_count,omitzero"`
+	// 已出库总量
+	GoodsOutCount types.Decimal `json:"goods_out_count,omitzero"`
+	// 货品种类
+	GoodsTypeCount types.Int64 `json:"goods_type_count"`
+	// 物流公司编号，系统物流公司编号
+	LogisticsCode types.Text `json:"logistics_code"`
+	// 物流公司主键
+	LogisticsID types.Int64 `json:"logistics_id"`
+	// 物流名称，系统物流公司名称
+	LogisticsName types.Text `json:"logistics_name"`
+	// 物流单号
+	LogisticsNo types.Text `json:"logistics_no"`
+	// 物流方式
+	LogisticsType types.Int64 `json:"logistics_type"`
+	// 调拨模式，调拨类型：0：单品调拨1：货位调拨2：明细调拨4：外仓快速调拨5：单品调拨(出+入)6：货位调拨(出+入)7：明细调拨(出+入)8：单品调拨(仅出库)9：货位调拨(仅出库)10：明细调拨(仅出库)11：自动调拨14：外仓明细调拨（出+入）
+	Mode types.Int64 `json:"mode"`
+	// 最后修改时间（时间戳格式）
+	Modified types.Text `json:"modified"`
+	// 修改时间（时间格式）
+	ModifiedDate types.Text `json:"modified_date"`
+	// 自定义属性1，调拨单自定义属性1
+	Prop1 types.Text `json:"prop1"`
+	// 自定义属性2，调拨单自定义属性2
+	Prop2 types.Text `json:"prop2"`
+	// 自定义属性3，调拨单自定义属性3
+	Prop3 types.Text `json:"prop3"`
+	// 自定义属性4，调拨单自定义属性4
+	Prop4 types.Text `json:"prop4"`
+	// 目标仓省份
+	Province types.Text `json:"province"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 调拨单状态: 10：已取消20：编辑中30：待审核40：已审核50：调拨中80：待结算90：调拨完成
+	Status types.Int64 `json:"status"`
+	// 出入库状态10：待出库20：部分出库未入库30：部分出库部分入库40：全部出库未入库50：全部出库部分入库60：已完成
+	StockOutInStatus types.Int64 `json:"stock_out_in_status"`
+	// 联系电话，联系人电话
+	Telno types.Text `json:"telno"`
+	// 目标仓库 ID
+	ToWarehouseID types.Int64 `json:"to_warehouse_id"`
+	// 目标仓库编号
+	ToWarehouseNo types.Text `json:"to_warehouse_no"`
+	// 调拨单 ID
+	TransferID types.Int64 `json:"transfer_id"`
+	// 调拨单号
+	TransferNo types.Text `json:"transfer_no"`
+	// wms入库业务单号
+	WMSInCode types.Text `json:"wms_in_code"`
+	// wms出库业务单号
+	WMSOutCode types.Text `json:"wms_out_code"`
 }
 
 type StocktransferManageQueryWithDetailData struct {
-	Order      []StocktransferManageQueryWithDetailDataOrderItem `json:"order"`
-	TotalCount types.Int64                                       `json:"total_count"`
+	// 单据数据
+	Order []StocktransferManageQueryWithDetailDataOrderItem `json:"order"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StocktransferManageQueryWithDetailResponse = types.Response[StocktransferManageQueryWithDetailData]
 
 // StocktransferManageQueryWithDetail 调拨单查询 (wms.stocktransfer.Manage.queryWithDetail)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stocktransfer.Manage.queryWithDetail
 func (s *Service) StocktransferManageQueryWithDetail(ctx context.Context, request StocktransferManageQueryWithDetailRequest, pager types.Pager) (*StocktransferManageQueryWithDetailResponse, error) {
 	return api.Call[StocktransferManageQueryWithDetailData](ctx, s.client, "wms.stocktransfer.Manage.queryWithDetail", &pager, request)
 }

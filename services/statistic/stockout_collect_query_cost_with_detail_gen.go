@@ -10,76 +10,134 @@ import (
 )
 
 type StockoutCollectQueryCostWithDetailRequest struct {
-	EndTime     string `json:"end_time"`
-	StartTime   string `json:"start_time"`
-	StockoutNo  string `json:"stockout_no,omitzero"`
+	// 结束时间（发货时间）
+	EndTime string `json:"end_time"`
+	// 开始时间，起始时间（发货时间），若无出库单号则为必填
+	StartTime string `json:"start_time"`
+	// 出库单号，多个出库单号之间英文逗号分隔
+	StockoutNo string `json:"stockout_no,omitzero"`
+	// 仓库编号
 	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type StockoutCollectQueryCostWithDetailDataOrderItemDetailListItem struct {
-	Barcode               types.Text    `json:"barcode"`
-	BatchNo               types.Text    `json:"batch_no"`
-	CheckedCostPrice      types.Decimal `json:"checked_cost_price,omitzero"`
-	Defect                types.Bool    `json:"defect"`
-	ExpireDate            types.Text    `json:"expire_date"`
-	GoodsName             types.Text    `json:"goods_name"`
-	GoodsNo               types.Text    `json:"goods_no"`
-	Num                   types.Decimal `json:"num,omitzero"`
-	PlannedCost           types.Decimal `json:"planned_cost,omitzero"`
-	PositionNo            types.Text    `json:"position_no"`
-	RecID                 types.Int64   `json:"rec_id"`
-	ShortName             types.Text    `json:"short_name"`
-	SodeRecID             types.Text    `json:"sode_rec_id"`
-	SpecCode              types.Text    `json:"spec_code"`
-	SpecID                types.Int64   `json:"spec_id"`
-	SpecName              types.Text    `json:"spec_name"`
-	SpecNo                types.Text    `json:"spec_no"`
-	StockinNo             types.Text    `json:"stockin_no"`
-	StockoutID            types.Int64   `json:"stockout_id"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 批次号
+	BatchNo types.Text `json:"batch_no"`
+	// 瞬时实际成本
+	CheckedCostPrice types.Decimal `json:"checked_cost_price,omitzero"`
+	// 是否残次品，true: 残次品false: 正品
+	Defect types.Bool `json:"defect"`
+	// 有效期，指定出库货品有效期
+	ExpireDate types.Text `json:"expire_date"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编码
+	GoodsNo types.Text `json:"goods_no"`
+	// 货品数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 计划成本
+	PlannedCost types.Decimal `json:"planned_cost,omitzero"`
+	// 货位编号
+	PositionNo types.Text `json:"position_no"`
+	// 出库单明细 ID，出库单明细主键
+	RecID types.Int64 `json:"rec_id"`
+	// 简称
+	ShortName types.Text `json:"short_name"`
+	// 瞬时成本明细唯一键
+	SodeRecID types.Text `json:"sode_rec_id"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 单品 ID，单品主键
+	SpecID types.Int64 `json:"spec_id"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 入库单号
+	StockinNo types.Text `json:"stockin_no"`
+	// 出库单 ID，出库单主键
+	StockoutID types.Int64 `json:"stockout_id"`
+	// 总瞬时实际成本
 	TotalCheckedCostPrice types.Decimal `json:"total_checked_cost_price,omitzero"`
-	TotalPlannedCost      types.Decimal `json:"total_planned_cost,omitzero"`
+	// 总计划成本
+	TotalPlannedCost types.Decimal `json:"total_planned_cost,omitzero"`
 }
 
 type StockoutCollectQueryCostWithDetailDataOrderItem struct {
-	CheckedGoodsTotalCost types.Decimal                                                   `json:"checked_goods_total_cost,omitzero"`
-	CheckouterID          types.Text                                                      `json:"checkouter_id"`
-	ConsignTime           types.Text                                                      `json:"consign_time"`
-	Created               types.Text                                                      `json:"created"`
-	CustomType            types.Int64                                                     `json:"custom_type"`
-	DetailList            []StockoutCollectQueryCostWithDetailDataOrderItemDetailListItem `json:"detail_list"`
-	EmployeeName          types.Text                                                      `json:"employee_name"`
-	FlagID                types.Text                                                      `json:"flag_id"`
-	FreezeReason          types.Text                                                      `json:"freeze_reason"`
-	GoodsCount            types.Decimal                                                   `json:"goods_count,omitzero"`
-	GoodsTypeCount        types.Int64                                                     `json:"goods_type_count"`
-	LogisticsID           types.Int64                                                     `json:"logistics_id"`
-	LogisticsName         types.Text                                                      `json:"logistics_name"`
-	LogisticsNo           types.Text                                                      `json:"logistics_no"`
-	Modified              types.Text                                                      `json:"modified"`
-	NoteCount             types.Int64                                                     `json:"note_count"`
-	OperatorID            types.Text                                                      `json:"operator_id"`
-	PlannedGoodsTotalCost types.Decimal                                                   `json:"planned_goods_total_cost,omitzero"`
-	Remark                types.Text                                                      `json:"remark"`
-	SrcOrderNo            types.Text                                                      `json:"src_order_no"`
-	SrcOrderType          types.Int64                                                     `json:"src_order_type"`
-	Status                types.Int64                                                     `json:"status"`
-	StockoutID            types.Int64                                                     `json:"stockout_id"`
-	StockoutNo            types.Text                                                      `json:"stockout_no"`
-	TotalCost             types.Decimal                                                   `json:"total_cost,omitzero"`
-	WarehouseID           types.Int64                                                     `json:"warehouse_id"`
-	WarehouseName         types.Text                                                      `json:"warehouse_name"`
-	WarehouseNo           types.Text                                                      `json:"warehouse_no"`
-	WeighPostCost         types.Decimal                                                   `json:"weigh_post_cost,omitzero"`
+	// 瞬时成本总额
+	CheckedGoodsTotalCost types.Decimal `json:"checked_goods_total_cost,omitzero"`
+	// 签出员工 ID
+	CheckouterID types.Text `json:"checkouter_id"`
+	// 审核时间
+	ConsignTime types.Text `json:"consign_time"`
+	// 制单时间
+	Created types.Text `json:"created"`
+	// 子类型其他出库自定义子类型0,1,2,3,4
+	CustomType types.Int64 `json:"custom_type"`
+	// 出库单明细
+	DetailList []StockoutCollectQueryCostWithDetailDataOrderItemDetailListItem `json:"detail_list"`
+	// 制单人
+	EmployeeName types.Text `json:"employee_name"`
+	// 标记 ID
+	FlagID types.Text `json:"flag_id"`
+	// 冻结原因
+	FreezeReason types.Text `json:"freeze_reason"`
+	// 货品数量
+	GoodsCount types.Decimal `json:"goods_count,omitzero"`
+	// 货品种类数
+	GoodsTypeCount types.Int64 `json:"goods_type_count"`
+	// 物流公司 ID，物流公司主键
+	LogisticsID types.Int64 `json:"logistics_id"`
+	// 物流公司
+	LogisticsName types.Text `json:"logistics_name"`
+	// 物流单号
+	LogisticsNo types.Text `json:"logistics_no"`
+	// 最后修改时间
+	Modified types.Text `json:"modified"`
+	// 便签条数
+	NoteCount types.Int64 `json:"note_count"`
+	// 操作员 ID
+	OperatorID types.Text `json:"operator_id"`
+	// 计划成本总额
+	PlannedGoodsTotalCost types.Decimal `json:"planned_goods_total_cost,omitzero"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 业务单号
+	SrcOrderNo types.Text `json:"src_order_no"`
+	// 出库类型，单据类型1：销售出库2：调拨单4：盘点单5：生产单8：正残转换单9：JIT出库14：采购退货出库21：其他出库24：调整出库
+	SrcOrderType types.Int64 `json:"src_order_type"`
+	// 状态110：已完成
+	Status types.Int64 `json:"status"`
+	// 出库单 ID
+	StockoutID types.Int64 `json:"stockout_id"`
+	// 出库单号
+	StockoutNo types.Text `json:"stockout_no"`
+	// 总成本
+	TotalCost types.Decimal `json:"total_cost,omitzero"`
+	// 仓库 ID，仓库主键
+	WarehouseID types.Int64 `json:"warehouse_id"`
+	// 仓库名称
+	WarehouseName types.Text `json:"warehouse_name"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
+	// 邮费
+	WeighPostCost types.Decimal `json:"weigh_post_cost,omitzero"`
 }
 
 type StockoutCollectQueryCostWithDetailData struct {
-	Order      []StockoutCollectQueryCostWithDetailDataOrderItem `json:"order"`
-	TotalCount types.Int64                                       `json:"total_count"`
+	// 单据数据，出库相关数据
+	Order []StockoutCollectQueryCostWithDetailDataOrderItem `json:"order"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockoutCollectQueryCostWithDetailResponse = types.Response[StockoutCollectQueryCostWithDetailData]
 
 // StockoutCollectQueryCostWithDetail 出库瞬时成本查询 (statistic.StockoutCollect.queryCostWithDetail)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=statistic.StockoutCollect.queryCostWithDetail
 func (s *Service) StockoutCollectQueryCostWithDetail(ctx context.Context, request StockoutCollectQueryCostWithDetailRequest, pager types.Pager) (*StockoutCollectQueryCostWithDetailResponse, error) {
 	return api.Call[StockoutCollectQueryCostWithDetailData](ctx, s.client, "statistic.StockoutCollect.queryCostWithDetail", &pager, request)
 }

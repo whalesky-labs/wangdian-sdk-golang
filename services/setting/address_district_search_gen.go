@@ -10,26 +10,37 @@ import (
 )
 
 type AddressDistrictSearchRequest struct {
-	CityID    *int64 `json:"city_id,omitzero"`
-	EndTime   string `json:"end_time,omitzero"`
+	// 市 ID
+	CityID *int64 `json:"city_id,omitzero"`
+	// 结束时间，最后修改时间
+	EndTime string `json:"end_time,omitzero"`
+	// 开始时间，最后修改时间
 	StartTime string `json:"start_time,omitzero"`
 }
 
 type AddressDistrictSearchDataDetailListItem struct {
-	CityID     types.Int64 `json:"city_id"`
+	// 市 ID
+	CityID types.Int64 `json:"city_id"`
+	// 区 ID
 	DistrictID types.Int64 `json:"district_id"`
-	Modified   types.Text  `json:"modified"`
-	Name       types.Text  `json:"name"`
+	// 最后修改时间，yyyy-MM-dd HH:mm:ss格式
+	Modified types.Text `json:"modified"`
+	// 名称
+	Name types.Text `json:"name"`
 }
 
 type AddressDistrictSearchData struct {
+	// 数据节点
 	DetailList []AddressDistrictSearchDataDetailListItem `json:"detail_list"`
-	TotalCount types.Int64                               `json:"total_count"`
+	// 总条数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type AddressDistrictSearchResponse = types.Response[AddressDistrictSearchData]
 
 // AddressDistrictSearch 地址查询-区 (setting.Address.districtSearch)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.Address.districtSearch
 func (s *Service) AddressDistrictSearch(ctx context.Context, request AddressDistrictSearchRequest, pager types.Pager) (*AddressDistrictSearchResponse, error) {
 	return api.Call[AddressDistrictSearchData](ctx, s.client, "setting.Address.districtSearch", &pager, request)
 }

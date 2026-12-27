@@ -10,72 +10,126 @@ import (
 )
 
 type SettlePurchaseReturnSearchRequest struct {
-	EndTime    string `json:"end_time"`
+	// 结束时间，创建时间结束值，格式：yyyy-MM-dd HH:mm:ss
+	EndTime string `json:"end_time"`
+	// 供应商编码
 	ProviderNo string `json:"provider_no,omitzero"`
-	ReturnNo   string `json:"return_no,omitzero"`
-	SettleNo   string `json:"settle_no,omitzero"`
-	StartTime  string `json:"start_time"`
-	Status     string `json:"status,omitzero"`
+	// 退货单号，采购退货单号，精确查询 (可不传时间条件)
+	ReturnNo string `json:"return_no,omitzero"`
+	// 结算单号，精确查询 (可不传时间条件)
+	SettleNo string `json:"settle_no,omitzero"`
+	// 起始时间，创建时间起始值，格式：yyyy-MM-dd HH:mm:ss
+	StartTime string `json:"start_time"`
+	// 结算状态，可传多个状态分割符 : , (英文)10 : 编辑中20 : 待审核30 : 已审核40 : 已取消
+	Status string `json:"status,omitzero"`
 }
 
 type SettlePurchaseReturnSearchDataOrderItemDetailListItem struct {
-	AuxUnitName     types.Text    `json:"aux_unit_name"`
-	Barcode         types.Text    `json:"barcode"`
-	BaseUnitName    types.Text    `json:"base_unit_name"`
-	BatchNo         types.Text    `json:"batch_no"`
-	Created         types.Text    `json:"created"`
-	Defect          types.Bool    `json:"defect"`
-	ExpireDate      types.Text    `json:"expire_date"`
-	GoodsName       types.Text    `json:"goods_name"`
-	GoodsNo         types.Text    `json:"goods_no"`
-	Price           types.Decimal `json:"price,omitzero"`
-	ProviderGoodsNo types.Text    `json:"provider_goods_no"`
-	PurchaseNo      types.Text    `json:"purchase_no"`
-	Remark          types.Text    `json:"remark"`
-	ReturnNo        types.Text    `json:"return_no"`
-	SettleNum       types.Decimal `json:"settle_num,omitzero"`
-	ShortName       types.Text    `json:"short_name"`
-	SpecCode        types.Text    `json:"spec_code"`
-	SpecID          types.Int64   `json:"spec_id"`
-	SpecName        types.Text    `json:"spec_name"`
-	SpecNo          types.Text    `json:"spec_no"`
-	TaxAmount       types.Decimal `json:"tax_amount,omitzero"`
-	TaxPrice        types.Decimal `json:"tax_price,omitzero"`
-	TaxRate         types.Decimal `json:"tax_rate,omitzero"`
-	TotalAmount     types.Decimal `json:"total_amount,omitzero"`
-	UnitRatio       types.Decimal `json:"unit_ratio,omitzero"`
-	WarehouseName   types.Text    `json:"warehouse_name"`
+	// 辅助单位名称
+	AuxUnitName types.Text `json:"aux_unit_name"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 单位，基本单位名称
+	BaseUnitName types.Text `json:"base_unit_name"`
+	// 批次号
+	BatchNo types.Text `json:"batch_no"`
+	// 时间，格式：yyyy-MM-dd HH:mm:ss
+	Created types.Text `json:"created"`
+	// 残品，数据库原始值：0/false 正品，1/true 残品
+	Defect types.Bool `json:"defect"`
+	// 有效期，格式：yyyy-MM-dd，无有效期时为空
+	ExpireDate types.Text `json:"expire_date"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 单价，未税单价
+	Price types.Decimal `json:"price,omitzero"`
+	// 供应商货号
+	ProviderGoodsNo types.Text `json:"provider_goods_no"`
+	// 采购单号，关联采购单号，多个采购单号拼接返回
+	PurchaseNo types.Text `json:"purchase_no"`
+	// 备注，明细备注
+	Remark types.Text `json:"remark"`
+	// 采购退货单号（单个）
+	ReturnNo types.Text `json:"return_no"`
+	// 结算数量
+	SettleNum types.Decimal `json:"settle_num,omitzero"`
+	// 货品简称
+	ShortName types.Text `json:"short_name"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 单品 ID
+	SpecID types.Int64 `json:"spec_id"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码，商品规格商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 税后总货款
+	TaxAmount types.Decimal `json:"tax_amount,omitzero"`
+	// 税后单价
+	TaxPrice types.Decimal `json:"tax_price,omitzero"`
+	// 税率
+	TaxRate types.Decimal `json:"tax_rate,omitzero"`
+	// 总货款，未税总货款
+	TotalAmount types.Decimal `json:"total_amount,omitzero"`
+	// 换算系数，基本单位与辅助单位换算系数
+	UnitRatio types.Decimal `json:"unit_ratio,omitzero"`
+	// 仓库名称
+	WarehouseName types.Text `json:"warehouse_name"`
 }
 
 type SettlePurchaseReturnSearchDataOrderItem struct {
-	CheckTime       types.Text                                              `json:"check_time"`
-	CheckerName     types.Text                                              `json:"checker_name"`
-	Created         types.Text                                              `json:"created"`
-	DetailList      []SettlePurchaseReturnSearchDataOrderItemDetailListItem `json:"detail_list"`
-	GoodsAmount     types.Decimal                                           `json:"goods_amount,omitzero"`
-	GoodsCount      types.Decimal                                           `json:"goods_count,omitzero"`
-	InvoiceType     types.Int64                                             `json:"invoice_type"`
-	LogisticsName   types.Text                                              `json:"logistics_name"`
-	LogisticsNoList types.Text                                              `json:"logistics_no_list"`
-	PostFee         types.Decimal                                           `json:"post_fee,omitzero"`
-	ProviderName    types.Text                                              `json:"provider_name"`
-	ProviderNo      types.Text                                              `json:"provider_no"`
-	Remark          types.Text                                              `json:"remark"`
-	ReturnNo        types.Text                                              `json:"return_no"`
-	SettleNo        types.Text                                              `json:"settle_no"`
-	SettlerName     types.Text                                              `json:"settler_name"`
-	Status          types.Int64                                             `json:"status"`
-	TaxAmount       types.Decimal                                           `json:"tax_amount,omitzero"`
+	// 审核时间，格式：yyyy-MM-dd HH:mm:ss，未审核时为空
+	CheckTime types.Text `json:"check_time"`
+	// 审核员，审核人员名称
+	CheckerName types.Text `json:"checker_name"`
+	// 建单时间，格式：yyyy-MM-dd HH:mm:ss
+	Created types.Text `json:"created"`
+	// 明细，结算单明细列表
+	DetailList []SettlePurchaseReturnSearchDataOrderItemDetailListItem `json:"detail_list"`
+	// 货款，未税货款
+	GoodsAmount types.Decimal `json:"goods_amount,omitzero"`
+	// 货品总数量
+	GoodsCount types.Decimal `json:"goods_count,omitzero"`
+	// 发票类型，0 : 无1 : 电子普通发票2 : 增值税普通发票3 : 电子增值税专用发票4 : 纸质普通发票5 : 纸质增值税专用发票6 : 数电票增值税普通发票7 : 数电票增值税专用发票
+	InvoiceType types.Int64 `json:"invoice_type"`
+	// 物流公司名称
+	LogisticsName types.Text `json:"logistics_name"`
+	// 物流单号，多个单号按系统原始格式返回
+	LogisticsNoList types.Text `json:"logistics_no_list"`
+	// 运费
+	PostFee types.Decimal `json:"post_fee,omitzero"`
+	// 供应商名称
+	ProviderName types.Text `json:"provider_name"`
+	// 供应商编号
+	ProviderNo types.Text `json:"provider_no"`
+	// 备注，结算单备注
+	Remark types.Text `json:"remark"`
+	// 退货单号，采购退货单号（可以多个）
+	ReturnNo types.Text `json:"return_no"`
+	// 结算单号
+	SettleNo types.Text `json:"settle_no"`
+	// 结算员，结算人员名称
+	SettlerName types.Text `json:"settler_name"`
+	// 状态，结算状态10 : 编辑中20 : 待审核30 : 已审核40 : 已取消
+	Status types.Int64 `json:"status"`
+	// 税后货款
+	TaxAmount types.Decimal `json:"tax_amount,omitzero"`
 }
 
 type SettlePurchaseReturnSearchData struct {
-	Order      []SettlePurchaseReturnSearchDataOrderItem `json:"order"`
-	TotalCount types.Int64                               `json:"total_count"`
+	// 单据数据
+	Order []SettlePurchaseReturnSearchDataOrderItem `json:"order"`
+	// 总条数，结果总条数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type SettlePurchaseReturnSearchResponse = types.Response[SettlePurchaseReturnSearchData]
 
 // SettlePurchaseReturnSearch 采购退货结算单查询 (finance.settle.PurchaseReturn.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=finance.settle.PurchaseReturn.search
 func (s *Service) SettlePurchaseReturnSearch(ctx context.Context, request SettlePurchaseReturnSearchRequest, pager types.Pager) (*SettlePurchaseReturnSearchResponse, error) {
 	return api.Call[SettlePurchaseReturnSearchData](ctx, s.client, "finance.settle.PurchaseReturn.search", &pager, request)
 }

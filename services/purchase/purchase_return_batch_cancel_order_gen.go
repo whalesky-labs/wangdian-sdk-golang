@@ -10,23 +10,31 @@ import (
 )
 
 type PurchaseReturnBatchCancelOrderRequest struct {
+	// 采购退货单号
 	ReturnNos []string
 }
 
 type PurchaseReturnBatchCancelOrderDataErrorInfoItem struct {
+	// 错误信息
 	Message types.Text `json:"message"`
+	// 采购退货单号
 	OrderNo types.Text `json:"order_no"`
 }
 
 type PurchaseReturnBatchCancelOrderData struct {
+	// 错误信息，如果没有错误信息返回空List
 	ErrorInfo []PurchaseReturnBatchCancelOrderDataErrorInfoItem `json:"error_info"`
-	ErrorNum  types.Int64                                       `json:"error_num"`
-	Status    types.Int64                                       `json:"status"`
+	// 错误数量
+	ErrorNum types.Int64 `json:"error_num"`
+	// 状态码,0表示推送成功
+	Status types.Int64 `json:"status"`
 }
 
 type PurchaseReturnBatchCancelOrderResponse = types.Response[PurchaseReturnBatchCancelOrderData]
 
 // PurchaseReturnBatchCancelOrder 采购退货批量取消 (purchase.PurchaseReturn.batchCancelOrder)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=purchase.PurchaseReturn.batchCancelOrder
 func (s *Service) PurchaseReturnBatchCancelOrder(ctx context.Context, request PurchaseReturnBatchCancelOrderRequest) (*PurchaseReturnBatchCancelOrderResponse, error) {
 	return api.Call[PurchaseReturnBatchCancelOrderData](ctx, s.client, "purchase.PurchaseReturn.batchCancelOrder", nil, request.ReturnNos)
 }

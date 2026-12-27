@@ -10,75 +10,132 @@ import (
 )
 
 type ProcessSearchRequest struct {
-	EndTime        string `json:"end_time,omitzero"`
-	InWarehouseNo  string `json:"in_warehouse_no,omitzero"`
+	// 结束时间，上同开始时间
+	EndTime string `json:"end_time,omitzero"`
+	// 入库仓库编号
+	InWarehouseNo string `json:"in_warehouse_no,omitzero"`
+	// 出库仓库编号
 	OutWarehouseNo string `json:"out_warehouse_no,omitzero"`
-	ProcessNo      string `json:"process_no,omitzero"`
-	StartTime      string `json:"start_time,omitzero"`
-	Status         *int64 `json:"status,omitzero"`
+	// 生产单号
+	ProcessNo string `json:"process_no,omitzero"`
+	// 开始时间，yyyy-MM-dd HH:mm:ss格式, 最后修改时间。当不使用其它条件时必须使用时间条件
+	StartTime string `json:"start_time,omitzero"`
+	// 当前状态10:已取消;20:编辑中;30:待审核;40:待领料;45:已领料;50:执行中;60:生产结束;70:已完成
+	Status *int64 `json:"status,omitzero"`
 }
 
 type ProcessSearchDataOrderItemDetailListItem struct {
-	BadInNum       types.Decimal `json:"bad_in_num,omitzero"`
-	BadNum         types.Decimal `json:"bad_num,omitzero"`
-	BatchNo        types.Text    `json:"batch_no"`
-	InNum          types.Decimal `json:"in_num,omitzero"`
-	IsProduct      types.Bool    `json:"is_product"`
-	Num            types.Decimal `json:"num,omitzero"`
-	OutNum         types.Decimal `json:"out_num,omitzero"`
-	PositionNo     types.Text    `json:"position_no"`
-	ProcessID      types.Int64   `json:"process_id"`
-	ProcessNum     types.Decimal `json:"process_num,omitzero"`
-	ProductionDate types.Text    `json:"production_date"`
-	Remark         types.Text    `json:"remark"`
-	SpecNo         types.Text    `json:"spec_no"`
-	ValidityDays   types.Int64   `json:"validity_days"`
+	// 损坏已入库数量
+	BadInNum types.Decimal `json:"bad_in_num,omitzero"`
+	// 已损坏数量
+	BadNum types.Decimal `json:"bad_num,omitzero"`
+	// 批次编号(无批次信息该字段不返回)
+	BatchNo types.Text `json:"batch_no"`
+	// 余料/成品已入库数量
+	InNum types.Decimal `json:"in_num,omitzero"`
+	// 是否成品，0：原料1：成品
+	IsProduct types.Bool `json:"is_product"`
+	// 数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 已出库数量
+	OutNum types.Decimal `json:"out_num,omitzero"`
+	// 货位编号(无货位信息该字段不返回)
+	PositionNo types.Text `json:"position_no"`
+	// 生产单唯一键
+	ProcessID types.Int64 `json:"process_id"`
+	// 已生产数量
+	ProcessNum types.Decimal `json:"process_num,omitzero"`
+	// 生产日期（无生产日期该字段不返回）
+	ProductionDate types.Text `json:"production_date"`
+	// 生产单备注
+	Remark types.Text `json:"remark"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 保质期（无保质期该字段不返回）
+	ValidityDays types.Int64 `json:"validity_days"`
 }
 
 type ProcessSearchDataOrderItem struct {
-	BOMFee         types.Decimal                              `json:"bom_fee,omitzero"`
-	BOMName        types.Text                                 `json:"bom_name"`
-	BOMRemark      types.Text                                 `json:"bom_remark"`
-	CheckTime      types.Text                                 `json:"check_time"`
-	CheckerID      types.Int64                                `json:"checker_id"`
-	CheckerName    types.Text                                 `json:"checker_name"`
-	Created        types.Text                                 `json:"created"`
-	CreatorID      types.Int64                                `json:"creator_id"`
-	CreatorName    types.Text                                 `json:"creator_name"`
-	DetailList     []ProcessSearchDataOrderItemDetailListItem `json:"detail_list"`
-	EstimatedTime  types.Text                                 `json:"estimated_time"`
-	FlagID         types.Int64                                `json:"flag_id"`
-	FlagName       types.Text                                 `json:"flag_name"`
-	InWarehouseID  types.Int64                                `json:"in_warehouse_id"`
-	InWarehouseNo  types.Text                                 `json:"in_warehouse_no"`
-	LossFee        types.Decimal                              `json:"loss_fee,omitzero"`
-	Modified       types.Text                                 `json:"modified"`
-	OperatorID     types.Int64                                `json:"operator_id"`
-	OperatorName   types.Text                                 `json:"operator_name"`
-	OutWarehouseID types.Int64                                `json:"out_warehouse_id"`
-	OutWarehouseNo types.Text                                 `json:"out_warehouse_no"`
-	ProcessCount   types.Decimal                              `json:"process_count,omitzero"`
-	ProcessID      types.Int64                                `json:"process_id"`
-	ProcessNo      types.Text                                 `json:"process_no"`
-	ProcessType    types.Bool                                 `json:"process_type"`
-	ProducerID     types.Int64                                `json:"producer_id"`
-	ProducerName   types.Text                                 `json:"producer_name"`
-	RealityCount   types.Decimal                              `json:"reality_count,omitzero"`
-	Remark         types.Text                                 `json:"remark"`
-	ServiceType    types.Int64                                `json:"service_type"`
-	SettleStatus   types.Int64                                `json:"settle_status"`
-	Status         types.Int64                                `json:"status"`
-	TotalFee       types.Decimal                              `json:"total_fee,omitzero"`
+	// 生产费用
+	BOMFee types.Decimal `json:"bom_fee,omitzero"`
+	// 物料清单名称
+	BOMName types.Text `json:"bom_name"`
+	// 物料单备注
+	BOMRemark types.Text `json:"bom_remark"`
+	// 审核时间
+	CheckTime types.Text `json:"check_time"`
+	// 审核人 ID
+	CheckerID types.Int64 `json:"checker_id"`
+	// 审核人（员工昵称）
+	CheckerName types.Text `json:"checker_name"`
+	// 建单时间
+	Created types.Text `json:"created"`
+	// 建单人 ID
+	CreatorID types.Int64 `json:"creator_id"`
+	// 建单人（员工昵称）
+	CreatorName types.Text `json:"creator_name"`
+	// 生产单明细
+	DetailList []ProcessSearchDataOrderItemDetailListItem `json:"detail_list"`
+	// 预计完成时间
+	EstimatedTime types.Text `json:"estimated_time"`
+	// 标记名称 ID
+	FlagID types.Int64 `json:"flag_id"`
+	// 标记名称
+	FlagName types.Text `json:"flag_name"`
+	// 入库仓库 ID
+	InWarehouseID types.Int64 `json:"in_warehouse_id"`
+	// 入库仓库编号
+	InWarehouseNo types.Text `json:"in_warehouse_no"`
+	// 损耗费用
+	LossFee types.Decimal `json:"loss_fee,omitzero"`
+	// 最后修改时间
+	Modified types.Text `json:"modified"`
+	// 生产员 ID
+	OperatorID types.Int64 `json:"operator_id"`
+	// 生产员（员工昵称）
+	OperatorName types.Text `json:"operator_name"`
+	// 出库仓库 ID
+	OutWarehouseID types.Int64 `json:"out_warehouse_id"`
+	// 出库仓库编号
+	OutWarehouseNo types.Text `json:"out_warehouse_no"`
+	// 计划生产次数
+	ProcessCount types.Decimal `json:"process_count,omitzero"`
+	// 生产单唯一键
+	ProcessID types.Int64 `json:"process_id"`
+	// 生产单号
+	ProcessNo types.Text `json:"process_no"`
+	// 生产类型，true：分步生产 false：快速生产
+	ProcessType types.Bool `json:"process_type"`
+	// 生产商 ID
+	ProducerID types.Int64 `json:"producer_id"`
+	// 生产商名称
+	ProducerName types.Text `json:"producer_name"`
+	// 实际生产次数
+	RealityCount types.Decimal `json:"reality_count,omitzero"`
+	// 生产单备注
+	Remark types.Text `json:"remark"`
+	// 加工类型仅在委外仓-仓内加工的场景下产生0:无 1:仓内组合加工 2:仓内组合拆分
+	ServiceType types.Int64 `json:"service_type"`
+	// 结算状态0:不可结算;1:待结算;3:已结算
+	SettleStatus types.Int64 `json:"settle_status"`
+	// 当前状态10:已取消;20:编辑中;30:待审核;40:待领料;45:已领料;50:执行中;60:生产结束;70:已完成80:待推送 ;90:委外待加工
+	Status types.Int64 `json:"status"`
+	// 生产费用合计
+	TotalFee types.Decimal `json:"total_fee,omitzero"`
 }
 
 type ProcessSearchData struct {
-	Order      []ProcessSearchDataOrderItem `json:"order"`
-	TotalCount types.Int64                  `json:"total_count"`
+	// 单据数据
+	Order []ProcessSearchDataOrderItem `json:"order"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type ProcessSearchResponse = types.Response[ProcessSearchData]
 
 // ProcessSearch 生产单查询 (process.Process.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=process.Process.search
 func (s *Service) ProcessSearch(ctx context.Context, request ProcessSearchRequest, pager types.Pager) (*ProcessSearchResponse, error) {
 	return api.Call[ProcessSearchData](ctx, s.client, "process.Process.search", &pager, request)
 }

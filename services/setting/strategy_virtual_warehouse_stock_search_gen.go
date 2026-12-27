@@ -10,59 +10,103 @@ import (
 )
 
 type StrategyVirtualWarehouseStockSearchRequest struct {
-	EndTime            string `json:"end_time,omitzero"`
-	SpecNos            string `json:"spec_nos,omitzero"`
-	StartTime          string `json:"start_time,omitzero"`
+	// 结束时间，yyyy-MM-dd HH:mm:ss格式
+	EndTime string `json:"end_time,omitzero"`
+	// 商家编码，英文逗号分割,最多500个;；不填时间条件时必填
+	SpecNos string `json:"spec_nos,omitzero"`
+	// 开始时间，修改时间, yyyy-MM-dd HH:mm:ss格式
+	StartTime string `json:"start_time,omitzero"`
+	// 虚拟仓编号；不填时间条件时必填
 	VirtualWarehouseNo string `json:"virtual_warehouse_no,omitzero"`
-	WarehouseNo        string `json:"warehouse_no,omitzero"`
+	// 实体仓编号
+	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type StrategyVirtualWarehouseStockSearchDataDetailListItem struct {
-	AlarmNum         types.Decimal `json:"alarm_num,omitzero"`
-	AssignedNum      types.Decimal `json:"assigned_num,omitzero"`
-	AvaliableNum     types.Decimal `json:"avaliable_num,omitzero"`
-	AvgCost          types.Decimal `json:"avg_cost,omitzero"`
-	CanUseLockNum    types.Decimal `json:"can_use_lock_num,omitzero"`
-	CanUseNum        types.Decimal `json:"can_use_num,omitzero"`
-	FactoryNum       types.Decimal `json:"factory_num,omitzero"`
-	GoodsName        types.Text    `json:"goods_name"`
-	GoodsNo          types.Text    `json:"goods_no"`
-	LockNum          types.Decimal `json:"lock_num,omitzero"`
-	Modified         types.Text    `json:"modified"`
-	NowLockNum       types.Decimal `json:"now_lock_num,omitzero"`
-	Num14days        types.Decimal `json:"num_14days,omitzero"`
-	Num7days         types.Decimal `json:"num_7days,omitzero"`
-	NumDay           types.Decimal `json:"num_day,omitzero"`
-	NumMonth         types.Decimal `json:"num_month,omitzero"`
-	NumYesterday     types.Decimal `json:"num_yesterday,omitzero"`
-	OutNum           types.Decimal `json:"out_num,omitzero"`
-	PurchaseNum      types.Decimal `json:"purchase_num,omitzero"`
-	RecID            types.Int64   `json:"rec_id"`
-	SpecID           types.Int64   `json:"spec_id"`
-	SpecName         types.Text    `json:"spec_name"`
-	SpecNo           types.Text    `json:"spec_no"`
-	Status           types.Int64   `json:"status"`
-	SumLockNum       types.Decimal `json:"sum_lock_num,omitzero"`
-	TrialNum         types.Decimal `json:"trial_num,omitzero"`
-	TrialOtherInNum  types.Decimal `json:"trial_other_in_num,omitzero"`
+	// 最小警戒库存
+	AlarmNum types.Decimal `json:"alarm_num,omitzero"`
+	// 已分配数
+	AssignedNum types.Decimal `json:"assigned_num,omitzero"`
+	// 公有仓可用数
+	AvaliableNum types.Decimal `json:"avaliable_num,omitzero"`
+	// 成本价
+	AvgCost types.Decimal `json:"avg_cost,omitzero"`
+	// 可发数
+	CanUseLockNum types.Decimal `json:"can_use_lock_num,omitzero"`
+	// 可用数
+	CanUseNum types.Decimal `json:"can_use_num,omitzero"`
+	// 自定义数量
+	FactoryNum types.Decimal `json:"factory_num,omitzero"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 锁定量，虚拟仓总计历史锁定库存(客户端界面：虚拟仓库存台账-锁定分配数量)
+	LockNum types.Decimal `json:"lock_num,omitzero"`
+	// 最后修改时间
+	Modified types.Text `json:"modified"`
+	// 锁定库存
+	NowLockNum types.Decimal `json:"now_lock_num,omitzero"`
+	// 14天销量
+	Num14days types.Decimal `json:"num_14days,omitzero"`
+	// 7天销量
+	Num7days types.Decimal `json:"num_7days,omitzero"`
+	// 今日销量
+	NumDay types.Decimal `json:"num_day,omitzero"`
+	// 月销量
+	NumMonth types.Decimal `json:"num_month,omitzero"`
+	// 昨日销量
+	NumYesterday types.Decimal `json:"num_yesterday,omitzero"`
+	// 已出库数
+	OutNum types.Decimal `json:"out_num,omitzero"`
+	// 采购在途量（开启客户端系统配置：开启虚拟仓锁定预售库存功能，返回对应值，未开通下返回0）
+	PurchaseNum types.Decimal `json:"purchase_num,omitzero"`
+	// 明细 ID，唯一键
+	RecID types.Int64 `json:"rec_id"`
+	// 单品 ID（系统单品主键）
+	SpecID types.Int64 `json:"spec_id"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 状态0 : 正常1 : 删除
+	Status types.Int64 `json:"status"`
+	// 总锁定数
+	SumLockNum types.Decimal `json:"sum_lock_num,omitzero"`
+	// 预计锁定总量
+	TrialNum types.Decimal `json:"trial_num,omitzero"`
+	// 预计其他入库锁定量
+	TrialOtherInNum types.Decimal `json:"trial_other_in_num,omitzero"`
+	// 预计采购入库锁定量
 	TrialPurchaseNum types.Decimal `json:"trial_purchase_num,omitzero"`
+	// 预计调拨入库锁定量
 	TrialTransferNum types.Decimal `json:"trial_transfer_num,omitzero"`
-	VirWarehouseID   types.Int64   `json:"vir_warehouse_id"`
-	VirWarehouseName types.Text    `json:"vir_warehouse_name"`
-	VirWarehouseNo   types.Text    `json:"vir_warehouse_no"`
-	WarehouseID      types.Int64   `json:"warehouse_id"`
-	WarehouseName    types.Text    `json:"warehouse_name"`
-	WarehouseNo      types.Text    `json:"warehouse_no"`
+	// 虚拟仓 ID
+	VirWarehouseID types.Int64 `json:"vir_warehouse_id"`
+	// 虚拟仓名称
+	VirWarehouseName types.Text `json:"vir_warehouse_name"`
+	// 虚拟仓编号
+	VirWarehouseNo types.Text `json:"vir_warehouse_no"`
+	// 仓库 ID
+	WarehouseID types.Int64 `json:"warehouse_id"`
+	// 仓库名称
+	WarehouseName types.Text `json:"warehouse_name"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type StrategyVirtualWarehouseStockSearchData struct {
+	// 数据，明细数据
 	DetailList []StrategyVirtualWarehouseStockSearchDataDetailListItem `json:"detail_list"`
-	TotalCount types.Int64                                             `json:"total_count"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StrategyVirtualWarehouseStockSearchResponse = types.Response[StrategyVirtualWarehouseStockSearchData]
 
 // StrategyVirtualWarehouseStockSearch 虚拟仓库存查询 (setting.strategy.VirtualWarehouse.stockSearch)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.strategy.VirtualWarehouse.stockSearch
 func (s *Service) StrategyVirtualWarehouseStockSearch(ctx context.Context, request StrategyVirtualWarehouseStockSearchRequest, pager types.Pager) (*StrategyVirtualWarehouseStockSearchResponse, error) {
 	return api.Call[StrategyVirtualWarehouseStockSearchData](ctx, s.client, "setting.strategy.VirtualWarehouse.stockSearch", &pager, request)
 }

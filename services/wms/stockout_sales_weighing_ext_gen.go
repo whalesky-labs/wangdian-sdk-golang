@@ -10,20 +10,28 @@ import (
 )
 
 type StockoutSalesWeighingExtRequest struct {
+	// 物流单号或者出库单号
 	LogisticsOrTradeNo string
-	PackageBarcode     string
-	Weight             types.Decimal
-	PackagerId         int64
-	Force              bool
+	// 包装条码，如果没有, 可传""
+	PackageBarcode string
+	// 重量，包裹重量
+	Weight types.Decimal
+	// 打包员，无打包员则传0
+	PackagerId int64
+	// 是否强制称重，默认传false
+	Force bool
 }
 
 type StockoutSalesWeighingExtData struct {
+	// 物流公司名称
 	LogisticsName types.Text `json:"logistics_name"`
 }
 
 type StockoutSalesWeighingExtResponse = types.Response[StockoutSalesWeighingExtData]
 
 // StockoutSalesWeighingExt 重量回传 (wms.stockout.Sales.weighingExt)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockout.Sales.weighingExt
 func (s *Service) StockoutSalesWeighingExt(ctx context.Context, request StockoutSalesWeighingExtRequest) (*StockoutSalesWeighingExtResponse, error) {
 	return api.Call[StockoutSalesWeighingExtData](ctx, s.client, "wms.stockout.Sales.weighingExt", nil, request.LogisticsOrTradeNo, request.PackageBarcode, request.Weight, request.PackagerId, request.Force)
 }

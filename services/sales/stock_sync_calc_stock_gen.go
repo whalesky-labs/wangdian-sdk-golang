@@ -10,47 +10,82 @@ import (
 )
 
 type StockSyncCalcStockRequest struct {
+	// 平台货品的rec_id
 	ApiGoodsId int64
-	ForceSync  bool
+	// 货品是否开启检测，True开启；False未开启，（主要用于被停用平台货品或临时停止库存同步时强制同步库存，无该逻辑传false即可）
+	ForceSync bool
 }
 
 type StockSyncCalcStockData struct {
-	DelistTime         types.Text    `json:"delist_time"`
-	GoodsID            types.Text    `json:"goods_id"`
-	IsAutoDelisting    types.Bool    `json:"is_auto_delisting"`
-	IsAutoListing      types.Bool    `json:"is_auto_listing"`
-	LastSynNum         types.Decimal `json:"last_syn_num,omitzero"`
-	LastSynTime        types.Text    `json:"last_syn_time"`
-	ListTime           types.Text    `json:"list_time"`
-	Mask               types.Int64   `json:"mask"`
-	MatchCode          types.Text    `json:"match_code"`
-	MatchTargetID      types.Int64   `json:"match_target_id"`
-	MatchTargetType    types.Int64   `json:"match_target_type"`
-	OuterID            types.Text    `json:"outer_id"`
-	PlatformID         types.Int64   `json:"platform_id"`
-	RecID              types.Int64   `json:"rec_id"`
-	ReserveS           types.Text    `json:"reserve_s"`
-	ShopID             types.Int64   `json:"shop_id"`
-	SpecID             types.Text    `json:"spec_id"`
-	SpecOuterID        types.Text    `json:"spec_outer_id"`
-	Status             types.Int64   `json:"status"`
-	StockChangeCount   types.Int64   `json:"stock_change_count"`
-	StockNum           types.Decimal `json:"stock_num,omitzero"`
-	StockSynMask       types.Int64   `json:"stock_syn_mask"`
-	StockSynMax        types.Decimal `json:"stock_syn_max,omitzero"`
-	StockSynMin        types.Decimal `json:"stock_syn_min,omitzero"`
-	StockSynPercent    types.Int64   `json:"stock_syn_percent"`
-	StockSynPlus       types.Decimal `json:"stock_syn_plus,omitzero"`
-	StockSynRuleID     types.Int64   `json:"stock_syn_rule_id"`
-	StockSynRuleNo     types.Text    `json:"stock_syn_rule_no"`
-	StockSynWarehouses types.Text    `json:"stock_syn_warehouses"`
-	SubPlatformID      types.Int64   `json:"sub_platform_id"`
-	SynStock           types.Int64   `json:"syn_stock"`
+	// 定时下架时间
+	DelistTime types.Text `json:"delist_time"`
+	// 平台货品 ID，平台货品号
+	GoodsID types.Text `json:"goods_id"`
+	// 是否自动下架
+	IsAutoDelisting types.Bool `json:"is_auto_delisting"`
+	// 是否自动上架
+	IsAutoListing types.Bool `json:"is_auto_listing"`
+	// 最后同步库存量
+	LastSynNum types.Decimal `json:"last_syn_num,omitzero"`
+	// 最后同步时间
+	LastSynTime types.Text `json:"last_syn_time"`
+	// 定时上架时间
+	ListTime types.Text `json:"list_time"`
+	// 掩码,1临时延时
+	Mask types.Int64 `json:"mask"`
+	// 编码，如果是根据商家编码自动匹配的，那么这个字段记录了商家编码，可以是货品的编码+规格的编码
+	MatchCode types.Text `json:"match_code"`
+	// 系统货品的ID，如果match_target_type=1，这值是goods_spec的主键，如果match_target_id=2，这值是goods_suite的主键
+	MatchTargetID types.Int64 `json:"match_target_id"`
+	// target_id的类型 0未绑定 1规格 2组合装
+	MatchTargetType types.Int64 `json:"match_target_type"`
+	// 平台货品编码
+	OuterID types.Text `json:"outer_id"`
+	// 平台 ID，因为是自有平台，所以固定是127
+	PlatformID types.Int64 `json:"platform_id"`
+	// Api_goodsspec表的主键 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 保留
+	ReserveS types.Text `json:"reserve_s"`
+	// 店铺ID，店铺 ID
+	ShopID types.Int64 `json:"shop_id"`
+	// 平台规格 ID
+	SpecID types.Text `json:"spec_id"`
+	// 平台规格编码
+	SpecOuterID types.Text `json:"spec_outer_id"`
+	// 平台货品状态，0删除 1在架 2下架
+	Status types.Int64 `json:"status"`
+	// 库存变化量，库存变化时自增
+	StockChangeCount types.Int64 `json:"stock_change_count"`
+	// 平台库存
+	StockNum types.Decimal `json:"stock_num,omitzero"`
+	// 库存计算方法的掩码
+	StockSynMask types.Int64 `json:"stock_syn_mask"`
+	// 最大同步
+	StockSynMax types.Decimal `json:"stock_syn_max,omitzero"`
+	// 最小同步库存量
+	StockSynMin types.Decimal `json:"stock_syn_min,omitzero"`
+	// 同步百分比
+	StockSynPercent types.Int64 `json:"stock_syn_percent"`
+	// 增加值
+	StockSynPlus types.Decimal `json:"stock_syn_plus,omitzero"`
+	// 同步规则策略 ID
+	StockSynRuleID types.Int64 `json:"stock_syn_rule_id"`
+	// 同步规则策略编号，在此映射记录上起作用的同步规则策略编号
+	StockSynRuleNo types.Text `json:"stock_syn_rule_no"`
+	// 库存同步的仓库 ID，多个仓库则用,分隔
+	StockSynWarehouses types.Text `json:"stock_syn_warehouses"`
+	// 子平台ID,子平台只是业务流程上有差别，订单、货品应该是同一管理方式
+	SubPlatformID types.Int64 `json:"sub_platform_id"`
+	// 需要同步库存的量，需要进行同步库存的量
+	SynStock types.Int64 `json:"syn_stock"`
 }
 
 type StockSyncCalcStockResponse = types.Response[StockSyncCalcStockData]
 
 // StockSyncCalcStock 库存同步计算查询 (sales.StockSync.calcStock)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=sales.StockSync.calcStock
 func (s *Service) StockSyncCalcStock(ctx context.Context, request StockSyncCalcStockRequest) (*StockSyncCalcStockResponse, error) {
 	return api.Call[StockSyncCalcStockData](ctx, s.client, "sales.StockSync.calcStock", nil, request.ApiGoodsId, request.ForceSync)
 }

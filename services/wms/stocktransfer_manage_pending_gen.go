@@ -10,23 +10,31 @@ import (
 )
 
 type StocktransferManagePendingRequest struct {
+	// 调拨单号
 	TransferNos []string
-	Isback      bool
+	// 是否回补库存，是否将已出库但未入库的数量进行入库
+	Isback bool
 }
 
 type StocktransferManagePendingDataErrorInfoItem struct {
+	// 错误信息
 	Message types.Text `json:"message"`
+	// 调拨单号
 	OrderNo types.Text `json:"order_no"`
 }
 
 type StocktransferManagePendingData struct {
+	// 错误信息，如果没有错误信息返回空List
 	ErrorInfo []StocktransferManagePendingDataErrorInfoItem `json:"error_info"`
-	Status    types.Int64                                   `json:"status"`
+	// 状态，0表示正常
+	Status types.Int64 `json:"status"`
 }
 
 type StocktransferManagePendingResponse = types.Response[StocktransferManagePendingData]
 
 // StocktransferManagePending 调拨单停止等待 (wms.stocktransfer.Manage.pending)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stocktransfer.Manage.pending
 func (s *Service) StocktransferManagePending(ctx context.Context, request StocktransferManagePendingRequest) (*StocktransferManagePendingResponse, error) {
 	return api.Call[StocktransferManagePendingData](ctx, s.client, "wms.stocktransfer.Manage.pending", nil, request.TransferNos, request.Isback)
 }

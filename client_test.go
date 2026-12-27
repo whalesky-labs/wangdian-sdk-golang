@@ -2,6 +2,7 @@ package wangdian_test
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -201,14 +202,20 @@ func TestSellers(t *testing.T) {
 }
 
 func TestValidationAndTransport(t *testing.T) {
+	checkField := func(err error, field string) {
+		t.Helper()
+		var invalid *wdt.ValidationError
+		if !errors.As(err, &invalid) || invalid.Field != field {
+			t.Fatalf("expected ValidationError for %s, got %v", field, err)
+		}
+	}
 	for _, opt := range []wdt.Option{wdt.WithBaseURL("https://invalid/?a=b"), wdt.WithTimeout(0), wdt.WithHTTPClient(nil), wdt.WithRateLimitRetries(-1)} {
 		if _, err := wdt.NewClient("seller", "app", "secret:salt", opt); err == nil {
 			t.Error("accepted invalid option")
 		}
 	}
-	if _, err := wdt.NewClient("seller", "app", "secret"); err == nil {
-		t.Error("accepted missing salt")
-	}
+	_, err := wdt.NewClient("seller", "app", "secret")
+	checkField(err, "appSecret")
 	calls := 0
 	transport := roundTrip(func(r *http.Request) (*http.Response, error) {
 		calls++
@@ -221,16 +228,24 @@ func TestValidationAndTransport(t *testing.T) {
 	if _, err := c.Call(ctx, "test"); !errors.Is(err, context.Canceled) {
 		t.Error(err)
 	}
-	if _, err := c.Call(t.Context(), "test", wdt.Decimal("1,2")); err == nil {
-		t.Error("accepted invalid decimal")
+	_, err = c.Call(t.Context(), "test", wdt.Decimal("1,2"))
+	checkField(err, "args")
+	var encode *json.MarshalerError
+	if !errors.As(err, &encode) {
+		t.Fatal("missing original JSON encoding error")
 	}
-	if _, err := c.PageCall(t.Context(), "test", wdt.Pager{}); err == nil {
-		t.Error("accepted empty page size")
-	}
+	_, err = c.PageCall(t.Context(), "test", wdt.Pager{})
+	checkField(err, "page_size")
+	_, err = c.PageCall(t.Context(), "test", wdt.Pager{PageSize: 1, PageNo: -1})
+	checkField(err, "page_no")
+	_, err = c.CallEx(t.Context(), " ")
+	checkField(err, "script")
+	_, err = c.ForSeller(" ")
+	checkField(err, "sid")
 	if calls != 0 {
 		t.Fatal("invalid request reached transport")
 	}
-	_, err := c.Call(t.Context(), "test")
+	_, err = c.Call(t.Context(), "test")
 	var network *wdt.TransportError
 	if calls != 1 || !errors.As(err, &network) || !errors.Is(err, context.DeadlineExceeded) || strings.Contains(err.Error(), "sign=") {
 		t.Errorf("transport: %v", err)

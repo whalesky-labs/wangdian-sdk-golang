@@ -10,48 +10,81 @@ import (
 )
 
 type RawPaymentSearchRequest struct {
-	EndTime   string `json:"end_time"`
-	OrderNo   string `json:"order_no,omitzero"`
-	ShopNo    string `json:"shop_no,omitzero"`
+	// 时间结束
+	EndTime string `json:"end_time"`
+	// 关联单号
+	OrderNo string `json:"order_no,omitzero"`
+	// 店铺编号
+	ShopNo string `json:"shop_no,omitzero"`
+	// 时间起始
 	StartTime string `json:"start_time"`
-	TimeType  *int64 `json:"time_type,omitzero"`
-	Type      *int64 `json:"type,omitzero"`
+	// 时间类型，1：收付时间2：下载时间默认按照收付时间进行获取
+	TimeType *int64 `json:"time_type,omitzero"`
+	// 类型，0：其他1：收款2：退款
+	Type *int64 `json:"type,omitzero"`
 }
 
 type RawPaymentSearchDataDetailListItem struct {
-	Balance            types.Decimal `json:"balance,omitzero"`
-	CreateTime         types.Text    `json:"create_time"`
-	Created            types.Text    `json:"created"`
-	Description        types.Text    `json:"description"`
-	FaOrderNo          types.Text    `json:"fa_order_no"`
-	GoodsName          types.Text    `json:"goods_name"`
-	InAmount           types.Decimal `json:"in_amount,omitzero"`
-	IsGuarantee        types.Bool    `json:"is_guarantee"`
-	Item               types.Text    `json:"item"`
-	Modified           types.Text    `json:"modified"`
-	Num                types.Decimal `json:"num,omitzero"`
-	OptPayAccount      types.Text    `json:"opt_pay_account"`
-	OrderNo            types.Text    `json:"order_no"`
-	OutAmount          types.Decimal `json:"out_amount,omitzero"`
-	PayOrderNo         types.Text    `json:"pay_order_no"`
-	PayUserID          types.Text    `json:"pay_user_id"`
-	PlatformID         types.Int64   `json:"platform_id"`
-	PlatformPayOrderNo types.Text    `json:"platform_pay_order_no"`
-	RecID              types.Int64   `json:"rec_id"`
-	Remark             types.Text    `json:"remark"`
-	ShopNo             types.Text    `json:"shop_no"`
-	Status             types.Int64   `json:"status"`
-	Type               types.Int64   `json:"type"`
+	// 余额
+	Balance types.Decimal `json:"balance,omitzero"`
+	// 收付时间
+	CreateTime types.Text `json:"create_time"`
+	// 下载时间
+	Created types.Text `json:"created"`
+	// 业务描述（该值来源于平台）
+	Description types.Text `json:"description"`
+	// 支付宝流水号（奇门自定义不返回）
+	FaOrderNo types.Text `json:"fa_order_no"`
+	// 商品名称（奇门自定义不返回）
+	GoodsName types.Text `json:"goods_name"`
+	// 收入
+	InAmount types.Decimal `json:"in_amount,omitzero"`
+	// 是否担保
+	IsGuarantee types.Bool `json:"is_guarantee"`
+	// 业务类型（该值来源于平台）
+	Item types.Text `json:"item"`
+	// 最后修改时间
+	Modified types.Text `json:"modified"`
+	// 数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 对方支付宝账号（该值来源于平台）
+	OptPayAccount types.Text `json:"opt_pay_account"`
+	// 关联单号
+	OrderNo types.Text `json:"order_no"`
+	// 支出
+	OutAmount types.Decimal `json:"out_amount,omitzero"`
+	// 支付单号
+	PayOrderNo types.Text `json:"pay_order_no"`
+	// 支付宝 ID
+	PayUserID types.Text `json:"pay_user_id"`
+	// 平台ID
+	PlatformID types.Int64 `json:"platform_id"`
+	// 平台支付单号（奇门自定义不返回）
+	PlatformPayOrderNo types.Text `json:"platform_pay_order_no"`
+	// 唯一键，平台账单唯一键
+	RecID types.Int64 `json:"rec_id"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 店铺编号
+	ShopNo types.Text `json:"shop_no"`
+	// 状态未确认：0已确认：1未关联：3已对账：4
+	Status types.Int64 `json:"status"`
+	// 类型0：其他1：收款2：退款
+	Type types.Int64 `json:"type"`
 }
 
 type RawPaymentSearchData struct {
+	// 明细信息
 	DetailList []RawPaymentSearchDataDetailListItem `json:"detail_list"`
-	TotalCount types.Int64                          `json:"total_count"`
+	// 总数，查询单据总条数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type RawPaymentSearchResponse = types.Response[RawPaymentSearchData]
 
 // RawPaymentSearch 平台账单查询 (finance.RawPayment.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=finance.RawPayment.search
 func (s *Service) RawPaymentSearch(ctx context.Context, request RawPaymentSearchRequest, pager types.Pager) (*RawPaymentSearchResponse, error) {
 	return api.Call[RawPaymentSearchData](ctx, s.client, "finance.RawPayment.search", &pager, request)
 }

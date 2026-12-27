@@ -10,80 +10,142 @@ import (
 )
 
 type StockotherInQueryQueryWithDetailRequest struct {
-	EndTime     string `json:"end_time"`
-	FuzzyQuery  *bool  `json:"fuzzy_query,omitzero"`
-	OtherInNo   string `json:"other_in_no,omitzero"`
-	StartTime   string `json:"start_time"`
-	Status      string `json:"status,omitzero"`
-	TimeType    *int64 `json:"time_type,omitzero"`
+	// 结束时间，上同开始时间.
+	EndTime string `json:"end_time"`
+	// 模糊查询，默认false,业务单号模糊查询匹配，匹配数量大于1条时会报错
+	FuzzyQuery *bool `json:"fuzzy_query,omitzero"`
+	// 业务单号
+	OtherInNo string `json:"other_in_no,omitzero"`
+	// 开始时间，起始时间，若无业务单号，则为必填。yyyy-MM-dd HH:mm:ss格式
+	StartTime string `json:"start_time"`
+	// 业务单据状态：1:编辑中;10:待审核;20:已审核;40:已推送wms;60:部分入库65:待结算;70:已完成;80:已取消
+	Status string `json:"status,omitzero"`
+	// 时间类型，1：创建时间；2：最后修改时间不传默认为创建时间
+	TimeType *int64 `json:"time_type,omitzero"`
+	// 仓库编号
 	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type StockotherInQueryQueryWithDetailDataOrderItemDetailListItem struct {
-	Barcode        types.Text    `json:"barcode"`
-	BatchNo        types.Text    `json:"batch_no"`
-	CreatedDate    types.Text    `json:"created_date"`
-	Defect         types.Bool    `json:"defect"`
-	ExpireDate     types.Text    `json:"expire_date"`
-	GoodsID        types.Int64   `json:"goods_id"`
-	GoodsName      types.Text    `json:"goods_name"`
-	GoodsNo        types.Text    `json:"goods_no"`
-	InNum          types.Decimal `json:"in_num,omitzero"`
-	ModifiedDate   types.Text    `json:"modified_date"`
-	Num            types.Decimal `json:"num,omitzero"`
-	Num2           types.Decimal `json:"num2,omitzero"`
-	OtherInID      types.Int64   `json:"other_in_id"`
-	PositionNo     types.Text    `json:"position_no"`
-	Price          types.Decimal `json:"price,omitzero"`
-	ProductionDate types.Text    `json:"production_date"`
-	RecID          types.Int64   `json:"rec_id"`
-	Remark         types.Text    `json:"remark"`
-	ShortName      types.Text    `json:"short_name"`
-	SpecCode       types.Text    `json:"spec_code"`
-	SpecID         types.Int64   `json:"spec_id"`
-	SpecName       types.Text    `json:"spec_name"`
-	SpecNo         types.Text    `json:"spec_no"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 批次号
+	BatchNo types.Text `json:"batch_no"`
+	// 创建时间
+	CreatedDate types.Text `json:"created_date"`
+	// 是否残次品，true: 残次品false: 正品
+	Defect types.Bool `json:"defect"`
+	// 有效期，指定入库货品有效期
+	ExpireDate types.Text `json:"expire_date"`
+	// 货品 ID
+	GoodsID types.Int64 `json:"goods_id"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编码
+	GoodsNo types.Text `json:"goods_no"`
+	// 已入库数量
+	InNum types.Decimal `json:"in_num,omitzero"`
+	// 修改时间
+	ModifiedDate types.Text `json:"modified_date"`
+	// 数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 辅助数量
+	Num2 types.Decimal `json:"num2,omitzero"`
+	// 业务单 ID
+	OtherInID types.Int64 `json:"other_in_id"`
+	// 货位编号
+	PositionNo types.Text `json:"position_no"`
+	// 单价，单据明细上记录的单价(奇门自定义接口不返回)
+	Price types.Decimal `json:"price,omitzero"`
+	// 生产日期
+	ProductionDate types.Text `json:"production_date"`
+	// 业务单详情 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 备注，入库业务单详情备注
+	Remark types.Text `json:"remark"`
+	// 货品简称
+	ShortName types.Text `json:"short_name"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 单品 ID
+	SpecID types.Int64 `json:"spec_id"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
 }
 
 type StockotherInQueryQueryWithDetailDataOrderItem struct {
-	ActualNum     types.Decimal                                                 `json:"actual_num,omitzero"`
-	CheckTime     types.Text                                                    `json:"check_time"`
-	Created       types.Text                                                    `json:"created"`
-	CreatorID     types.Int64                                                   `json:"creator_id"`
-	DetailList    []StockotherInQueryQueryWithDetailDataOrderItemDetailListItem `json:"detail_list"`
-	EmployeeName  types.Text                                                    `json:"employee_name"`
-	ExpectNum     types.Decimal                                                 `json:"expect_num,omitzero"`
-	LogisticsID   types.Int64                                                   `json:"logistics_id"`
-	LogisticsName types.Text                                                    `json:"logistics_name"`
-	LogisticsNo   types.Text                                                    `json:"logistics_no"`
-	Modified      types.Text                                                    `json:"modified"`
-	NoteCount     types.Int64                                                   `json:"note_count"`
-	OtherInNo     types.Text                                                    `json:"other_in_no"`
-	OuterNo       types.Text                                                    `json:"outer_no"`
-	Prop1         types.Text                                                    `json:"prop1"`
-	Prop2         types.Text                                                    `json:"prop2"`
-	Prop3         types.Text                                                    `json:"prop3"`
-	Prop4         types.Text                                                    `json:"prop4"`
-	Prop5         types.Text                                                    `json:"prop5"`
-	Prop6         types.Text                                                    `json:"prop6"`
-	Reason        types.Text                                                    `json:"reason"`
-	RecID         types.Int64                                                   `json:"rec_id"`
-	Remark        types.Text                                                    `json:"remark"`
-	Status        types.Int64                                                   `json:"status"`
-	WarehouseID   types.Int64                                                   `json:"warehouse_id"`
-	WarehouseName types.Text                                                    `json:"warehouse_name"`
-	WarehouseNo   types.Text                                                    `json:"warehouse_no"`
-	WarehouseType types.Int64                                                   `json:"warehouse_type"`
+	// 实际数量
+	ActualNum types.Decimal `json:"actual_num,omitzero"`
+	// 审核时间
+	CheckTime types.Text `json:"check_time"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 制单人 ID
+	CreatorID types.Int64 `json:"creator_id"`
+	// 业务单明细
+	DetailList []StockotherInQueryQueryWithDetailDataOrderItemDetailListItem `json:"detail_list"`
+	// 制单人
+	EmployeeName types.Text `json:"employee_name"`
+	// 预期数量
+	ExpectNum types.Decimal `json:"expect_num,omitzero"`
+	// 物流 ID
+	LogisticsID types.Int64 `json:"logistics_id"`
+	// 物流名称
+	LogisticsName types.Text `json:"logistics_name"`
+	// 物流单号
+	LogisticsNo types.Text `json:"logistics_no"`
+	// 最后修改时间
+	Modified types.Text `json:"modified"`
+	// 便签条数
+	NoteCount types.Int64 `json:"note_count"`
+	// 业务单号
+	OtherInNo types.Text `json:"other_in_no"`
+	// wms单号（奇门自定义场景无此字段返回）
+	OuterNo types.Text `json:"outer_no"`
+	// 其他入库业务单自定义属性1
+	Prop1 types.Text `json:"prop1"`
+	// 其他入库业务单自定义属性2
+	Prop2 types.Text `json:"prop2"`
+	// 其他入库业务单自定义属性3
+	Prop3 types.Text `json:"prop3"`
+	// 其他入库业务单自定义属性4
+	Prop4 types.Text `json:"prop4"`
+	// 其他入库业务单自定义属性5
+	Prop5 types.Text `json:"prop5"`
+	// 其他入库业务单自定义属性6
+	Prop6 types.Text `json:"prop6"`
+	// 入库原因
+	Reason types.Text `json:"reason"`
+	// 业务单 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 入库单备注
+	Remark types.Text `json:"remark"`
+	// 状态：1:编辑中;10:待审核;20:已审核;40:已推送wms;60:部分入库;65:待结算;70:已完成;80:已取消
+	Status types.Int64 `json:"status"`
+	// 仓库 ID
+	WarehouseID types.Int64 `json:"warehouse_id"`
+	// 仓库名称
+	WarehouseName types.Text `json:"warehouse_name"`
+	// 入库的仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
+	// 仓库类型，0: 无1: 内部2: 自流转3: 平台4: 京东沧海6: 抖音云仓123: 1688代发仓124: 跨境125: 代发仓126: 分销委外仓
+	WarehouseType types.Int64 `json:"warehouse_type"`
 }
 
 type StockotherInQueryQueryWithDetailData struct {
-	Order      []StockotherInQueryQueryWithDetailDataOrderItem `json:"order"`
-	TotalCount types.Int64                                     `json:"total_count"`
+	// 单据数据，入库单相关数据
+	Order []StockotherInQueryQueryWithDetailDataOrderItem `json:"order"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockotherInQueryQueryWithDetailResponse = types.Response[StockotherInQueryQueryWithDetailData]
 
 // StockotherInQueryQueryWithDetail 其它入库业务单查询 (wms.stockother.InQuery.queryWithDetail)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockother.InQuery.queryWithDetail
 func (s *Service) StockotherInQueryQueryWithDetail(ctx context.Context, request StockotherInQueryQueryWithDetailRequest, pager types.Pager) (*StockotherInQueryQueryWithDetailResponse, error) {
 	return api.Call[StockotherInQueryQueryWithDetailData](ctx, s.client, "wms.stockother.InQuery.queryWithDetail", &pager, request)
 }

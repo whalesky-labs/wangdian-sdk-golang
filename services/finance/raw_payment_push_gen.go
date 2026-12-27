@@ -10,33 +10,51 @@ import (
 )
 
 type RawPaymentPushRequestDetailListItem struct {
-	Balance       types.Decimal `json:"balance,omitzero"`
-	CreateTime    string        `json:"create_time,omitzero"`
-	InAmount      types.Decimal `json:"in_amount,omitzero"`
-	IsGuarantee   *int64        `json:"is_guarantee,omitzero"`
-	Num           types.Decimal `json:"num,omitzero"`
-	OptPayAccount string        `json:"opt_pay_account,omitzero"`
-	OrderNo       string        `json:"order_no"`
-	OutAmount     types.Decimal `json:"out_amount,omitzero"`
-	PayOrderNo    string        `json:"pay_order_no,omitzero"`
-	RawOrderNo    string        `json:"raw_order_no,omitzero"`
-	Remark        string        `json:"remark,omitzero"`
-	ShopNo        string        `json:"shop_no"`
-	Type          *int64        `json:"type,omitzero"`
+	// 余额
+	Balance types.Decimal `json:"balance,omitzero"`
+	// 收付时间，不传默认当前时间
+	CreateTime string `json:"create_time,omitzero"`
+	// 收入金额
+	InAmount types.Decimal `json:"in_amount,omitzero"`
+	// 是否担保
+	IsGuarantee *int64 `json:"is_guarantee,omitzero"`
+	// 数量（正数发货，负数退货）
+	Num types.Decimal `json:"num,omitzero"`
+	// 对方支付账号
+	OptPayAccount string `json:"opt_pay_account,omitzero"`
+	// 关联单号（原始单号）
+	OrderNo string `json:"order_no"`
+	// 支出金额
+	OutAmount types.Decimal `json:"out_amount,omitzero"`
+	// 支付单号
+	PayOrderNo string `json:"pay_order_no,omitzero"`
+	// 商户订单号
+	RawOrderNo string `json:"raw_order_no,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 店铺编号,，仅支持自有平台店铺
+	ShopNo string `json:"shop_no"`
+	// 类型0：其他1：收款2：退款默认0
+	Type *int64 `json:"type,omitzero"`
 }
 
 type RawPaymentPushRequest struct {
+	// 账单信息列表
 	DetailList []RawPaymentPushRequestDetailListItem
 }
 
 type RawPaymentPushDataItem struct {
-	Error   types.Text `json:"error"`
+	// 错误信息
+	Error types.Text `json:"error"`
+	// 关联单号
 	OrderNo types.Text `json:"order_no"`
 }
 
 type RawPaymentPushResponse = types.Response[[]RawPaymentPushDataItem]
 
 // RawPaymentPush 平台账单推送 (finance.RawPayment.push)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=finance.RawPayment.push
 func (s *Service) RawPaymentPush(ctx context.Context, request RawPaymentPushRequest) (*RawPaymentPushResponse, error) {
 	return api.Call[[]RawPaymentPushDataItem](ctx, s.client, "finance.RawPayment.push", nil, request.DetailList)
 }

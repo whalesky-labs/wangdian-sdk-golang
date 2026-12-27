@@ -10,17 +10,22 @@ import (
 )
 
 type GoodsBatchCreateByApiRequestParamsItem struct {
+	// 批次号
 	BatchNo string `json:"batch_no"`
-	Remark  string `json:"remark,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
 }
 
 type GoodsBatchCreateByApiRequest struct {
+	// 业务请求参数
 	Params []GoodsBatchCreateByApiRequestParamsItem
 }
 
 type GoodsBatchCreateByApiResponse = types.Response[types.Raw]
 
 // GoodsBatchCreateByApi 批次号创建 (wms.GoodsBatch.createByApi)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.GoodsBatch.createByApi
 func (s *Service) GoodsBatchCreateByApi(ctx context.Context, request GoodsBatchCreateByApiRequest) (*GoodsBatchCreateByApiResponse, error) {
 	return api.Call[types.Raw](ctx, s.client, "wms.GoodsBatch.createByApi", nil, request.Params)
 }

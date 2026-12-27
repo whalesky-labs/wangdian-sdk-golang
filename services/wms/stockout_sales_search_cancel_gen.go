@@ -10,25 +10,35 @@ import (
 )
 
 type StockoutSalesSearchCancelRequest struct {
-	EndTime   string `json:"end_time"`
+	// 结束时间，修改时间yyyy-MM-dd HH:mm:ss格式
+	EndTime string `json:"end_time"`
+	// 开始时间，修改时间yyyy-MM-dd HH:mm:ss格式
 	StartTime string `json:"start_time"`
 }
 
 type StockoutSalesSearchCancelDataOrderListItem struct {
-	Modified   types.Text  `json:"modified"`
-	Status     types.Int64 `json:"status"`
+	// 最后修改时间
+	Modified types.Text `json:"modified"`
+	// 出库单状态，5：已取消10：待放回51：缺货53：wms已接单54：获取电子面单60：待分配61：排队中63：待补货65：待处理70：待发货73：爆款锁定75：待拣货77：拣货中，PDA拣货后79：已拣货90：延时发货110：已完成
+	Status types.Int64 `json:"status"`
+	// 出库单 ID
 	StockoutID types.Int64 `json:"stockout_id"`
-	StockoutNo types.Text  `json:"stockout_no"`
+	// 出库单编号
+	StockoutNo types.Text `json:"stockout_no"`
 }
 
 type StockoutSalesSearchCancelData struct {
-	OrderList  []StockoutSalesSearchCancelDataOrderListItem `json:"order_list"`
-	TotalCount types.Int64                                  `json:"total_count"`
+	// 数据节点
+	OrderList []StockoutSalesSearchCancelDataOrderListItem `json:"order_list"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockoutSalesSearchCancelResponse = types.Response[StockoutSalesSearchCancelData]
 
 // StockoutSalesSearchCancel 已取消出库单查询 (wms.stockout.Sales.searchCancel)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockout.Sales.searchCancel
 func (s *Service) StockoutSalesSearchCancel(ctx context.Context, request StockoutSalesSearchCancelRequest, pager types.Pager) (*StockoutSalesSearchCancelResponse, error) {
 	return api.Call[StockoutSalesSearchCancelData](ctx, s.client, "wms.stockout.Sales.searchCancel", &pager, request)
 }

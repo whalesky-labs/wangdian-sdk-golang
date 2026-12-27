@@ -10,38 +10,64 @@ import (
 )
 
 type StockPdQueryStockPdDetailRequest struct {
+	// 盘点单号，系统盘点单编号，默认PD开头
 	PdNo string `json:"pd_no,omitzero"`
 }
 
 type StockPdQueryStockPdDetailDataItem struct {
-	AuxUnit    types.Int64   `json:"aux_unit"`
-	Barcode    types.Text    `json:"barcode"`
-	BatchNo    types.Text    `json:"batch_no"`
-	BrandID    types.Int64   `json:"brand_id"`
-	BrandName  types.Text    `json:"brand_name"`
-	Created    types.Text    `json:"created"`
-	Defect     types.Int64   `json:"defect"`
-	ExpireDate types.Text    `json:"expire_date"`
-	GoodsName  types.Text    `json:"goods_name"`
-	GoodsNo    types.Text    `json:"goods_no"`
-	Modified   types.Text    `json:"modified"`
-	NewNum     types.Decimal `json:"new_num,omitzero"`
-	OldNum     types.Decimal `json:"old_num,omitzero"`
-	PdID       types.Int64   `json:"pd_id"`
-	PositionNo types.Text    `json:"position_no"`
-	RecID      types.Int64   `json:"rec_id"`
-	Remark     types.Text    `json:"remark"`
-	ShortName  types.Text    `json:"short_name"`
-	SpecCode   types.Text    `json:"spec_code"`
-	SpecID     types.Int64   `json:"spec_id"`
-	SpecName   types.Text    `json:"spec_name"`
-	SpecNo     types.Text    `json:"spec_no"`
-	Unit       types.Int64   `json:"unit"`
+	// 辅助单位
+	AuxUnit types.Int64 `json:"aux_unit"`
+	// 条码
+	Barcode types.Text `json:"barcode"`
+	// 批次号
+	BatchNo types.Text `json:"batch_no"`
+	// 品牌 ID
+	BrandID types.Int64 `json:"brand_id"`
+	// 品牌名称
+	BrandName types.Text `json:"brand_name"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 是否残次品，0：正品1：残次品
+	Defect types.Int64 `json:"defect"`
+	// 有效期
+	ExpireDate types.Text `json:"expire_date"`
+	// 货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 最后修改时间
+	Modified types.Text `json:"modified"`
+	// 盘点后库存
+	NewNum types.Decimal `json:"new_num,omitzero"`
+	// 盘点前库存
+	OldNum types.Decimal `json:"old_num,omitzero"`
+	// 盘点单 ID
+	PdID types.Int64 `json:"pd_id"`
+	// 货位
+	PositionNo types.Text `json:"position_no"`
+	// 明细 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 货品简称
+	ShortName types.Text `json:"short_name"`
+	// 规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 单品 ID
+	SpecID types.Int64 `json:"spec_id"`
+	// 规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 基本单位
+	Unit types.Int64 `json:"unit"`
 }
 
 type StockPdQueryStockPdDetailResponse = types.Response[[]StockPdQueryStockPdDetailDataItem]
 
 // StockPdQueryStockPdDetail 盘点单明细查询 (wms.StockPd.queryStockPdDetail)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.StockPd.queryStockPdDetail
 func (s *Service) StockPdQueryStockPdDetail(ctx context.Context, request StockPdQueryStockPdDetailRequest, pager types.Pager) (*StockPdQueryStockPdDetailResponse, error) {
 	return api.Call[[]StockPdQueryStockPdDetailDataItem](ctx, s.client, "wms.StockPd.queryStockPdDetail", &pager, request)
 }

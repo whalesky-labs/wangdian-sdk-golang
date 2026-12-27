@@ -10,132 +10,246 @@ import (
 )
 
 type PurchaseReturnQueryWithDetailRequest struct {
-	EndTime    string `json:"end_time,omitzero"`
-	FuzzyQuery *bool  `json:"fuzzy_query,omitzero"`
+	// 结束时间，修改时间
+	EndTime string `json:"end_time,omitzero"`
+	// 模糊查询，默认false，业务单号进行模糊查询匹配，匹配数量大于1条时会报错
+	FuzzyQuery *bool `json:"fuzzy_query,omitzero"`
+	// 供应商编号
 	ProviderNo string `json:"provider_no,omitzero"`
-	ReturnNo   string `json:"return_no,omitzero"`
-	StartTime  string `json:"start_time,omitzero"`
-	Status     *int64 `json:"status,omitzero"`
+	// 采购退货单号
+	ReturnNo string `json:"return_no,omitzero"`
+	// 开始时间，修改时间
+	StartTime string `json:"start_time,omitzero"`
+	// 采购退货单状态，10 已取消,20 编辑中,30 待审核,40 已审核,60 已完成
+	Status *int64 `json:"status,omitzero"`
 }
 
 type PurchaseReturnQueryWithDetailDataOrderItemDetailListItem struct {
-	Amount          types.Decimal `json:"amount,omitzero"`
-	BaseUnitName    types.Text    `json:"base_unit_name"`
-	BatchNo         types.Text    `json:"batch_no"`
-	Created         types.Text    `json:"created"`
-	Defect          types.Bool    `json:"defect"`
-	Discount        types.Decimal `json:"discount,omitzero"`
-	ExpireDate      types.Text    `json:"expire_date"`
-	GgProp1         types.Text    `json:"gg_prop1"`
-	GgProp10        types.Text    `json:"gg_prop10"`
-	GgProp11        types.Text    `json:"gg_prop11"`
-	GgProp12        types.Text    `json:"gg_prop12"`
-	GgProp13        types.Text    `json:"gg_prop13"`
-	GgProp14        types.Text    `json:"gg_prop14"`
-	GgProp15        types.Text    `json:"gg_prop15"`
-	GgProp16        types.Text    `json:"gg_prop16"`
-	GgProp17        types.Text    `json:"gg_prop17"`
-	GgProp18        types.Text    `json:"gg_prop18"`
-	GgProp19        types.Text    `json:"gg_prop19"`
-	GgProp2         types.Text    `json:"gg_prop2"`
-	GgProp20        types.Text    `json:"gg_prop20"`
-	GgProp3         types.Text    `json:"gg_prop3"`
-	GgProp4         types.Text    `json:"gg_prop4"`
-	GgProp5         types.Text    `json:"gg_prop5"`
-	GgProp6         types.Text    `json:"gg_prop6"`
-	GgProp7         types.Text    `json:"gg_prop7"`
-	GgProp8         types.Text    `json:"gg_prop8"`
-	GgProp9         types.Text    `json:"gg_prop9"`
-	GsProp1         types.Text    `json:"gs_prop1"`
-	GsProp10        types.Text    `json:"gs_prop10"`
-	GsProp11        types.Text    `json:"gs_prop11"`
-	GsProp12        types.Text    `json:"gs_prop12"`
-	GsProp13        types.Text    `json:"gs_prop13"`
-	GsProp14        types.Text    `json:"gs_prop14"`
-	GsProp15        types.Text    `json:"gs_prop15"`
-	GsProp16        types.Text    `json:"gs_prop16"`
-	GsProp17        types.Text    `json:"gs_prop17"`
-	GsProp18        types.Text    `json:"gs_prop18"`
-	GsProp19        types.Text    `json:"gs_prop19"`
-	GsProp2         types.Text    `json:"gs_prop2"`
-	GsProp20        types.Text    `json:"gs_prop20"`
-	GsProp3         types.Text    `json:"gs_prop3"`
-	GsProp4         types.Text    `json:"gs_prop4"`
-	GsProp7         types.Text    `json:"gs_prop7"`
-	GsProp8         types.Text    `json:"gs_prop8"`
-	GsProp9         types.Text    `json:"gs_prop9"`
-	Modified        types.Text    `json:"modified"`
-	Num             types.Decimal `json:"num,omitzero"`
-	Num2            types.Decimal `json:"num2,omitzero"`
-	OutAmount       types.Decimal `json:"out_amount,omitzero"`
-	OutNum          types.Decimal `json:"out_num,omitzero"`
-	Price           types.Decimal `json:"price,omitzero"`
-	Prop1           types.Text    `json:"prop1"`
-	Prop2           types.Text    `json:"prop2"`
-	ProviderGoodsNo types.Text    `json:"provider_goods_no"`
-	RecID           types.Int64   `json:"rec_id"`
-	Remark          types.Text    `json:"remark"`
-	ReturnID        types.Int64   `json:"return_id"`
-	SettleNum       types.Decimal `json:"settle_num,omitzero"`
-	SpecID          types.Int64   `json:"spec_id"`
-	SpecNo          types.Text    `json:"spec_no"`
-	TaxPrice        types.Decimal `json:"tax_price,omitzero"`
-	TaxRate         types.Decimal `json:"tax_rate,omitzero"`
-	UnitName        types.Text    `json:"unit_name"`
-	UnitRatio       types.Decimal `json:"unit_ratio,omitzero"`
+	// 金额，税前折后金额（税前折后单价*退货数量）
+	Amount types.Decimal `json:"amount,omitzero"`
+	// 基本单位
+	BaseUnitName types.Text `json:"base_unit_name"`
+	// 批次号，为空时返回空串
+	BatchNo types.Text `json:"batch_no"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 是否残次品
+	Defect types.Bool `json:"defect"`
+	// 折扣
+	Discount types.Decimal `json:"discount,omitzero"`
+	// 有效期，返回为毫秒级时间戳，客户端为空时，不返回该字段
+	ExpireDate types.Text `json:"expire_date"`
+	// 货品自定义属性1
+	GgProp1 types.Text `json:"gg_prop1"`
+	// 货品自定义属性10
+	GgProp10 types.Text `json:"gg_prop10"`
+	// 货品自定义属性11
+	GgProp11 types.Text `json:"gg_prop11"`
+	// 货品自定义属性12
+	GgProp12 types.Text `json:"gg_prop12"`
+	// 货品自定义属性13
+	GgProp13 types.Text `json:"gg_prop13"`
+	// 货品自定义属性14
+	GgProp14 types.Text `json:"gg_prop14"`
+	// 货品自定义属性15
+	GgProp15 types.Text `json:"gg_prop15"`
+	// 货品自定义属性16
+	GgProp16 types.Text `json:"gg_prop16"`
+	// 货品自定义属性17
+	GgProp17 types.Text `json:"gg_prop17"`
+	// 货品自定义属性18
+	GgProp18 types.Text `json:"gg_prop18"`
+	// 货品自定义属性19
+	GgProp19 types.Text `json:"gg_prop19"`
+	// 货品自定义属性2
+	GgProp2 types.Text `json:"gg_prop2"`
+	// 货品自定义属性20
+	GgProp20 types.Text `json:"gg_prop20"`
+	// 货品自定义属性3
+	GgProp3 types.Text `json:"gg_prop3"`
+	// 货品自定义属性4
+	GgProp4 types.Text `json:"gg_prop4"`
+	// 货品自定义属性5
+	GgProp5 types.Text `json:"gg_prop5"`
+	// 货品自定义属性6
+	GgProp6 types.Text `json:"gg_prop6"`
+	// 货品自定义属性7
+	GgProp7 types.Text `json:"gg_prop7"`
+	// 货品自定义属性8
+	GgProp8 types.Text `json:"gg_prop8"`
+	// 货品自定义属性9
+	GgProp9 types.Text `json:"gg_prop9"`
+	// 单品自定义属性1
+	GsProp1 types.Text `json:"gs_prop1"`
+	// 单品自定义属性10
+	GsProp10 types.Text `json:"gs_prop10"`
+	// 单品自定义属性11
+	GsProp11 types.Text `json:"gs_prop11"`
+	// 单品自定义属性12
+	GsProp12 types.Text `json:"gs_prop12"`
+	// 单品自定义属性13
+	GsProp13 types.Text `json:"gs_prop13"`
+	// 单品自定义属性14
+	GsProp14 types.Text `json:"gs_prop14"`
+	// 单品自定义属性15
+	GsProp15 types.Text `json:"gs_prop15"`
+	// 单品自定义属性16
+	GsProp16 types.Text `json:"gs_prop16"`
+	// 单品自定义属性17
+	GsProp17 types.Text `json:"gs_prop17"`
+	// 单品自定义属性18
+	GsProp18 types.Text `json:"gs_prop18"`
+	// 单品自定义属性19
+	GsProp19 types.Text `json:"gs_prop19"`
+	// 单品自定义属性2
+	GsProp2 types.Text `json:"gs_prop2"`
+	// 单品自定义属性20
+	GsProp20 types.Text `json:"gs_prop20"`
+	// 单品自定义属性3
+	GsProp3 types.Text `json:"gs_prop3"`
+	// 单品自定义属性4
+	GsProp4 types.Text `json:"gs_prop4"`
+	// 单品自定义属性7
+	GsProp7 types.Text `json:"gs_prop7"`
+	// 单品自定义属性8
+	GsProp8 types.Text `json:"gs_prop8"`
+	// 单品自定义属性9
+	GsProp9 types.Text `json:"gs_prop9"`
+	// 修改时间
+	Modified types.Text `json:"modified"`
+	// 退货数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 辅助数量
+	Num2 types.Decimal `json:"num2,omitzero"`
+	// 出库金额（税前折后单价*出库数量）
+	OutAmount types.Decimal `json:"out_amount,omitzero"`
+	// 出库数量
+	OutNum types.Decimal `json:"out_num,omitzero"`
+	// 单价（优惠前）
+	Price types.Decimal `json:"price,omitzero"`
+	// 自定义属性2，退货单明细的自定义属性1
+	Prop1 types.Text `json:"prop1"`
+	// 自定义属性2，退货单明细的自定义属性2
+	Prop2 types.Text `json:"prop2"`
+	// 供应商货号
+	ProviderGoodsNo types.Text `json:"provider_goods_no"`
+	// 主键 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 采购退货单 ID
+	ReturnID types.Int64 `json:"return_id"`
+	// 结算数量
+	SettleNum types.Decimal `json:"settle_num,omitzero"`
+	// 单品ID，旺店通系统单品ID
+	SpecID types.Int64 `json:"spec_id"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 税后单价（优惠后）
+	TaxPrice types.Decimal `json:"tax_price,omitzero"`
+	// 税率
+	TaxRate types.Decimal `json:"tax_rate,omitzero"`
+	// 退货单位
+	UnitName types.Text `json:"unit_name"`
+	// 单位变换率
+	UnitRatio types.Decimal `json:"unit_ratio,omitzero"`
 }
 
 type PurchaseReturnQueryWithDetailDataOrderItem struct {
-	CheckOperatorName types.Text                                                 `json:"check_operator_name"`
-	CheckTime         types.Text                                                 `json:"check_time"`
-	City              types.Text                                                 `json:"city"`
-	Contact           types.Text                                                 `json:"contact"`
-	Created           types.Text                                                 `json:"created"`
-	CreatorName       types.Text                                                 `json:"creator_name"`
-	DetailList        []PurchaseReturnQueryWithDetailDataOrderItemDetailListItem `json:"detail_list"`
-	District          types.Text                                                 `json:"district"`
-	GoodsCount        types.Decimal                                              `json:"goods_count,omitzero"`
-	GoodsFee          types.Decimal                                              `json:"goods_fee,omitzero"`
-	GoodsOutCount     types.Decimal                                              `json:"goods_out_count,omitzero"`
-	GoodsTypeCount    types.Int64                                                `json:"goods_type_count"`
-	IsReserved        types.Bool                                                 `json:"is_reserved"`
-	LogisticsID       types.Int64                                                `json:"logistics_id"`
-	LogisticsNo       types.Text                                                 `json:"logistics_no"`
-	LogisticsType     types.Int64                                                `json:"logistics_type"`
-	Modified          types.Text                                                 `json:"modified"`
-	NoteCount         types.Int64                                                `json:"note_count"`
-	OtherFee          types.Decimal                                              `json:"other_fee,omitzero"`
-	OuterNo           types.Text                                                 `json:"outer_no"`
-	PostFee           types.Decimal                                              `json:"post_fee,omitzero"`
-	Prop1             types.Text                                                 `json:"prop1"`
-	Prop2             types.Text                                                 `json:"prop2"`
-	ProviderName      types.Text                                                 `json:"provider_name"`
-	ProviderNo        types.Text                                                 `json:"provider_no"`
-	Province          types.Text                                                 `json:"province"`
-	PurchaseNo        types.Text                                                 `json:"purchase_no"`
-	PurchaserName     types.Text                                                 `json:"purchaser_name"`
-	ReceiveAddress    types.Text                                                 `json:"receive_address"`
-	Remark            types.Text                                                 `json:"remark"`
-	ReturnID          types.Int64                                                `json:"return_id"`
-	ReturnNo          types.Text                                                 `json:"return_no"`
-	SettleStatus      types.Int64                                                `json:"settle_status"`
-	Status            types.Int64                                                `json:"status"`
-	StockoutStatus    types.Int64                                                `json:"stockout_status"`
-	Telno             types.Text                                                 `json:"telno"`
-	Type              types.Int64                                                `json:"type"`
-	WarehouseID       types.Int64                                                `json:"warehouse_id"`
-	WarehouseName     types.Text                                                 `json:"warehouse_name"`
-	WarehouseNo       types.Text                                                 `json:"warehouse_no"`
+	// 审核人
+	CheckOperatorName types.Text `json:"check_operator_name"`
+	// 审核时间
+	CheckTime types.Text `json:"check_time"`
+	// 市
+	City types.Text `json:"city"`
+	// 供应商联系人姓名
+	Contact types.Text `json:"contact"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 制单员
+	CreatorName types.Text `json:"creator_name"`
+	// 采购退货单详情
+	DetailList []PurchaseReturnQueryWithDetailDataOrderItemDetailListItem `json:"detail_list"`
+	// 区
+	District types.Text `json:"district"`
+	// 货品数量
+	GoodsCount types.Decimal `json:"goods_count,omitzero"`
+	// 货款
+	GoodsFee types.Decimal `json:"goods_fee,omitzero"`
+	// 退货出库量
+	GoodsOutCount types.Decimal `json:"goods_out_count,omitzero"`
+	// 货品种类数
+	GoodsTypeCount types.Int64 `json:"goods_type_count"`
+	// 是否占用库存，true : 已占用, false: 未占用
+	IsReserved types.Bool `json:"is_reserved"`
+	// 物流公司 ID
+	LogisticsID types.Int64 `json:"logistics_id"`
+	// 物流公司编号，ERP内维护的物流公司编号
+	LogisticsNo types.Text `json:"logistics_no"`
+	// 物流方式
+	LogisticsType types.Int64 `json:"logistics_type"`
+	// 修改时间
+	Modified types.Text `json:"modified"`
+	// 便签条数
+	NoteCount types.Int64 `json:"note_count"`
+	// 其他费用
+	OtherFee types.Decimal `json:"other_fee,omitzero"`
+	// 外部单号
+	OuterNo types.Text `json:"outer_no"`
+	// 邮费
+	PostFee types.Decimal `json:"post_fee,omitzero"`
+	// 采购退货单自定义属性1
+	Prop1 types.Text `json:"prop1"`
+	// 采购退货单自定义属性2
+	Prop2 types.Text `json:"prop2"`
+	// 供应商名称
+	ProviderName types.Text `json:"provider_name"`
+	// 供应商编号
+	ProviderNo types.Text `json:"provider_no"`
+	// 省
+	Province types.Text `json:"province"`
+	// 原采购单号，只引用一个采购单号时有值，引用多个采购单号或者是未引用采购单返回空字符串
+	PurchaseNo types.Text `json:"purchase_no"`
+	// 采购员
+	PurchaserName types.Text `json:"purchaser_name"`
+	// 退货地址
+	ReceiveAddress types.Text `json:"receive_address"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 采购退货单 ID
+	ReturnID types.Int64 `json:"return_id"`
+	// 采购退货单号
+	ReturnNo types.Text `json:"return_no"`
+	// 结算状态，0:不可结算,1:待结算2:部分结算,3已结算
+	SettleStatus types.Int64 `json:"settle_status"`
+	// 状态 10 已取消,20 编辑中,30 待审核,40 已审核,60 已完成
+	Status types.Int64 `json:"status"`
+	// 出库状态0：未出库1：部分出库2：已出库3：停止出库
+	StockoutStatus types.Int64 `json:"stockout_status"`
+	// 供应商联系电话
+	Telno types.Text `json:"telno"`
+	// 类型，1:退货,2:换货
+	Type types.Int64 `json:"type"`
+	// 仓库 ID
+	WarehouseID types.Int64 `json:"warehouse_id"`
+	// 仓库名称
+	WarehouseName types.Text `json:"warehouse_name"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type PurchaseReturnQueryWithDetailData struct {
-	Order      []PurchaseReturnQueryWithDetailDataOrderItem `json:"order"`
-	TotalCount types.Int64                                  `json:"total_count"`
+	// 单据数据
+	Order []PurchaseReturnQueryWithDetailDataOrderItem `json:"order"`
+	// 数据总条数，单据数据总条数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type PurchaseReturnQueryWithDetailResponse = types.Response[PurchaseReturnQueryWithDetailData]
 
 // PurchaseReturnQueryWithDetail 采购退货单及明细查询 (purchase.PurchaseReturn.queryWithDetail)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=purchase.PurchaseReturn.queryWithDetail
 func (s *Service) PurchaseReturnQueryWithDetail(ctx context.Context, request PurchaseReturnQueryWithDetailRequest, pager types.Pager) (*PurchaseReturnQueryWithDetailResponse, error) {
 	return api.Call[PurchaseReturnQueryWithDetailData](ctx, s.client, "purchase.PurchaseReturn.queryWithDetail", &pager, request)
 }

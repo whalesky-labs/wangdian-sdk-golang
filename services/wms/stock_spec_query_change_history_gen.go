@@ -10,43 +10,71 @@ import (
 )
 
 type StockSpecQueryChangeHistoryRequest struct {
-	Defect      *bool  `json:"defect,omitzero"`
-	EndDate     string `json:"end_date"`
-	SpecNo      string `json:"spec_no,omitzero"`
-	StartDate   string `json:"start_date"`
-	Type        *int64 `json:"type,omitzero"`
+	// 是否残次品，true：残次品；false：正品默认false只返回正品库存变化
+	Defect *bool `json:"defect,omitzero"`
+	// 结束时间(最后更新时间)
+	EndDate string `json:"end_date"`
+	// 商家编码
+	SpecNo string `json:"spec_no,omitzero"`
+	// 开始时间(最后更新时间)
+	StartDate string `json:"start_date"`
+	// 类型，1.入库 2.出库 不传为出入库
+	Type *int64 `json:"type,omitzero"`
+	// 仓库编号
 	WarehouseNo string `json:"warehouse_no,omitzero"`
 }
 
 type StockSpecQueryChangeHistoryDataDataItem struct {
-	ActualWeight    types.Text    `json:"actual_weight"`
-	ActualWeightNew types.Text    `json:"actual_weight_new"`
-	ActualWeightOld types.Text    `json:"actual_weight_old"`
-	Created         types.Text    `json:"created"`
-	Defect          types.Bool    `json:"defect"`
-	Num             types.Decimal `json:"num,omitzero"`
-	OperatorName    types.Text    `json:"operator_name"`
-	RecID           types.Int64   `json:"rec_id"`
-	Remark          types.Text    `json:"remark"`
-	SpecNo          types.Text    `json:"spec_no"`
-	SrcOrderNo      types.Text    `json:"src_order_no"`
-	SrcOrderType    types.Int64   `json:"src_order_type"`
-	StockNumNew     types.Decimal `json:"stock_num_new,omitzero"`
-	StockNumOld     types.Decimal `json:"stock_num_old,omitzero"`
-	StockioNo       types.Text    `json:"stockio_no"`
-	Type            types.Int64   `json:"type"`
-	WarehouseName   types.Text    `json:"warehouse_name"`
-	WarehouseNo     types.Text    `json:"warehouse_no"`
+	// 实际重量
+	ActualWeight types.Text `json:"actual_weight"`
+	// 变更后实际重量
+	ActualWeightNew types.Text `json:"actual_weight_new"`
+	// 变更前实际重量
+	ActualWeightOld types.Text `json:"actual_weight_old"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 是否残次品，残次品：true正品：false
+	Defect types.Bool `json:"defect"`
+	// 本次出入库存
+	Num types.Decimal `json:"num,omitzero"`
+	// 操作人
+	OperatorName types.Text `json:"operator_name"`
+	// 库存变化主键
+	RecID types.Int64 `json:"rec_id"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 来源单号
+	SrcOrderNo types.Text `json:"src_order_no"`
+	// 操作，1 销售出库2 调拨单4 盘点单5 生产单6 生产成品入库7 保修入库8 正残转换10 采购入库12 退货入库13 JIT退货入库14 采购退货出库20 其它入库21 其它出库22 退货预入库23 调整入库24 调整出库33 初始化入库34 初始化出库
+	SrcOrderType types.Int64 `json:"src_order_type"`
+	// 后库存
+	StockNumNew types.Decimal `json:"stock_num_new,omitzero"`
+	// 前库存
+	StockNumOld types.Decimal `json:"stock_num_old,omitzero"`
+	// 出入库单号
+	StockioNo types.Text `json:"stockio_no"`
+	// 类型，1、入库 2、出库
+	Type types.Int64 `json:"type"`
+	// 仓库名称
+	WarehouseName types.Text `json:"warehouse_name"`
+	// 仓库编码
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type StockSpecQueryChangeHistoryData struct {
-	Data       []StockSpecQueryChangeHistoryDataDataItem `json:"data"`
-	TotalCount types.Int64                               `json:"total_count"`
+	// 单据数据，库存信息列表
+	Data []StockSpecQueryChangeHistoryDataDataItem `json:"data"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockSpecQueryChangeHistoryResponse = types.Response[StockSpecQueryChangeHistoryData]
 
 // StockSpecQueryChangeHistory 库存变化查询 (wms.StockSpec.queryChangeHistory)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.StockSpec.queryChangeHistory
 func (s *Service) StockSpecQueryChangeHistory(ctx context.Context, request StockSpecQueryChangeHistoryRequest, pager types.Pager) (*StockSpecQueryChangeHistoryResponse, error) {
 	return api.Call[StockSpecQueryChangeHistoryData](ctx, s.client, "wms.StockSpec.queryChangeHistory", &pager, request)
 }

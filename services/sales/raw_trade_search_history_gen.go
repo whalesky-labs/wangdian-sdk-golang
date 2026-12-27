@@ -10,119 +10,217 @@ import (
 )
 
 type RawTradeSearchHistoryRequest struct {
+	// 优惠明细掩码，1 返回优惠明细，0 省略（默认）
 	DetailMask *int64 `json:"detail_mask,omitzero"`
-	EndTime    string `json:"end_time,omitzero"`
-	IsSlave    *bool  `json:"is_slave,omitzero"`
-	ShopNo     string `json:"shop_no,omitzero"`
-	StartTime  string `json:"start_time,omitzero"`
-	Tid        string `json:"tid,omitzero"`
+	// 结束时间，修改结束时间
+	EndTime string `json:"end_time,omitzero"`
+	// 是否使用从库查询，使用:true 不使用:false(仅对开通从库配置客户生效)
+	IsSlave *bool `json:"is_slave,omitzero"`
+	// 店铺编号
+	ShopNo string `json:"shop_no,omitzero"`
+	// 开始时间，修改起始时间
+	StartTime string `json:"start_time,omitzero"`
+	// 原始单号
+	Tid string `json:"tid,omitzero"`
 }
 
 type RawTradeSearchHistoryDataOrderItemDiscountListItem struct {
+	// 金额
 	Amount types.Decimal `json:"amount,omitzero"`
-	Detail types.Text    `json:"detail"`
-	Name   types.Text    `json:"name"`
-	Oid    types.Text    `json:"oid"`
-	Type   types.Text    `json:"type"`
+	// 详情
+	Detail types.Text `json:"detail"`
+	// 优惠名称
+	Name types.Text `json:"name"`
+	// 原始子单号
+	Oid types.Text `json:"oid"`
+	// 类型，对应平台上的优惠 ID
+	Type types.Text `json:"type"`
 }
 
 type RawTradeSearchHistoryDataOrderItemTradeOrdersItem struct {
-	AdjustAmount  types.Decimal `json:"adjust_amount,omitzero"`
-	Created       types.Text    `json:"created"`
-	Discount      types.Decimal `json:"discount,omitzero"`
-	EndTime       types.Text    `json:"end_time"`
-	GoodsID       types.Text    `json:"goods_id"`
-	GoodsName     types.Text    `json:"goods_name"`
-	GoodsNo       types.Text    `json:"goods_no"`
-	Modified      types.Text    `json:"modified"`
-	Num           types.Decimal `json:"num,omitzero"`
-	Oid           types.Text    `json:"oid"`
-	PlatformID    types.Int64   `json:"platform_id"`
-	Price         types.Decimal `json:"price,omitzero"`
-	ProcessStatus types.Int64   `json:"process_status"`
-	RecID         types.Int64   `json:"rec_id"`
-	RefundAmount  types.Decimal `json:"refund_amount,omitzero"`
-	RefundStatus  types.Int64   `json:"refund_status"`
-	Remark        types.Text    `json:"remark"`
-	ShareAmount   types.Decimal `json:"share_amount,omitzero"`
+	// 调整
+	AdjustAmount types.Decimal `json:"adjust_amount,omitzero"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 优惠
+	Discount types.Decimal `json:"discount,omitzero"`
+	// 子单完成时间
+	EndTime types.Text `json:"end_time"`
+	// 平台货品 ID
+	GoodsID types.Text `json:"goods_id"`
+	// 平台货品名称
+	GoodsName types.Text `json:"goods_name"`
+	// 平台货品编号
+	GoodsNo types.Text `json:"goods_no"`
+	// 最后变更时间
+	Modified types.Text `json:"modified"`
+	// 数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 原始子单号
+	Oid types.Text `json:"oid"`
+	// 平台 ID
+	PlatformID types.Int64 `json:"platform_id"`
+	// 单价
+	Price types.Decimal `json:"price,omitzero"`
+	// 处理状态，10:待递交15:部分发货待递交20:已递交30:部分发货40:已发货60:已完成70:已取消
+	ProcessStatus types.Int64 `json:"process_status"`
+	// 系统原始单明细 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 退款金额
+	RefundAmount types.Decimal `json:"refund_amount,omitzero"`
+	// 退款状态，0:无退款1:取消退款2:已申请退款3:等待退货4:等待收货5:退款成功6:未付款关闭
+	RefundStatus types.Int64 `json:"refund_status"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 分摊后应收
+	ShareAmount types.Decimal `json:"share_amount,omitzero"`
+	// 分摊优惠
 	ShareDiscount types.Decimal `json:"share_discount,omitzero"`
-	SpecCode      types.Text    `json:"spec_code"`
-	SpecID        types.Text    `json:"spec_id"`
-	SpecName      types.Text    `json:"spec_name"`
-	SpecNo        types.Text    `json:"spec_no"`
-	Status        types.Int64   `json:"status"`
-	Tid           types.Text    `json:"tid"`
-	TotalAmount   types.Decimal `json:"total_amount,omitzero"`
+	// 平台规格码
+	SpecCode types.Text `json:"spec_code"`
+	// 平台规格 ID
+	SpecID types.Text `json:"spec_id"`
+	// 平台规格名称
+	SpecName types.Text `json:"spec_name"`
+	// 平台规格编码
+	SpecNo types.Text `json:"spec_no"`
+	// 状态，10:未确认20:待尾款30:待发货40:部分发货50:已发货60:已签收70:已完成80:已退款90:已关闭
+	Status types.Int64 `json:"status"`
+	// 原始单号
+	Tid types.Text `json:"tid"`
+	// 总价
+	TotalAmount types.Decimal `json:"total_amount,omitzero"`
 }
 
 type RawTradeSearchHistoryDataOrderItem struct {
-	BadReason        types.Text                                           `json:"bad_reason"`
-	BuyerArea        types.Text                                           `json:"buyer_area"`
-	BuyerEmail       types.Text                                           `json:"buyer_email"`
-	BuyerMessage     types.Text                                           `json:"buyer_message"`
-	BuyerName        types.Text                                           `json:"buyer_name"`
-	BuyerNick        types.Text                                           `json:"buyer_nick"`
-	ConsumerAmount   types.Decimal                                        `json:"consumer_amount,omitzero"`
-	Created          types.Text                                           `json:"created"`
-	Currency         types.Text                                           `json:"currency"`
-	DeliveryTerm     types.Int64                                          `json:"delivery_term"`
-	Discount         types.Decimal                                        `json:"discount,omitzero"`
-	DiscountList     []RawTradeSearchHistoryDataOrderItemDiscountListItem `json:"discount_list"`
-	EndTime          types.Text                                           `json:"end_time"`
-	GoodsAmount      types.Decimal                                        `json:"goods_amount,omitzero"`
-	GoodsCount       types.Decimal                                        `json:"goods_count,omitzero"`
-	GuaranteeMode    types.Int64                                          `json:"guarantee_mode"`
-	IsAutoWMS        types.Bool                                           `json:"is_auto_wms"`
-	Modified         types.Text                                           `json:"modified"`
-	OrderCount       types.Decimal                                        `json:"order_count,omitzero"`
-	OtherAmount      types.Decimal                                        `json:"other_amount,omitzero"`
-	Paid             types.Decimal                                        `json:"paid,omitzero"`
-	PayAccount       types.Text                                           `json:"pay_account"`
-	PayID            types.Text                                           `json:"pay_id"`
-	PayMethod        types.Int64                                          `json:"pay_method"`
-	PayStatus        types.Int64                                          `json:"pay_status"`
-	PayTime          types.Text                                           `json:"pay_time"`
-	PlatformAmount   types.Decimal                                        `json:"platform_amount,omitzero"`
-	PlatformCost     types.Decimal                                        `json:"platform_cost,omitzero"`
-	PlatformID       types.Int64                                          `json:"platform_id"`
-	PostAmount       types.Decimal                                        `json:"post_amount,omitzero"`
-	ProcessStatus    types.Int64                                          `json:"process_status"`
-	RecID            types.Int64                                          `json:"rec_id"`
-	Receivable       types.Decimal                                        `json:"receivable,omitzero"`
-	Received         types.Int64                                          `json:"received"`
-	ReceiverAddress  types.Text                                           `json:"receiver_address"`
-	ReceiverArea     types.Text                                           `json:"receiver_area"`
-	ReceiverCity     types.Int64                                          `json:"receiver_city"`
-	ReceiverCountry  types.Int64                                          `json:"receiver_country"`
-	ReceiverDistrict types.Int64                                          `json:"receiver_district"`
-	ReceiverMobile   types.Text                                           `json:"receiver_mobile"`
-	ReceiverName     types.Text                                           `json:"receiver_name"`
-	ReceiverProvince types.Int64                                          `json:"receiver_province"`
-	ReceiverRing     types.Text                                           `json:"receiver_ring"`
-	ReceiverTelno    types.Text                                           `json:"receiver_telno"`
-	RefundStatus     types.Int64                                          `json:"refund_status"`
-	Remark           types.Text                                           `json:"remark"`
-	ShopID           types.Int64                                          `json:"shop_id"`
-	ShopNo           types.Text                                           `json:"shop_no"`
-	ShopPlatformID   types.Int64                                          `json:"shop_platform_id"`
-	SubPlatformID    types.Int64                                          `json:"sub_platform_id"`
-	Tid              types.Text                                           `json:"tid"`
-	ToDeliverTime    types.Text                                           `json:"to_deliver_time"`
-	TradeOrders      []RawTradeSearchHistoryDataOrderItemTradeOrdersItem  `json:"trade_orders"`
-	TradeStatus      types.Int64                                          `json:"trade_status"`
-	TradeTime        types.Text                                           `json:"trade_time"`
-	UnionName        types.Text                                           `json:"union_name"`
-	WarehouseNo      types.Text                                           `json:"warehouse_no"`
+	// 递交失败原因
+	BadReason types.Text `json:"bad_reason"`
+	// 买家区域
+	BuyerArea types.Text `json:"buyer_area"`
+	// 邮箱（仅自有平台及线下平台返回，其他平台均不返回）
+	BuyerEmail types.Text `json:"buyer_email"`
+	// 买家留言
+	BuyerMessage types.Text `json:"buyer_message"`
+	// 买家姓名（仅自有平台及线下平台返回，其他平台均不返回）
+	BuyerName types.Text `json:"buyer_name"`
+	// 客户网名（仅自有平台及线下平台返回，其他平台均不返回）
+	BuyerNick types.Text `json:"buyer_nick"`
+	// 给消费者开票金额，数值来源于订单平台，若平台未传递给旺店通对应的值，该字段不返回
+	ConsumerAmount types.Decimal `json:"consumer_amount,omitzero"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 币种
+	Currency types.Text `json:"currency"`
+	// 发货条件，1：款到发货2：货到付款（包含部分货到付款）3：分期付款
+	DeliveryTerm types.Int64 `json:"delivery_term"`
+	// 优惠
+	Discount types.Decimal `json:"discount,omitzero"`
+	// 优惠明细, 不存在金额明细时金额明细为空数组
+	DiscountList []RawTradeSearchHistoryDataOrderItemDiscountListItem `json:"discount_list"`
+	// 结束时间
+	EndTime types.Text `json:"end_time"`
+	// 货款
+	GoodsAmount types.Decimal `json:"goods_amount,omitzero"`
+	// 货品数量
+	GoodsCount types.Decimal `json:"goods_count,omitzero"`
+	// 担保方式，1：担保交易2：非担保交易3：非担保在线交易（ecshop）
+	GuaranteeMode types.Int64 `json:"guarantee_mode"`
+	// 是否自流转
+	IsAutoWMS types.Bool `json:"is_auto_wms"`
+	// 最后修改时间
+	Modified types.Text `json:"modified"`
+	// 子单数量
+	OrderCount types.Decimal `json:"order_count,omitzero"`
+	// 其他收费
+	OtherAmount types.Decimal `json:"other_amount,omitzero"`
+	// 买家已付金额
+	Paid types.Decimal `json:"paid,omitzero"`
+	// 买家支付账号（仅自有平台及线下平台返回，其他平台均不返回）
+	PayAccount types.Text `json:"pay_account"`
+	// 平台支付单号
+	PayID types.Text `json:"pay_id"`
+	// 支付方式，1:在线转账2:现金3:银行转账4:邮局汇款5:预付款6:刷卡
+	PayMethod types.Int64 `json:"pay_method"`
+	// 支付状态，0:未付款1:部分付款2:已付款
+	PayStatus types.Int64 `json:"pay_status"`
+	// 支付时间
+	PayTime types.Text `json:"pay_time"`
+	// 给平台开票金额，数值来源于订单平台，若平台未传递给旺店通对应的值，该字段不返回
+	PlatformAmount types.Decimal `json:"platform_amount,omitzero"`
+	// 平台费用
+	PlatformCost types.Decimal `json:"platform_cost,omitzero"`
+	// 平台ID
+	PlatformID types.Int64 `json:"platform_id"`
+	// 邮费
+	PostAmount types.Decimal `json:"post_amount,omitzero"`
+	// 处理状态，10:待递交15:部分发货待递交20:已递交30:部分发货40:已发货60:已完成70:已取消
+	ProcessStatus types.Int64 `json:"process_status"`
+	// 唯一键
+	RecID types.Int64 `json:"rec_id"`
+	// 应收
+	Receivable types.Decimal `json:"receivable,omitzero"`
+	// 已收
+	Received types.Int64 `json:"received"`
+	// 收件人地址（仅自有平台及线下平台返回，其他平台均不返回）
+	ReceiverAddress types.Text `json:"receiver_address"`
+	// 收件人省市区
+	ReceiverArea types.Text `json:"receiver_area"`
+	// 市，见城市代码表
+	ReceiverCity types.Int64 `json:"receiver_city"`
+	// 收件人国家
+	ReceiverCountry types.Int64 `json:"receiver_country"`
+	// 区，见城市代码表
+	ReceiverDistrict types.Int64 `json:"receiver_district"`
+	// 收件人手机（仅自有平台及线下平台返回，其他平台均不返回）
+	ReceiverMobile types.Text `json:"receiver_mobile"`
+	// 收件人姓名（仅自有平台及线下平台返回，其他平台均不返回）
+	ReceiverName types.Text `json:"receiver_name"`
+	// 收件人省份，见城市代码表
+	ReceiverProvince types.Int64 `json:"receiver_province"`
+	// 区域（京东几环）
+	ReceiverRing types.Text `json:"receiver_ring"`
+	// 收件人电话（仅自有平台及线下平台返回，其他平台均不返回）
+	ReceiverTelno types.Text `json:"receiver_telno"`
+	// 退款状态，0:无退款1:取消退款2:已申请退款3:等待退货4:等待收货5:退款成功6:未付款关闭
+	RefundStatus types.Int64 `json:"refund_status"`
+	// 客服备注
+	Remark types.Text `json:"remark"`
+	// 店铺 ID
+	ShopID types.Int64 `json:"shop_id"`
+	// 店铺编号
+	ShopNo types.Text `json:"shop_no"`
+	// 店铺平台 ID
+	ShopPlatformID types.Int64 `json:"shop_platform_id"`
+	// 子平台 ID
+	SubPlatformID types.Int64 `json:"sub_platform_id"`
+	// 原始单号
+	Tid types.Text `json:"tid"`
+	// 送货时间
+	ToDeliverTime types.Text `json:"to_deliver_time"`
+	// 原始单明细
+	TradeOrders []RawTradeSearchHistoryDataOrderItemTradeOrdersItem `json:"trade_orders"`
+	// 平台状态，10:未确认20:待尾款30:待发货40:部分发货50:已发货60:已签收70:已完成80:已退款90:已关闭
+	TradeStatus types.Int64 `json:"trade_status"`
+	// 下单时间
+	TradeTime types.Text `json:"trade_time"`
+	// 拼接名称，脱敏后的买家昵称-网名 ID
+	UnionName types.Text `json:"union_name"`
+	// 外部仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type RawTradeSearchHistoryData struct {
-	Order      []RawTradeSearchHistoryDataOrderItem `json:"order"`
-	TotalCount types.Int64                          `json:"total_count"`
+	// 单据数据，订单相关数据
+	Order []RawTradeSearchHistoryDataOrderItem `json:"order"`
+	// 总数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type RawTradeSearchHistoryResponse = types.Response[RawTradeSearchHistoryData]
 
 // RawTradeSearchHistory 历史原始单查询 (sales.RawTrade.searchHistory)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=sales.RawTrade.searchHistory
 func (s *Service) RawTradeSearchHistory(ctx context.Context, request RawTradeSearchHistoryRequest, pager types.Pager) (*RawTradeSearchHistoryResponse, error) {
 	return api.Call[RawTradeSearchHistoryData](ctx, s.client, "sales.RawTrade.searchHistory", &pager, request)
 }

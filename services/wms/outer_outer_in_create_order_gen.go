@@ -10,46 +10,71 @@ import (
 )
 
 type OuterOuterInCreateOrderRequestOrder struct {
-	OrderNo      string `json:"order_no,omitzero"`
-	Reason       string `json:"reason,omitzero"`
-	Remark       string `json:"remark,omitzero"`
-	SrcOrderNo   string `json:"src_order_no,omitzero"`
+	// 外部单号，传入外部单号则使用外部单号作为系统内业务单号
+	OrderNo string `json:"order_no,omitzero"`
+	// 入库原因
+	Reason string `json:"reason,omitzero"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 源单号，源单类型为2、10、12需传源单号
+	SrcOrderNo string `json:"src_order_no,omitzero"`
+	// 源单类型，0:调整入库，2:调拨入库，10:采购入库 12:退货入库
 	SrcOrderType *int64 `json:"src_order_type,omitzero"`
-	WarehouseNo  string `json:"warehouse_no"`
+	// 仓库编号
+	WarehouseNo string `json:"warehouse_no"`
 }
 
 type OuterOuterInCreateOrderRequestOrderDetailsItemSNInfosItem struct {
+	// 辅助序列号
 	SecondSN string `json:"second_sn,omitzero"`
-	SN       string `json:"sn,omitzero"`
+	// 序列号
+	SN string `json:"sn,omitzero"`
 }
 
 type OuterOuterInCreateOrderRequestOrderDetailsItem struct {
-	AuxUnitName string                                                      `json:"aux_unit_name,omitzero"`
-	BatchNo     string                                                      `json:"batch_no,omitzero"`
-	Defect      *bool                                                       `json:"defect,omitzero"`
-	ExpireDate  string                                                      `json:"expire_date,omitzero"`
-	IsEnableSN  *int64                                                      `json:"is_enable_sn,omitzero"`
-	Num         int64                                                       `json:"num"`
-	Remark      string                                                      `json:"remark,omitzero"`
-	SNInfos     []OuterOuterInCreateOrderRequestOrderDetailsItemSNInfosItem `json:"sn_infos,omitzero"`
-	SNList      string                                                      `json:"sn_list,omitzero"`
-	SpecNo      string                                                      `json:"spec_no"`
+	// 辅助单位
+	AuxUnitName string `json:"aux_unit_name,omitzero"`
+	// 批次编号若不存在自动创建
+	BatchNo string `json:"batch_no,omitzero"`
+	// 是否残次品，默认false
+	Defect *bool `json:"defect,omitzero"`
+	// 有效期
+	ExpireDate string `json:"expire_date,omitzero"`
+	// 是否开启序列号，0：不开启1：开启默认不开启
+	IsEnableSN *int64 `json:"is_enable_sn,omitzero"`
+	// 数量
+	Num int64 `json:"num"`
+	// 备注
+	Remark string `json:"remark,omitzero"`
+	// 辅助序列号信息，序列号和辅助序列号之间的对应关系,有辅助序列号的情况下需要传该字段
+	SNInfos []OuterOuterInCreateOrderRequestOrderDetailsItemSNInfosItem `json:"sn_infos,omitzero"`
+	// 序列号列表
+	SNList string `json:"sn_list,omitzero"`
+	// 商家编码
+	SpecNo string `json:"spec_no"`
 }
 
 type OuterOuterInCreateOrderRequest struct {
-	Order        OuterOuterInCreateOrderRequestOrder
+	// 单据数据
+	Order OuterOuterInCreateOrderRequestOrder
+	// 单据明细
 	OrderDetails []OuterOuterInCreateOrderRequestOrderDetailsItem
-	IsCheck      bool
+	// 是否审核，审核：true不审核：false
+	IsCheck bool
 }
 
 type OuterOuterInCreateOrderData struct {
-	Message types.Text  `json:"message"`
-	Status  types.Int64 `json:"status"`
+	// 返回信息，status = 0时,返回创建成功的单号;否则返回错误信息
+	Message types.Text `json:"message"`
+	// 状态码，0：表示操作全部成功20：审核失败
+	Status types.Int64 `json:"status"`
 }
 
 type OuterOuterInCreateOrderResponse = types.Response[OuterOuterInCreateOrderData]
 
 // OuterOuterInCreateOrder 外仓调整入库单创建 (wms.outer.OuterIn.createOrder)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.outer.OuterIn.createOrder
 func (s *Service) OuterOuterInCreateOrder(ctx context.Context, request OuterOuterInCreateOrderRequest) (*OuterOuterInCreateOrderResponse, error) {
 	return api.Call[OuterOuterInCreateOrderData](ctx, s.client, "wms.outer.OuterIn.createOrder", nil, request.Order, request.OrderDetails, request.IsCheck)
 }

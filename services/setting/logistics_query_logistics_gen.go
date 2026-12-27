@@ -10,49 +10,83 @@ import (
 )
 
 type LogisticsQueryLogisticsRequest struct {
-	HideDelete    *bool  `json:"hide_delete,omitzero"`
+	// 是否隐藏已停用，true:隐藏；false:不隐藏
+	HideDelete *bool `json:"hide_delete,omitzero"`
+	// 物流名称
 	LogisticsName string `json:"logistics_name,omitzero"`
-	LogisticsNo   string `json:"logistics_no,omitzero"`
-	NeedQuantity  *bool  `json:"need_quantity,omitzero"`
+	// 物流编号
+	LogisticsNo string `json:"logistics_no,omitzero"`
+	// 是否需要刷新单量余额，0：否（默认）1：是 (当设置为 1 时，page_size 最大限制为 20)
+	NeedQuantity *bool `json:"need_quantity,omitzero"`
 }
 
 type LogisticsQueryLogisticsDataDetailsItem struct {
-	Address                  types.Text    `json:"address"`
-	Contact                  types.Text    `json:"contact"`
-	Created                  types.Text    `json:"created"`
-	EbillAPI                 types.Int64   `json:"ebill_api"`
-	IsDisabled               types.Bool    `json:"is_disabled"`
-	IsPresetNo               types.Bool    `json:"is_preset_no"`
-	IsSupportCod             types.Bool    `json:"is_support_cod"`
-	LogisticsID              types.Int64   `json:"logistics_id"`
-	LogisticsName            types.Text    `json:"logistics_name"`
-	LogisticsNo              types.Text    `json:"logistics_no"`
-	LogisticsType            types.Int64   `json:"logistics_type"`
-	MainLogisticsName        types.Text    `json:"main_logistics_name"`
-	MaxWeight                types.Decimal `json:"max_weight,omitzero"`
-	Mobile                   types.Text    `json:"mobile"`
-	Modified                 types.Text    `json:"modified"`
-	MonthCard                types.Text    `json:"month_card"`
-	Quantity                 types.Text    `json:"quantity"`
-	Remark                   types.Text    `json:"remark"`
-	SendType                 types.Int64   `json:"send_type"`
-	Telno                    types.Text    `json:"telno"`
-	Type                     types.Text    `json:"type"`
-	VolumeThreshold          types.Decimal `json:"volume_threshold,omitzero"`
-	VolumeType               types.Int64   `json:"volume_type"`
-	VolumeWeightRatio        types.Decimal `json:"volume_weight_ratio,omitzero"`
+	// 地址
+	Address types.Text `json:"address"`
+	// 联系人
+	Contact types.Text `json:"contact"`
+	// 创建时间，格式: yyyy-MM-dd HH:mm:ss
+	Created types.Text `json:"created"`
+	// 单号来源
+	EbillAPI types.Int64 `json:"ebill_api"`
+	// 停用，true：已停用 false：未停用（当hide_delete传true时返回）
+	IsDisabled types.Bool `json:"is_disabled"`
+	// 是否预支单号，true：是false：否
+	IsPresetNo types.Bool `json:"is_preset_no"`
+	// 是否支持货到付款，true：支持 false：不支持
+	IsSupportCod types.Bool `json:"is_support_cod"`
+	// 物流 ID，物流唯一键
+	LogisticsID types.Int64 `json:"logistics_id"`
+	// 物流名称
+	LogisticsName types.Text `json:"logistics_name"`
+	// 物流编号
+	LogisticsNo types.Text `json:"logistics_no"`
+	// 物流类型
+	LogisticsType types.Int64 `json:"logistics_type"`
+	// 主物流名称
+	MainLogisticsName types.Text `json:"main_logistics_name"`
+	// 重量上限
+	MaxWeight types.Decimal `json:"max_weight,omitzero"`
+	// 手机
+	Mobile types.Text `json:"mobile"`
+	// 修改时间，格式: yyyy-MM-dd HH:mm:ss
+	Modified types.Text `json:"modified"`
+	// 月结卡号
+	MonthCard types.Text `json:"month_card"`
+	// 单量余额
+	Quantity types.Text `json:"quantity"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 货运方式，0: 标准快递,1: 生鲜速配,2: 冷运速配
+	SendType types.Int64 `json:"send_type"`
+	// 固话/联系电话
+	Telno types.Text `json:"telno"`
+	// 业务类型1：销售出库2：销售退货3：WMS销售4：JIT销售10：采购业务127：其它业务
+	Type types.Text `json:"type"`
+	// 阈值（体积或长宽高之和），使用分区抛重比时，体积或者长宽高之和大于该值时，分区抛重比生效
+	VolumeThreshold types.Decimal `json:"volume_threshold,omitzero"`
+	// 分区类型0：体积1：长宽高之和
+	VolumeType types.Int64 `json:"volume_type"`
+	// 抛重比
+	VolumeWeightRatio types.Decimal `json:"volume_weight_ratio,omitzero"`
+	// 分区抛重比
 	VolumeWeightRatioSpecial types.Decimal `json:"volume_weight_ratio_special,omitzero"`
-	VolumeWeightRatioSwitch  types.Int64   `json:"volume_weight_ratio_switch"`
+	// 是否使用分区抛重比，0：否1：是
+	VolumeWeightRatioSwitch types.Int64 `json:"volume_weight_ratio_switch"`
 }
 
 type LogisticsQueryLogisticsData struct {
-	Details    []LogisticsQueryLogisticsDataDetailsItem `json:"details"`
-	TotalCount types.Int64                              `json:"total_count"`
+	// 查询结果
+	Details []LogisticsQueryLogisticsDataDetailsItem `json:"details"`
+	// 总条数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type LogisticsQueryLogisticsResponse = types.Response[LogisticsQueryLogisticsData]
 
 // LogisticsQueryLogistics 物流公司查询 (setting.Logistics.queryLogistics)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=setting.Logistics.queryLogistics
 func (s *Service) LogisticsQueryLogistics(ctx context.Context, request LogisticsQueryLogisticsRequest, pager types.Pager) (*LogisticsQueryLogisticsResponse, error) {
 	return api.Call[LogisticsQueryLogisticsData](ctx, s.client, "setting.Logistics.queryLogistics", &pager, request)
 }

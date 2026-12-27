@@ -10,30 +10,45 @@ import (
 )
 
 type GoodsBrandSearchRequest struct {
+	// 品牌名称
 	BrandName string `json:"brand_name,omitzero"`
-	BrandNo   string `json:"brand_no,omitzero"`
-	EndTime   string `json:"end_time,omitzero"`
+	// 品牌编号
+	BrandNo string `json:"brand_no,omitzero"`
+	// 结束时间（最后修改时间）
+	EndTime string `json:"end_time,omitzero"`
+	// 开始时间（最后修改时间）
 	StartTime string `json:"start_time,omitzero"`
 }
 
 type GoodsBrandSearchDataDetailListItem struct {
-	BrandID    types.Int64 `json:"brand_id"`
-	BrandName  types.Text  `json:"brand_name"`
-	BrandNo    types.Text  `json:"brand_no"`
-	Created    types.Text  `json:"created"`
+	// 品牌 ID，唯一键
+	BrandID types.Int64 `json:"brand_id"`
+	// 品牌名称
+	BrandName types.Text `json:"brand_name"`
+	// 品牌编号
+	BrandNo types.Text `json:"brand_no"`
+	// 创建时间，时间格式,样例: 2022-01-25 16:40:06
+	Created types.Text `json:"created"`
+	// 是否停用，0：启用1：停用
 	IsDisabled types.Int64 `json:"is_disabled"`
-	Modified   types.Text  `json:"modified"`
-	Remark     types.Text  `json:"remark"`
+	// 最后修改时间，时间格式,样例: 2022-01-25 16:40:06
+	Modified types.Text `json:"modified"`
+	// 备注
+	Remark types.Text `json:"remark"`
 }
 
 type GoodsBrandSearchData struct {
+	// 数据，品牌数据
 	DetailList []GoodsBrandSearchDataDetailListItem `json:"detail_list"`
-	TotalCount types.Int64                          `json:"total_count"`
+	// 总条数，查询条件总单据数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type GoodsBrandSearchResponse = types.Response[GoodsBrandSearchData]
 
 // GoodsBrandSearch 品牌查询 (goods.GoodsBrand.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=goods.GoodsBrand.search
 func (s *Service) GoodsBrandSearch(ctx context.Context, request GoodsBrandSearchRequest, pager types.Pager) (*GoodsBrandSearchResponse, error) {
 	return api.Call[GoodsBrandSearchData](ctx, s.client, "goods.GoodsBrand.search", &pager, request)
 }

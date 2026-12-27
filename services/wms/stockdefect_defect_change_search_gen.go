@@ -10,60 +10,102 @@ import (
 )
 
 type StockdefectDefectChangeSearchRequest struct {
-	ChangeNo  string `json:"change_no,omitzero"`
-	EndTime   string `json:"end_time,omitzero"`
+	// 转换单号
+	ChangeNo string `json:"change_no,omitzero"`
+	// 结束时间，最后修改时间
+	EndTime string `json:"end_time,omitzero"`
+	// 开始时间，起始时间，最后修改时间
 	StartTime string `json:"start_time,omitzero"`
-	Status    *int64 `json:"status,omitzero"`
-	Type      *bool  `json:"type,omitzero"`
+	// 转换状态，10:已取消 20:编辑中 30: 待审核 40:已审核 45:待结算 50: 已完成
+	Status *int64 `json:"status,omitzero"`
+	// 转换类型，true:残转正；false: 正转残
+	Type *bool `json:"type,omitzero"`
 }
 
 type StockdefectDefectChangeSearchDataOrderItemDetailsListItem struct {
-	AuxUnitName    types.Text    `json:"aux_unit_name"`
-	BaseUnitID     types.Int64   `json:"base_unit_id"`
-	BatchNo        types.Text    `json:"batch_no"`
-	ChangeID       types.Int64   `json:"change_id"`
-	Created        types.Text    `json:"created"`
-	Defect         types.Bool    `json:"defect"`
-	ExpireDate     types.Text    `json:"expire_date"`
-	FromPositionNo types.Text    `json:"from_position_no"`
-	Modified       types.Text    `json:"modified"`
-	Num            types.Decimal `json:"num,omitzero"`
-	Num2           types.Decimal `json:"num2,omitzero"`
-	RecID          types.Text    `json:"rec_id"`
-	Remark         types.Text    `json:"remark"`
-	SpecID         types.Int64   `json:"spec_id"`
-	SpecNo         types.Text    `json:"spec_no"`
-	ToPositionNo   types.Text    `json:"to_position_no"`
-	UnitID         types.Int64   `json:"unit_id"`
-	UnitName       types.Text    `json:"unit_name"`
-	UnitRatio      types.Decimal `json:"unit_ratio,omitzero"`
+	// 辅助单位
+	AuxUnitName types.Text `json:"aux_unit_name"`
+	// 单位 ID
+	BaseUnitID types.Int64 `json:"base_unit_id"`
+	// 批次号
+	BatchNo types.Text `json:"batch_no"`
+	// 正残转换单 ID
+	ChangeID types.Int64 `json:"change_id"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 正残品，true:残次品false:正品
+	Defect types.Bool `json:"defect"`
+	// 有效期
+	ExpireDate types.Text `json:"expire_date"`
+	// 出库货位
+	FromPositionNo types.Text `json:"from_position_no"`
+	// 最后修改时间
+	Modified types.Text `json:"modified"`
+	// 转换数量
+	Num types.Decimal `json:"num,omitzero"`
+	// 辅助数量
+	Num2 types.Decimal `json:"num2,omitzero"`
+	// 记录 ID
+	RecID types.Text `json:"rec_id"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 单品 ID
+	SpecID types.Int64 `json:"spec_id"`
+	// 商家编码
+	SpecNo types.Text `json:"spec_no"`
+	// 入库货位
+	ToPositionNo types.Text `json:"to_position_no"`
+	// 辅助单位 ID
+	UnitID types.Int64 `json:"unit_id"`
+	// 单位
+	UnitName types.Text `json:"unit_name"`
+	// 单位换算系数
+	UnitRatio types.Decimal `json:"unit_ratio,omitzero"`
 }
 
 type StockdefectDefectChangeSearchDataOrderItem struct {
-	ChangeNo       types.Text                                                  `json:"change_no"`
-	Created        types.Text                                                  `json:"created"`
-	CreatorID      types.Int64                                                 `json:"creator_id"`
-	CreatorName    types.Text                                                  `json:"creator_name"`
-	DetailsList    []StockdefectDefectChangeSearchDataOrderItemDetailsListItem `json:"details_list"`
-	GoodsCount     types.Decimal                                               `json:"goods_count,omitzero"`
-	GoodsTypeCount types.Int64                                                 `json:"goods_type_count"`
-	Modified       types.Text                                                  `json:"modified"`
-	RecID          types.Int64                                                 `json:"rec_id"`
-	Remark         types.Text                                                  `json:"remark"`
-	Status         types.Int64                                                 `json:"status"`
-	Type           types.Bool                                                  `json:"type"`
-	WarehouseID    types.Int64                                                 `json:"warehouse_id"`
-	WarehouseNo    types.Text                                                  `json:"warehouse_no"`
+	// 转换单号
+	ChangeNo types.Text `json:"change_no"`
+	// 创建时间
+	Created types.Text `json:"created"`
+	// 制单人 ID
+	CreatorID types.Int64 `json:"creator_id"`
+	// 制单人
+	CreatorName types.Text `json:"creator_name"`
+	// 明细信息
+	DetailsList []StockdefectDefectChangeSearchDataOrderItemDetailsListItem `json:"details_list"`
+	// 转换开单量
+	GoodsCount types.Decimal `json:"goods_count,omitzero"`
+	// 货品种类数量
+	GoodsTypeCount types.Int64 `json:"goods_type_count"`
+	// 修改时间
+	Modified types.Text `json:"modified"`
+	// 正残转换单唯一 ID
+	RecID types.Int64 `json:"rec_id"`
+	// 备注
+	Remark types.Text `json:"remark"`
+	// 转换状态，10:已取消 20:编辑中 30: 待审核 40:已审核 45:待结算 50: 已完成
+	Status types.Int64 `json:"status"`
+	// 转换类型，true：残转正false:：正转残
+	Type types.Bool `json:"type"`
+	// 仓库 ID
+	WarehouseID types.Int64 `json:"warehouse_id"`
+	// 仓库编号
+	WarehouseNo types.Text `json:"warehouse_no"`
 }
 
 type StockdefectDefectChangeSearchData struct {
-	Order      []StockdefectDefectChangeSearchDataOrderItem `json:"order"`
-	TotalCount types.Int64                                  `json:"total_count"`
+	// 结果详情
+	Order []StockdefectDefectChangeSearchDataOrderItem `json:"order"`
+	// 结果总数
+	TotalCount types.Int64 `json:"total_count"`
 }
 
 type StockdefectDefectChangeSearchResponse = types.Response[StockdefectDefectChangeSearchData]
 
 // StockdefectDefectChangeSearch 正残转换单查询 (wms.stockdefect.DefectChange.search)
+//
+// https://open.wangdian.cn/qjb/open/apidoc/doc?path=wms.stockdefect.DefectChange.search
 func (s *Service) StockdefectDefectChangeSearch(ctx context.Context, request StockdefectDefectChangeSearchRequest, pager types.Pager) (*StockdefectDefectChangeSearchResponse, error) {
 	return api.Call[StockdefectDefectChangeSearchData](ctx, s.client, "wms.stockdefect.DefectChange.search", &pager, request)
 }
