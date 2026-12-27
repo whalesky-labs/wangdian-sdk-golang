@@ -28,7 +28,7 @@ jobs:
         shell: bash
         run: |
           args=()
-          if [[ "$GITHUB_REF_TYPE" != tag ]]; then
+          if [[ "$GITHUB_REF_TYPE" != tag && -n "$BASE_SHA" ]]; then
             args+=(--base "$BASE_SHA")
           fi
           python3 scripts/release_changelog.py check --published "${args[@]}"
@@ -47,3 +47,4 @@ jobs:
       - run: make check-generated
       - run: make check
       - run: make example
+      - run: make check-install

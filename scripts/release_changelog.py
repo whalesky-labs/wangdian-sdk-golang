@@ -15,7 +15,11 @@ FILE = ROOT / "CHANGELOG.md"
 REPO = "whalesky-labs/wangdian-sdk-golang"
 CATEGORIES = ("新增", "优化", "修复", "变更", "安全", "废弃", "移除")
 INDEX = "已发布版本索引"
-TAG = r"v[01]\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?"
+# The module has no /v2 suffix. Numeric identifiers must be canonical and
+# Go strips build metadata, so the release and installation tags must omit it.
+NUMBER = r"(?:0|[1-9][0-9]*)"
+IDENTIFIER = rf"(?:{NUMBER}|[0-9]*[A-Za-z-][0-9A-Za-z-]*)"
+TAG = rf"v[01]\.{NUMBER}\.{NUMBER}(?:-{IDENTIFIER}(?:\.{IDENTIFIER})*)?"
 
 
 class Document(NamedTuple):
@@ -176,6 +180,8 @@ def archive(text, published):
 
 
 def notes(text, tag):
+    if not re.fullmatch(TAG, tag or ""):
+        raise ValueError("请使用规范的 Go 模块标签，如 v0.1.0 或 v1.0.0-rc.1")
     _, pending, _, history = parse(text)
     changes = check(text)
     if tag in history:
@@ -217,8 +223,6 @@ def main():
             updated.write_text(result, encoding="utf-8")
             updated.replace(FILE)
     elif args.action == "notes":
-        if not re.fullmatch(TAG, args.tag or ""):
-            parser.error("notes requires --tag vX.Y.Z")
         print(notes(text, args.tag))
     else:
         check(text)

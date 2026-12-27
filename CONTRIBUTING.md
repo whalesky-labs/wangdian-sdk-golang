@@ -8,6 +8,7 @@
 make check-generated
 make check
 make example
+make check-install
 python3 -B -m unittest discover -s scripts
 python3 scripts/release_changelog.py check
 ```
@@ -49,9 +50,54 @@ make changelog-check
 make release-notes TAG=v0.1.0
 ```
 
-分支推送和拉取请求触发 Go 1.24 与稳定版检查。推送 `v0.x.y` 或 `v1.x.y` 标签后，
-发布工作流会复用 CI，核对标签指向，按变更记录创建 GitHub Release，再在新项目中验证模块安装。
-带预发布后缀的标签会生成预发布版本。
+## 发布流程
 
-发布后运行 `make changelog-sync`。该命令通过已登录的 GitHub CLI 获取发布记录，
-按 UTC 日期归档，并保留发布后新增的条目。
+分支推送和拉取请求触发 [Go SDK 工作流](.github/workflows/ci.yml)。
+CI 校验逐次提交的摘要、历史归档和 Markdown，使用 Go 1.24 和稳定版检查生成结果、构建、竞态测试和示例。
+`make check-install` 在临时 Go 模块中通过 `replace` 引用当前源码，关闭工作区和模块代理，运行店铺查询示例。
+
+### 发布预演
+
+在 GitHub 打开 [Actions → Release][release]，选择 **Run workflow**，选择待验证分支并输入版本号。
+也可从仓库根目录运行以下命令。示例使用 `v0.1.0`，预发布版本可使用 `v0.1.0-rc.1`。
+
+```sh
+gh workflow run release.yml --ref main -f version=v0.1.0
+```
+
+预演会在运行摘要中展示版本号、提交 SHA 和发布正文，并执行完整 CI。创建发布与线上安装两个任务会跳过。
+当前模块路径支持 `v0.x.y` 和 `v1.x.y`，各段数字须使用规范形式，版本号省略构建元数据。
+
+### 推送版本标签
+
+确认预演通过后，将下面的 `sha` 替换为预演摘要中的完整提交 SHA，`tag` 替换为目标版本。
+推送该标签即触发[发布工作流](.github/workflows/release.yml)。
+
+```sh
+git fetch origin --tags
+tag=v0.1.0
+sha=已验证的提交SHA
+git tag -a "$tag" "$sha" -m "$tag"
+git push origin "refs/tags/$tag"
+```
+
+工作流复用 CI，核对远端标签指向和已测试的提交，再用标签中的变更记录创建 GitHub Release。
+带预发布后缀的标签会生成预发布版本。随后从 Go 模块代理安装指定版本，核对版本号并执行店铺查询。
+Go Reference 收录进度会显示在运行摘要或警告中。
+
+如果代理同步延迟导致安装验证失败，可在 Actions 中重跑失败的任务。
+重跑整个流程时，发布任务会校验已有 Release 的草稿状态、预发布标记和正文。
+
+### 归档已发布版本
+
+发布成功后，在下一次提交前通过已登录的 GitHub CLI 同步发布记录。
+
+```sh
+git fetch origin --tags
+make changelog-sync
+git diff -- CHANGELOG.md
+```
+
+同步脚本按 UTC 日期归档并保留后续新增的条目。检查差异后提交更新的版本索引。
+
+[release]: https://github.com/whalesky-labs/wangdian-sdk-golang/actions/workflows/release.yml

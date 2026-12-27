@@ -9,6 +9,16 @@ def document(pending):
 
 
 class ChangelogTests(unittest.TestCase):
+    def test_canonical_go_module_tags(self):
+        pending = "### 新增\n\n- 支持查询订单。"
+        for tag in ("v0.1.0", "v1.2.30", "v1.0.0-rc.1", "v0.0.0-0.01beta"):
+            with self.subTest(tag=tag):
+                self.assertEqual(log.notes(document(pending), tag), pending)
+        for tag in (None, "", "v2.0.0", "v0.01.0", "v1.0.00", "v1.0.0-rc.01",
+                    "v1.0.0-rc..1", "v1.0.0-rc.", "v1.0.0+build", "v1.0.0-中文"):
+            with self.subTest(tag=tag), self.assertRaisesRegex(ValueError, "Go 模块标签"):
+                log.notes(document(pending), tag)
+
     def test_requires_new_summary_per_commit(self):
         original = document("### 新增\n\n- 支持查询订单。")
         with self.assertRaisesRegex(ValueError, "abc123"):

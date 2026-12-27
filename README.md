@@ -42,6 +42,7 @@
   <a href="#接入指南">接入指南</a> ·
   <a href="#从-php-sdk-迁移">从 PHP SDK 迁移</a> ·
   <a href="docs/verification.md">接口核对</a> ·
+  <a href="CONTRIBUTING.md#发布流程">发布流程</a> ·
   <a href="CHANGELOG.md">变更记录</a>
 </p>
 
@@ -245,9 +246,11 @@ SDK 将分页参数写入 URL 并参与签名，业务参数按位置编码为 J
 make check-generated
 make check
 make example
+make check-install
 ```
 
-更新接口快照和发布版本的步骤见[维护指南](CONTRIBUTING.md)和[变更记录](CHANGELOG.md)。
+`make check-install` 在独立项目里导入本地 SDK 并运行店铺查询。
+更新接口快照见[维护指南](CONTRIBUTING.md)，版本预演、标签和归档见[发布流程](CONTRIBUTING.md#发布流程)。
 
 [catalog]: https://open.wangdian.cn/qjb/open/apidoc
 [protocol]: https://open.wangdian.cn/qjb/open/guide?path=qjbguide_jkgf

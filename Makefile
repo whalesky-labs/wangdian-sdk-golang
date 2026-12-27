@@ -2,7 +2,7 @@ SDK_SOURCE ?= .upstream
 LEGACY_PHP ?= ../wangdian-sdk-php
 SYNC = python3 scripts/sync_sources.py --source "$(SDK_SOURCE)" --legacy "$(LEGACY_PHP)"
 
-.PHONY: generate sync check-sources check-generated check test example changelog-check changelog-sync release-notes
+.PHONY: generate sync check-sources check-generated check test example check-install changelog-check changelog-sync release-notes
 
 generate:
 	go generate .
@@ -30,6 +30,9 @@ test:
 example:
 	go run ./examples/quickstart
 	go run ./examples/order
+
+check-install:
+	bash scripts/check_install.sh local
 
 changelog-check:
 	@python3 scripts/release_changelog.py staged

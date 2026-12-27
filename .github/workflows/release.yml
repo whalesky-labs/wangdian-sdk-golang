@@ -3,35 +3,46 @@ name: Release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '预演版本号，例如 v0.1.0 或 v1.0.0-rc.1。仅检查，不发布。'
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ github.event_name }}-${{ github.ref }}
 
 jobs:
   version:
-    if: github.event.deleted == false
+    if: github.event_name == 'workflow_dispatch' || github.event.deleted == false
     runs-on: ubuntu-latest
     steps:
-      - name: Validate Go module version
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate Go module version and preview release notes
+        env:
+          TAG: ${{ inputs.version || github.ref_name }}
         shell: bash
         run: |
-          # This module path supports v0 and v1. Go strips SemVer build metadata.
-          number='(0|[1-9][0-9]*)'
-          identifier="($number|[0-9]*[A-Za-z-][A-Za-z0-9-]*)"
-          version="^v[01][.]$number[.]$number(-$identifier([.]$identifier)*)?$"
-          if [[ ! "$GITHUB_REF_NAME" =~ $version ]]; then
-            echo '::error::Expected a canonical Go module tag such as v0.1.0 or v1.0.0-rc.1'
-            exit 1
-          fi
+          notes="$RUNNER_TEMP/notes.md"
+          make release-notes > "$notes"
+          {
+            echo "## $TAG · $GITHUB_SHA"
+            echo
+            cat "$notes"
+          } >> "$GITHUB_STEP_SUMMARY"
 
   test:
     needs: version
     uses: ./.github/workflows/ci.yml
 
   publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.event.deleted == false
     needs: test
     runs-on: ubuntu-latest
     permissions:
@@ -51,17 +62,19 @@ jobs:
             echo '::error::Tag no longer points to the tested commit'
             exit 1
           fi
-          if draft=$(gh release view "$tag" --json isDraft --jq .isDraft 2>/dev/null); then
-            if [[ "$draft" == true ]]; then
-              echo '::error::An unpublished draft already exists for this tag'
+          notes="$RUNNER_TEMP/notes.md"
+          make release-notes TAG="$tag" > "$notes"
+          if existing=$(gh release view "$tag" --json isDraft,isPrerelease,body 2>/dev/null); then
+            if ! jq -e --arg tag "$tag" --rawfile notes "$notes" '
+              (.isDraft == false) and (.isPrerelease == ($tag | contains("-"))) and
+              ((.body | gsub("\r\n"; "\n") | rtrimstr("\n")) == ($notes | rtrimstr("\n")))
+            ' <<< "$existing" > /dev/null; then
+              echo '::error::Existing release is a draft or differs from the expected release'
               exit 1
             fi
             echo "Release $tag already exists"
             exit 0
           fi
-
-          notes="$RUNNER_TEMP/notes.md"
-          python3 scripts/release_changelog.py notes --tag "$tag" > "$notes"
 
           flags=()
           if [[ "$tag" == *-* ]]; then
@@ -74,28 +87,15 @@ jobs:
     needs: publish
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@v5
         with:
           go-version: stable
           cache: false
-      - name: Install the published module in a fresh project
-        working-directory: ${{ runner.temp }}
-        env:
-          GOWORK: 'off'
-          GOPROXY: https://proxy.golang.org
-        shell: bash
-        run: |
-          module="github.com/$GITHUB_REPOSITORY"
-          go mod init example.com/check-release
-          for delay in 0 10 20 40 60; do
-            sleep "$delay"
-            if go get "$module@$GITHUB_REF_NAME"; then
-              break
-            fi
-          done
-          installed=$(go list -m -f '{{.Version}}' "$module")
-          test "$installed" = "$GITHUB_REF_NAME"
-          go build "$module"
+      - name: Install the published module and run the consumer quickstart
+        run: bash scripts/check_install.sh published "$GITHUB_REF_NAME"
       - name: Check Go package documentation
         shell: bash
         run: |
