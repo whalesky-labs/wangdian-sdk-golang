@@ -121,13 +121,17 @@ func main() {
 
 在[完整接口索引](docs/api.md)中搜索官方接口名或中文用途，点击 Go 方法、请求或响应即可查看对应的源码定义。
 
+每个接口的请求、响应和调用方法放在同一个文件中。例如店铺查询位于
+[shop_query_shop_gen.go](services/setting/shop_query_shop_gen.go)。
+各模块的 `service_gen.go` 只定义 `Service` 和构造函数 `New`。
+
 | 业务场景 | 官方接口 | Go 方法 |
 | --- | --- | --- |
-| [店铺查询](docs/api.md#setting) | `setting.Shop.queryShop` | `Setting.ShopQueryShop` |
-| [订单查询](docs/api.md#sales) | `sales.TradeQuery.queryWithDetail` | `Sales.TradeQueryQueryWithDetail` |
-| [货品档案查询](docs/api.md#goods) | `goods.Goods.queryWithSpec` | `Goods.GoodsQueryWithSpec` |
-| [库存查询](docs/api.md#wms) | `wms.StockSpec.search` | `WMS.StockSpecSearch` |
-| [退换单查询](docs/api.md#aftersales) | `aftersales.refund.Refund.search` | `Aftersales.RefundRefundSearch` |
+| 店铺查询 | `setting.Shop.queryShop` | [Setting.ShopQueryShop](services/setting/shop_query_shop_gen.go) |
+| 订单查询 | `sales.TradeQuery.queryWithDetail` | [Sales.TradeQueryQueryWithDetail](services/sales/trade_query_query_with_detail_gen.go) |
+| 货品档案查询 | `goods.Goods.queryWithSpec` | [Goods.GoodsQueryWithSpec](services/goods/goods_query_with_spec_gen.go) |
+| 库存查询 | `wms.StockSpec.search` | [WMS.StockSpecSearch](services/wms/stock_spec_search_gen.go) |
+| 退换单查询 | `aftersales.refund.Refund.search` | [Aftersales.RefundRefundSearch](services/aftersales/refund_refund_search_gen.go) |
 
 ## 接入指南
 

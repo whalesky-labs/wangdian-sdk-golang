@@ -43,9 +43,19 @@ func checkCatalog(t *testing.T, samples map[string]types.Raw) {
 		t.Fatal(err)
 	}
 	index := map[string][]string{}
-	row := regexp.MustCompile(`(?m)^\| \[([^]]+)\]\([^)]+\) \| \[(\w+)\.(\w+)\]\(\.\./services/\w+/service_gen\.go#L\d+\)`)
+	row := regexp.MustCompile(`(?m)^\| \[([^]]+)\]\([^)]+\) \| \[(\w+)\.(\w+)\]\(\.\./(services/\w+/\w+_gen\.go)#L\d+\)`)
+	files := map[string]string{}
 	for _, match := range row.FindAllStringSubmatch(string(readFile(t, "docs/api.md")), -1) {
-		index[match[1]] = match[2:]
+		method, path := match[1], match[4]
+		if previous, ok := files[path]; ok {
+			t.Fatalf("%s and %s share %s", previous, method, path)
+		}
+		files[path] = method
+		src := string(readFile(t, path))
+		if strings.HasSuffix(path, "/service_gen.go") || !strings.Contains(src, "func (s *Service) "+match[3]+"(") {
+			t.Fatalf("%s links to the wrong file: %s", method, path)
+		}
+		index[method] = match[2:4]
 	}
 	if len(index) != len(catalog) || len(catalog) != 190 {
 		t.Fatalf("index=%d catalog=%d", len(index), len(catalog))

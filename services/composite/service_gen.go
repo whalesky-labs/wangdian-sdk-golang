@@ -2,36 +2,8 @@
 
 package composite
 
-import (
-	"context"
-
-	"github.com/whalesky-labs/wangdian-sdk-golang/internal/api"
-	"github.com/whalesky-labs/wangdian-sdk-golang/types"
-)
+import "github.com/whalesky-labs/wangdian-sdk-golang/internal/api"
 
 type Service struct{ client *api.Client }
 
 func New(c *api.Client) *Service { return &Service{client: c} }
-
-type CompositeCheckOrderByApiRequest struct {
-	OperateType *int64   `json:"operate_type,omitzero"`
-	OrderNoList []string `json:"order_no_list,omitzero"`
-	Type        int64    `json:"type"`
-}
-
-type CompositeCheckOrderByApiDataErrorListItem struct {
-	Message types.Text `json:"message"`
-	OrderNo types.Text `json:"order_no"`
-}
-
-type CompositeCheckOrderByApiData struct {
-	ErrorList []CompositeCheckOrderByApiDataErrorListItem `json:"errorList"`
-	Message   types.Text                                  `json:"message"`
-}
-
-type CompositeCheckOrderByApiResponse = types.Response[CompositeCheckOrderByApiData]
-
-// CompositeCheckOrderByApi 综合审核接口 (composite.Composite.checkOrderByApi)
-func (s *Service) CompositeCheckOrderByApi(ctx context.Context, request CompositeCheckOrderByApiRequest) (*CompositeCheckOrderByApiResponse, error) {
-	return api.Call[CompositeCheckOrderByApiData](ctx, s.client, "composite.Composite.checkOrderByApi", nil, request)
-}

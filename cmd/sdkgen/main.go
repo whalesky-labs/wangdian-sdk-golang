@@ -11,6 +11,7 @@ import (
 	"maps"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strings"
 )
@@ -37,17 +38,55 @@ func read(path string) []byte {
 	return b
 }
 
-func write(path string, b []byte) []byte {
-	if filepath.Ext(path) == ".go" {
-		formatted, err := format.Source(b)
-		if err != nil {
-			panic(fmt.Errorf("%s: %w", path, err))
-		}
-		b = formatted
+type generatedFiles map[string][]byte
+
+func (files generatedFiles) addGo(path string, src []byte) {
+	if _, exists := files[path]; exists {
+		panic("duplicate generated file: " + path)
 	}
-	must(os.MkdirAll(filepath.Dir(path), 0755))
-	must(os.WriteFile(path, b, 0644))
-	return b
+	formatted, err := format.Source(src)
+	if err != nil {
+		panic(fmt.Errorf("%s: %w", path, err))
+	}
+	files[path] = formatted
+}
+
+// Only remove obsolete service files owned by this generator. Check for
+// collisions with handwritten files before writing any generated code.
+func (files generatedFiles) sync() {
+	existing, err := filepath.Glob("services/*/*_gen.go")
+	must(err)
+	var obsolete []string
+	for _, path := range existing {
+		path = filepath.ToSlash(path)
+		if !bytes.HasPrefix(read(path), []byte(header)) {
+			if files[path] != nil {
+				panic("refusing to overwrite handwritten file: " + path)
+			}
+			continue
+		}
+		if files[path] == nil {
+			obsolete = append(obsolete, path)
+		}
+	}
+	for path, data := range files {
+		must(os.MkdirAll(filepath.Dir(path), 0755))
+		must(os.WriteFile(path, data, 0644))
+	}
+	for _, path := range obsolete {
+		must(os.Remove(path))
+	}
+}
+
+var (
+	acronymBoundary = regexp.MustCompile(`([A-Z]+)([A-Z][a-z])`)
+	wordBoundary    = regexp.MustCompile(`([a-z0-9])([A-Z])`)
+)
+
+func methodFile(method string) string {
+	name := acronymBoundary.ReplaceAllString(method, "${1}_$2")
+	name = wordBoundary.ReplaceAllString(name, "${1}_$2")
+	return strings.ToLower(name) + "_gen.go"
 }
 
 func export(s string) string {
@@ -174,7 +213,7 @@ func (g *generator) method(op operation, name string) {
 	fmt.Fprintf(g, "return api.Call[%s](ctx,s.client,%q,%s,%s)\n}\n\n", result, op.Method, pager, params)
 }
 
-func client(packages []string) {
+func (files generatedFiles) client(packages []string) {
 	var b bytes.Buffer
 	fmt.Fprintf(&b, "%spackage wangdian\nimport (\n%q\n", header, module+"/internal/api")
 	for _, p := range packages {
@@ -189,7 +228,7 @@ func client(packages []string) {
 		fmt.Fprintf(&b, "%s: %s.New(c),\n", export(p), p)
 	}
 	fmt.Fprint(&b, "} }\n")
-	write("client_gen.go", b.Bytes())
+	files.addGo("client_gen.go", b.Bytes())
 }
 
 // Link to declarations in the formatted file so gofmt and schema changes move
@@ -203,12 +242,30 @@ func sourceLink(path string, src []byte, declaration, label string) string {
 	return fmt.Sprintf("[%s](../%s#L%d)", label, path, line)
 }
 
-func serviceIndex(docs *bytes.Buffer, pkg string, ops []operation, path string, src []byte) {
+func (files generatedFiles) service(docs *bytes.Buffer, pkg string, ops []operation) {
+	dir := "services/" + pkg + "/"
+	service := fmt.Sprintf(`%spackage %s
+
+import %q
+
+type Service struct{ client *api.Client }
+
+func New(c *api.Client) *Service { return &Service{client: c} }
+`, header, pkg, module+"/internal/api")
+	files.addGo(dir+"service_gen.go", []byte(service))
+
 	fmt.Fprintf(docs, "## %s\n\n", export(pkg))
 	fmt.Fprintln(docs, "| 官方接口 | Go 方法 | 用途 | 调用 | 类型定义 |")
 	fmt.Fprintln(docs, "| --- | --- | --- | --- | --- |")
+	g := generator{names: map[string]bool{}}
 	for _, op := range ops {
 		name := export(strings.TrimPrefix(op.Method, pkg+"."))
+		path := dir + methodFile(name)
+		g.Reset()
+		fmt.Fprintf(&g, "%spackage %s\n\nimport (\n\"context\"\n\n%q\n%q\n)\n\n", header, pkg, module+"/internal/api", module+"/types")
+		g.method(op, name)
+		files.addGo(path, g.Bytes())
+		src := files[path]
 		method := sourceLink(path, src, "func (s *Service) "+name+"(", export(pkg)+"."+name)
 		request := sourceLink(path, src, "type "+name+"Request ", "请求")
 		response := sourceLink(path, src, "type "+name+"Response ", "响应")
@@ -278,17 +335,12 @@ func main() {
 		fmt.Fprintf(&docs, "[%s](#%s) ·\n", export(pkg), pkg)
 	}
 	fmt.Fprint(&docs, "[其他 SDK 方法](#其他-sdk-方法)\n\n")
+	files := generatedFiles{}
 	for _, pkg := range packages {
-		g := generator{names: map[string]bool{}}
-		fmt.Fprintf(&g, "%spackage %s\n\nimport (\n\"context\"\n\n%q\n%q\n)\n\ntype Service struct {client *api.Client}\nfunc New(c *api.Client) *Service{return &Service{client:c}}\n\n", header, pkg, module+"/internal/api", module+"/types")
-		for _, op := range groups[pkg] {
-			g.method(op, export(strings.TrimPrefix(op.Method, pkg+".")))
-		}
-		path := "services/" + pkg + "/service_gen.go"
-		src := write(path, g.Bytes())
-		serviceIndex(&docs, pkg, groups[pkg], path, src)
+		files.service(&docs, pkg, groups[pkg])
 	}
 	otherIndex(&docs, sources)
-	write("docs/api.md", docs.Bytes())
-	client(packages)
+	files["docs/api.md"] = docs.Bytes()
+	files.client(packages)
+	files.sync()
 }
