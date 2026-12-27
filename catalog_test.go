@@ -43,7 +43,7 @@ func checkCatalog(t *testing.T, samples map[string]types.Raw) {
 		t.Fatal(err)
 	}
 	index := map[string][]string{}
-	row := regexp.MustCompile("(?m)^\\| \\[([^]]+)\\]\\([^)]*\\) \\| `(\\w+)\\.(\\w+)`")
+	row := regexp.MustCompile(`(?m)^\| \[([^]]+)\]\([^)]+\) \| \[(\w+)\.(\w+)\]\(\.\./services/\w+/service_gen\.go#L\d+\)`)
 	for _, match := range row.FindAllStringSubmatch(string(readFile(t, "docs/api.md")), -1) {
 		index[match[1]] = match[2:]
 	}
